@@ -59,7 +59,7 @@ public class MainActivity extends Activity implements Tv.Listener {
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final ExecutorService launcher = Executors.newSingleThreadExecutor();
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private Tv tv;
+    private volatile Tv tv;
     private SharedPreferences prefs;
 
     private View setupScreen, mainScreen;
@@ -106,10 +106,7 @@ public class MainActivity extends Activity implements Tv.Listener {
         getWindow().setStatusBarColor(Ui.BG);
         getWindow().setNavigationBarColor(0xFF111113);
         prefs = getSharedPreferences("tv", MODE_PRIVATE);
-        tv = new Tv(getFilesDir());
-        tv.listener = this;
-        tv.binder = this::bindToWifi;
-        tv.setIme(prefs.getBoolean("ime", true));
+        tv = makeDevice(kindFor(prefs.getString("ip", "")));
         autoKeyboard = prefs.getBoolean("autokb", true);
         kbMode = prefs.getInt("kbmode", Typer.AUTO);
         loadApps();
@@ -150,7 +147,8 @@ public class MainActivity extends Activity implements Tv.Listener {
             if (dot != null) {
                 dot.set(tv.isReady() ? (tv.isOn() ? Ui.GREEN : 0xFFFF9F0A) : 0xFF48484A);
                 String ip = prefs.getString("ip", "");
-                hostLabel.setText(ip + "  ·  " + (tv.isReady() ? (tv.isOn() ? "Spojeno" : "U mirovanju") : "Nije spojeno"));
+                hostLabel.setText(ip + (tv instanceof AdbTv ? " (ADB)" : "") + "  ·  "
+                        + (tv.isReady() ? (tv.isOn() ? "Spojeno" : "U mirovanju") : "Nije spojeno"));
             }
             ui.postDelayed(this, 1000);
         }
@@ -282,8 +280,9 @@ public class MainActivity extends Activity implements Tv.Listener {
         TextView t = text("TV daljinski", 34, Ui.WHITE, Typeface.create("sans-serif", Typeface.BOLD));
         t.setPadding(0, dp(16), 0, 0);
         c.addView(t);
-        TextView sub = text("Upravljaj televizorom s mobitela. Upiši IP adresu TV-a "
-                + "(na TV-u: Postavke → Mreža i internet → tvoja mreža) i upari ga kodom koji se prikaže na ekranu.",
+        TextView sub = text("Upravljaj televizorom ili Android projektorom s mobitela. Upiši IP adresu uređaja "
+                + "(Postavke → Mreža i internet → tvoja mreža). Google TV se upari kodom koji se prikaže na ekranu; "
+                + "kod običnog Android projektora uključi USB debugging i ADB preko mreže.",
                 16, Ui.LABEL, Typeface.DEFAULT);
         sub.setLineSpacing(0, 1.15f);
         sub.setPadding(0, dp(10), 0, dp(28));
@@ -297,7 +296,7 @@ public class MainActivity extends Activity implements Tv.Listener {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
         lp.topMargin = dp(14);
         c.addView(go, lp);
-        TextView note = text("Mobitel mora biti na istoj Wi-Fi mreži kao TV.", 13, 0xFF636366, Typeface.DEFAULT);
+        TextView note = text("Mobitel mora biti na istoj Wi-Fi mreži kao uređaj. Aplikacija sama prepozna vrstu uređaja.", 13, 0xFF636366, Typeface.DEFAULT);
         note.setGravity(Gravity.CENTER); note.setPadding(0, dp(14), 0, 0);
         c.addView(note);
         ScrollView sv = new ScrollView(this);
@@ -1167,6 +1166,11 @@ public class MainActivity extends Activity implements Tv.Listener {
 
     private void openTvSettings() {
         if (replaying) { press(SETTINGS); return; }   // stops the replay
+        if (tv instanceof AdbTv) {
+            final AdbTv a = (AdbTv) tv;
+            launcher.execute(() -> { try { a.openSettings(); } catch (Exception e) { say(err(e), true); } });
+            return;
+        }
         int m = prefs.getInt("settingsMethod2", 0);
         if (m == 0) { press(83); return; }      // what the TCL remote's gear sends; the firmware opens Settings itself
         if (m == 1) { press(SETTINGS); return; }
@@ -1266,6 +1270,56 @@ public class MainActivity extends Activity implements Tv.Listener {
             return true;
         }
         return super.dispatchKeyEvent(e);
+    }
+
+    // ----------------------------------------------------------------------
+    // device kinds: "google" (Google TV / Android TV remote protocol) or "adb" (plain Android over ADB)
+    private Tv makeDevice(String kind) {
+        Tv t = "adb".equals(kind) ? new AdbTv(getFilesDir()) : new Tv(getFilesDir());
+        t.listener = this;
+        t.binder = this::bindToWifi;
+        t.setIme(prefs.getBoolean("ime", true));
+        if (t instanceof AdbTv) ((AdbTv) t).beforeConnect = this::bindProcessToWifi;
+        return t;
+    }
+
+    private String kindFor(String ip) { return prefs.getString("kind:" + ip, "google"); }
+
+    /** Makes sure the active device object matches the kind, replacing it if not. */
+    private void useKind(String kind, String ip) {
+        boolean wantAdb = "adb".equals(kind);
+        if (wantAdb != (tv instanceof AdbTv)) {
+            final Tv old = tv;
+            io.execute(old::close);
+            tv = makeDevice(kind);
+        }
+        tv.setHost(ip);
+    }
+
+    /** ADB sockets are made inside the library, so route the whole process over Wi-Fi for LAN addresses. */
+    private void bindProcessToWifi(String host) {
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        if (cm == null) return;
+        if (!isLan(host)) { cm.bindProcessToNetwork(null); return; }
+        Network n = wifi();
+        if (n != null) cm.bindProcessToNetwork(n);
+    }
+
+    private boolean portOpen(String host, int port, int timeoutMs) {
+        try (Socket s = new Socket()) {
+            bindToWifi(s, host);
+            s.connect(new java.net.InetSocketAddress(host, port), timeoutMs);
+            return true;
+        } catch (Exception e) { return false; }
+    }
+
+    /** Google TV answers on 6467 (pairing); a plain Android device may offer ADB on 5555. */
+    private String detectKind(String hostPort) {
+        String[] hp = AdbTv.split(hostPort);
+        if (hostPort.contains(":")) return "adb";               // an explicit port can only be ADB
+        if (portOpen(hp[0], Tv.PAIR_PORT, 2000)) return "google";
+        if (portOpen(hp[0], AdbTv.DEFAULT_PORT, 2000)) return "adb";
+        return null;
     }
 
     private void connectQuietly() {
@@ -1542,14 +1596,32 @@ public class MainActivity extends Activity implements Tv.Listener {
 
     private void startConnect() {
         final String ip = ipField.getText().toString().trim();
-        if (!ip.matches("[0-9a-zA-Z.\\-]+")) { toast("Upiši ispravnu IP adresu"); return; }
+        if (!ip.matches("[0-9a-zA-Z.\\-]+(:[0-9]{2,5})?")) { toast("Upiši ispravnu IP adresu (po potrebi s portom, npr. 192.168.0.118:5555)"); return; }
         hideKeyboard();
         prefs.edit().putString("ip", ip).apply();
-        tv.setHost(ip);
         toast("Spajam se…");
         io.execute(() -> {
-            if (prefs.getBoolean("paired:" + ip, false)) {
+            // already known and paired: just connect
+            String known = prefs.getString("kind:" + ip, null);
+            if (known != null && prefs.getBoolean("paired:" + ip, false)) {
+                useKind(known, ip);
                 try { tv.connect(ip); ui.post(() -> showMain(ip)); return; } catch (Exception ignored) {}
+            }
+            String kind = detectKind(ip);
+            if (kind == null) {
+                ui.post(() -> toast("Uređaj se ne javlja. Provjeri IP adresu i Wi-Fi. Za Android projektor uključi USB debugging i ADB preko mreže."));
+                return;
+            }
+            useKind(kind, ip);
+            prefs.edit().putString("kind:" + ip, kind).apply();
+            if ("adb".equals(kind)) {
+                ui.post(() -> toast("Android uređaj (ADB). Na njemu prihvati upit \"Dopusti USB debugging\" (Uvijek dopusti)."));
+                try {
+                    tv.connect(ip);
+                    prefs.edit().putBoolean("paired:" + ip, true).apply();
+                    ui.post(() -> showMain(ip));
+                } catch (Exception e) { ui.post(() -> toast(err(e))); }
+                return;
             }
             try { tv.pairStart(ip); }
             catch (Exception e) { ui.post(() -> toast(err(e))); return; }

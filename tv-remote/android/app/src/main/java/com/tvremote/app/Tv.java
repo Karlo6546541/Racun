@@ -40,7 +40,7 @@ import javax.net.ssl.X509TrustManager;
  * Android TV Remote protocol v2 client (the one used by the Google TV phone app).
  * Pairing on port 6467 (6-digit hex code shown on the TV), remote on port 6466.
  */
-final class Tv {
+class Tv {
     static final int REMOTE_PORT = 6466, PAIR_PORT = 6467;
     private static final char[] PW = "tvremote".toCharArray();
     // PING | KEY | POWER | VOLUME | APP_LINK  (+ IME = 4 when phone keyboard is wanted)
