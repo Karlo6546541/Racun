@@ -121,3 +121,8 @@ footer{border:0;color:var(--mut)}
 .spec{margin-top:18px}
 .logo img{width:26px;height:26px;display:block}
 .logo i{display:none}
+#marke .pills{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;padding:0}
+#marke .pills a{display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:16px;color:#f5f7fa;text-decoration:none;transition:border-color .2s,transform .2s}
+#marke .pills a:hover{border-color:var(--cy);transform:translateY(-2px)}
+#marke .cfg-head{text-align:center}
+#marke .lead{text-align:center}
