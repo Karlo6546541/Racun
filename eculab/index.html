@@ -13,14 +13,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="ECULAB.hr – Vidi koliko tvoj auto stvarno može">
 <meta property="og:description" content="Chip tuning Stage 1 i Stage 2, TCU, car coding, KAFAS i programiranje. Odaberi auto i odmah vidi okvirni rezultat na grafu.">
-<meta property="og:image" content="https://eculab.hr/media/hero.jpg">
+<meta property="og:image" content="https://eculab.hr/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://eculab.hr/media/og.jpg">
 <meta property="og:url" content="https://eculab.hr/">
 <meta property="og:locale" content="hr_HR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/icon-180.png">
-<link rel="preload" href="fonts/Unbounded-latin-ext-80da0c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/apple.css">
@@ -38,8 +41,9 @@
 
 <header class="hero" id="top">
   <img class="po" src="media/hero.jpg" alt="">
-  <video id="hv" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="hv" data-src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wrap">
+    <p class="eyebrow rise">Chip tuning · Stage 1 · Stage 2</p>
     <h1 class="rise">Tvoj auto.<br><em>Jači.</em></h1>
     <p class="lead rise" style="animation-delay:.15s">Odaberi auto. Vidi razliku.</p>
     <div class="row rise" style="animation-delay:.3s"><a class="btn pri" href="#konfigurator">Provjeri snagu</a></div>
@@ -185,7 +189,12 @@
 <footer><div class="wrap"><span>© ECULAB.hr · <a href="https://www.instagram.com/eculab.hr/" target="_blank" rel="noopener" style="color:var(--cy)">Instagram @eculab.hr</a> · <a href="privatnost.html" style="color:var(--mut);text-decoration:underline">Privatnost</a></span></div></footer>
 <div class="qbar" id="qbar" role="region" aria-label="Tvoj upit"><div class="qt" id="qbT"></div><a class="btn pri" id="qbGo" href="#konfigurator">Provjeri snagu svog auta →</a></div>
 
-<script src="js/cars.js" defer></script>
-<script src="js/app.js" defer></script>
+<script>
+(function(){var go=false;function run(){if(go)return;go=true;['js/cars.js','js/app.js'].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)});
+var v=document.getElementById('hv');if(v&&v.dataset.src&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)){v.src=v.dataset.src;v.play&&v.play().catch(function(){})}}
+if(/[?&]auto=/.test(location.search)||location.hash)run();
+addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(run,{timeout:1200})});
+['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,run,{once:true,passive:true})});})();
+</script>
 </body>
 </html>

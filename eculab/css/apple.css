@@ -126,3 +126,4 @@ footer{border:0;color:var(--mut)}
 #marke .pills a:hover{border-color:var(--cy);transform:translateY(-2px)}
 #marke .cfg-head{text-align:center}
 #marke .lead{text-align:center}
+.hero .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9aa6b6;font-weight:600;margin-bottom:14px}

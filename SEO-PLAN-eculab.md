@@ -18,6 +18,11 @@ Pretpostavke (jer nedostaju podaci):
 | Sitemap | `sitemap.xml` sa 3.162 URL-a. Stranice modela koje imaju samo procijenjene podatke (8 modela) imaju `noindex` i nisu u sitemapu. |
 | Početna | Kraći title (do 60 znakova). Nova sekcija "Chip tuning po marki." s 20 popularnih marki i linkom "Sve marke", što je interno povezivanje. Pitanja su sad vidljiva. Skripte se učitavaju s `defer`. |
 | Brzina | `vercel.json` s cache zaglavljima za fontove, medije, CSS i JS. `netlify.toml` na Vercelu nije imao učinka. Nove stranice ne učitavaju bazu vozila od 1,8 MB ni JavaScript. |
+| Brzina početne (drugi krug) | Baza vozila (1,8 MB) i aplikacija učitavaju se tek nakon prikaza stranice ili prvog dodira, a hero video tek nakon učitavanja (ne učitava se uz uštedu podataka ni uz smanjeno kretanje). Uklonjen je nepotreban preload fonta, a hero slika ima prioritet. |
+| Ključna riječ uz H1 | Mali nadnaslov "Chip tuning · Stage 1 · Stage 2" iznad "Tvoj auto. Jači." |
+| Slika za dijeljenje | `media/og.jpg` 1200×630 s logom i porukom, na svim stranicama. |
+| Baza vozila | Ispravljeno 21 krivo gorivo (GTD je dizel, TSI benzin) i 30 naziva s decimalnim zarezom. |
+| Adrese | www.eculab.hr → eculab.hr (308) je postavljeno. Adrese bez kose crte na kraju preusmjeravaju se na adresu s njom. |
 | Generator | `tools/gen-seo.js`: nakon svake promjene baze vozila pokreni `node tools/gen-seo.js` i commitaj. |
 
 ## 5 koraka za ovaj tjedan
@@ -124,11 +129,11 @@ Stranice modela (napravljeno, format):
 | robots.txt | u redu, upućuje na sitemap | nema |
 | canonical | na svim stranicama | nema |
 | HTTPS | Vercel | nema |
-| www → bez www | provjeri u Vercelu (Domains) da www.eculab.hr ima "Redirect to eculab.hr" (308) | Visok, S |
+| www → bez www | postavljeno (308) | nema |
 | 404 | postoji `404.html` | nema |
 | hreflang | nije potreban dok nema engleske verzije | Nizak |
-| Baza vozila 1,8 MB na početnoj | najveći problem za brzinu na mobitelu | Visok, M |
-| Hero video | `preload="auto"` troši podatke | Srednji, S |
+| Baza vozila 1,8 MB na početnoj | riješeno: učitava se nakon prikaza stranice | nema |
+| Hero video | riješeno: učitava se nakon stranice | nema |
 | Fontovi | lokalni woff2 s preloadom | nema |
 
 Konkretno za brzinu:
