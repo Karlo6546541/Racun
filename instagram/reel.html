@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:'Inter Display','Inter',-apple-system,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;position:relative}
+.abs{position:absolute}
+#world{inset:0;overflow:hidden}
+#bg{inset:-120px;background:url(hero.jpg) center/cover;filter:brightness(.34) saturate(1.15)}
+#shade{inset:0;background:radial-gradient(900px 700px at 80% 8%,rgba(25,227,255,.22),transparent 60%),radial-gradient(800px 700px at 10% 96%,rgba(255,106,42,.2),transparent 60%),linear-gradient(180deg,rgba(5,7,10,.3),rgba(5,7,10,.85))}
+#lines{inset:0;opacity:0}
+#lines i{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(25,227,255,.9),transparent)}
+.scene{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;will-change:transform,opacity}
+.eyebrow{font-size:34px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#9aa6b6}
+.kin{font-size:210px;font-weight:800;letter-spacing:-.055em;line-height:.9}
+.big{font-size:150px;font-weight:700;letter-spacing:-.05em;line-height:.98}
+.cy{color:#19e3ff}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1.5px solid rgba(255,255,255,.16);border-radius:56px;box-shadow:0 40px 120px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(30px)}
+#card{width:860px;padding:64px 64px 56px;text-align:left}
+#card .car{font-size:56px;font-weight:700;letter-spacing:-.03em}
+#card .sub{font-size:30px;color:#9aa6b6;margin-top:8px}
+.badge{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.12em;background:#19e3ff;color:#001318;padding:12px 22px;border-radius:999px;margin-bottom:28px}
+.kp{display:flex;align-items:center;justify-content:space-between;margin-top:46px}
+.kp .lb{font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:#9aa6b6}
+.kp .num{font-size:120px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.kp .num u{font-size:40px;text-decoration:none;color:#9aa6b6;font-weight:600;margin-left:10px;letter-spacing:0}
+.kp .from{font-size:28px;color:#9aa6b6;margin-top:6px}
+.kp .gain{font-size:40px;font-weight:700;margin-top:10px}
+.ring{width:210px;height:210px}
+/* IG mock */
+#post{width:880px;border-radius:48px;overflow:hidden;text-align:left}
+.ph{display:flex;align-items:center;gap:22px;padding:30px 34px}
+.av{width:84px;height:84px;border-radius:50%;background:#07090c;border:3px solid #19e3ff;display:grid;place-items:center}
+.ph .nm{font-size:36px;font-weight:700;flex:1}
+.ph .nm small{display:block;font-size:24px;color:#9aa6b6;font-weight:500}
+#follow{font-size:32px;font-weight:700;padding:16px 36px;border-radius:18px;background:#19e3ff;color:#001318;min-width:200px;text-align:center}
+.pimg{height:620px;position:relative;background:url(hero.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pimg:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,10,.35),rgba(5,7,10,.75))}
+.pimg *{position:relative}
+.pimg .t{font-size:96px;font-weight:800;letter-spacing:-.05em;line-height:.95}
+#heartBig{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;opacity:0}
+.acts{display:flex;gap:40px;padding:30px 34px 12px;align-items:center}
+.acts svg{width:66px;height:66px}
+.cm{padding:6px 34px 34px;font-size:32px;color:#c9d1db;min-height:80px}
+.cm b{color:#fff}
+#typed{color:#19e3ff;font-weight:600}
+.caret{display:inline-block;width:3px;height:36px;background:#fff;vertical-align:-6px;margin-left:3px}
+#cap{position:absolute;left:0;right:0;top:190px;text-align:center}
+#capN{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#19e3ff;color:#001318;font-size:54px;font-weight:800}
+#capT{font-size:80px;font-weight:800;letter-spacing:-.04em;margin-top:24px}
+#finger{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 10px 40px rgba(0,0,0,.5);opacity:0;left:0;top:0}
+#ripple{position:absolute;width:110px;height:110px;border-radius:50%;border:5px solid #fff;opacity:0;left:0;top:0}
+#parts i{position:absolute;width:26px;height:26px;border-radius:50%;opacity:0}
+/* fx */
+#leak{inset:0;mix-blend-mode:screen;opacity:0;background:radial-gradient(700px 900px at 20% 30%,rgba(255,140,60,.9),transparent 60%),radial-gradient(600px 800px at 85% 70%,rgba(25,227,255,.8),transparent 60%)}
+#sweep{inset:-200px;opacity:0;mix-blend-mode:screen}
+#sweep i{position:absolute;top:0;bottom:0;width:260px;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
+#flash{inset:0;background:#fff;opacity:0}
+#vig{inset:0;background:radial-gradient(130% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.75))}
+#grain{inset:0;width:1080px;height:1920px;opacity:.09;mix-blend-mode:overlay}
+.bar{left:0;right:0;height:0;background:#000}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="mbs" stdDeviation="0 0"/></filter></svg>
+<div id="world" class="abs">
+<div id="bg" class="abs"></div><div id="shade" class="abs"></div>
+<div id="lines" class="abs"></div>
+
+<div id="s1" class="scene abs">
+  <svg id="mark" viewBox="0 0 120 120" width="360" height="360">
+    <defs><mask id="m"><rect width="120" height="120" fill="#fff"/><circle cx="60" cy="60" r="27"/></mask></defs>
+    <g mask="url(#m)"><rect x="22" y="22" width="76" height="76" rx="21" fill="#fff"/>
+    <path id="pins" d="M45 9V22M45 98V111M9 45H22M98 45H111M75 9V22M75 98V111M9 75H22M98 75H111" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+    <path id="arc" d="M46.6 73.4A19 19 0 1 1 73.4 46.6" fill="none" stroke="#19e3ff" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <g id="needle"><path d="M60 60L69 51" stroke="#19e3ff" stroke-width="6" stroke-linecap="round"/></g>
+    <circle cx="60" cy="60" r="5" fill="#19e3ff"/>
+  </svg>
+  <div id="brand" style="margin-top:60px;font-size:66px;font-weight:700;letter-spacing:.2em">ECULAB<span style="font-weight:300;letter-spacing:0;color:#8a96a6">.hr</span></div>
+</div>
+
+<div id="s2" class="scene abs">
+  <div class="kin" id="w1">NAGRADNA</div>
+  <div class="kin cy" id="w2">IGRA</div>
+</div>
+
+<div id="s3" class="scene abs">
+  <div class="eyebrow" id="e3">Poklanjamo</div>
+  <div class="big" id="t3a" style="margin-top:40px">Stage 1.</div>
+  <div class="big cy" id="t3b" style="margin-top:6px;font-size:170px">Besplatno.</div>
+  <div id="t3c" style="margin-top:56px;font-size:40px;color:#c9d1db">Jednom sretnom dobitniku.</div>
+</div>
+
+<div id="s4" class="scene abs">
+  <div id="card" class="glass">
+    <span class="badge">STAGE 1</span>
+    <div class="car">Golf 7 2.0 TDI</div>
+    <div class="sub">primjer · dizel · 110 kW</div>
+    <div class="kp"><div><div class="lb">Snaga</div><div class="num"><span id="ks">150</span><u>KS</u></div><div class="from">serijski 150 KS</div><div class="gain cy" id="ksg">+0 KS</div></div>
+      <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle id="r1" cx="60" cy="60" r="50" fill="none" stroke="#19e3ff" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 60 60)"/></svg></div>
+    <div class="kp"><div><div class="lb">Moment</div><div class="num"><span id="nm">340</span><u>Nm</u></div><div class="from">serijski 340 Nm</div><div class="gain" id="nmg" style="color:#ff6a2a">+0 Nm</div></div>
+      <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle id="r2" cx="60" cy="60" r="50" fill="none" stroke="#ff6a2a" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 60 60)"/></svg></div>
+  </div>
+  <div id="note" style="margin-top:34px;font-size:28px;color:#8a96a6">Okvirne vrijednosti. Ovise o vozilu.</div>
+</div>
+
+<div id="s5" class="scene abs" style="justify-content:flex-start;padding-top:470px">
+  <div id="cap"><span id="capN">1</span><div id="capT">Zaprati</div></div>
+  <div id="post" class="glass">
+    <div class="ph"><div class="av"><svg viewBox="0 0 120 120" width="60" height="60"><defs><mask id="m2"><rect width="120" height="120" fill="#fff"/><circle cx="60" cy="60" r="27"/></mask></defs><g mask="url(#m2)"><rect x="22" y="22" width="76" height="76" rx="21" fill="#fff"/><path d="M45 9V22M45 98V111M9 45H22M98 45H111M75 9V22M75 98V111M9 75H22M98 75H111" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g><path d="M46.6 73.4A19 19 0 0 1 73.4 46.6M60 60L67 53" fill="none" stroke="#19e3ff" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <div class="nm">eculab.hr<small>Chip tuning · Stage 1 · Stage 2</small></div><div id="follow">Prati</div></div>
+    <div class="pimg" id="pimg"><div class="eyebrow" style="color:#c9d1db">Nagradna igra</div><div class="t" style="margin-top:20px">Stage 1<br><span class="cy">besplatno</span></div>
+      <svg id="heartBig" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#fff"/></svg>
+      <div id="parts"></div></div>
+    <div class="acts">
+      <svg viewBox="0 0 24 24"><path id="hrt" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1120.5 11.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" id="plane"><path d="M21.5 3.5L10 13M21.5 3.5l-7 17-4.5-7.5-7.5-4.5 19-5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="cm"><b>ti</b> <span id="typed"></span><span class="caret" id="caret"></span></div>
+  </div>
+  <div id="finger"></div><div id="ripple"></div>
+</div>
+
+<div id="s6" class="scene abs">
+  <img id="lh" src="logo-horizontal.svg" style="width:760px">
+  <div id="t6a" class="big" style="font-size:104px;margin-top:90px">Tvoj auto.<br><span class="cy">Jači.</span></div>
+  <div id="t6b" style="margin-top:64px;font-size:36px;color:#9aa6b6;line-height:1.5">Pravila u opisu objave.</div>
+  <div id="t6c" style="margin-top:44px;font-size:38px;font-weight:700;padding:22px 54px;border-radius:999px;background:#19e3ff;color:#001318">Prati @eculab.hr</div>
+</div>
+</div>
+
+<div id="leak" class="abs"></div>
+<div id="sweep" class="abs"><i></i></div>
+<div id="flash" class="abs"></div>
+<div id="vig" class="abs"></div>
+<canvas id="grain" class="abs" width="270" height="480"></canvas>
+<div id="barT" class="abs bar" style="top:0"></div><div id="barB" class="abs bar" style="bottom:0"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3), ei=x=>Math.pow(cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eback=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const bump=(t,a,up,down)=>t<a?0:t<a+up?eo((t-a)/up):1-eo((t-a-up)/down);
+let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// speed lines
+for(let i=0;i<26;i++){const e=document.createElement('i');e.style.top=(rnd()*1920)+'px';e.style.width=(300+rnd()*600)+'px';e.dataset.s=(.6+rnd()*1.4);e.dataset.o=rnd()*2000;$('lines').appendChild(e)}
+// heart particles
+const PC=['#19e3ff','#ff6a2a','#ff3b6b','#fff'];for(let i=0;i<16;i++){const e=document.createElement('i');e.style.background=PC[i%4];e.dataset.a=(i/16)*Math.PI*2+rnd()*.3;e.dataset.d=180+rnd()*160;$('parts').appendChild(e)}
+const gctx=$('grain').getContext('2d');
+function grain(f){seed=f*7919+13;const d=gctx.createImageData(270,480);for(let i=0;i<d.data.length;i+=4){const v=rnd()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}gctx.putImageData(d,0,0)}
+function shake(t,a,dur,amp){if(t<a||t>a+dur)return[0,0];const k=1-(t-a)/dur;return[Math.sin(t*95)*amp*k,Math.cos(t*80)*amp*k]}
+function S(el,o,tf,blur,mb){el.style.opacity=o;el.style.transform=tf||'';el.style.filter=(blur?`blur(${blur}px)`:'')}
+function rise(el,t,a,d=.6,dist=60){const k=eo(p(t,a,a+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dist}px)`;el.style.filter=k<1?`blur(${(1-k)*12}px)`:'';return k}
+function slam(el,t,a,d=.38){const k=p(t,a,a+d);const e=eo(k);el.style.opacity=cl(k*2.2);el.style.transform=`scale(${2.4-1.4*e})`;el.style.filter=k<1?`blur(${(1-e)*28}px)`:'';
+  const ca=(1-e)*14;el.style.textShadow=ca>0.3?`${-ca}px 0 rgba(255,40,90,.75),${ca}px 0 rgba(0,230,255,.75)`:'none'}
+function at(el,x,y){el.style.left=x+'px';el.style.top=y+'px'}
+window.render=function(t,f=Math.round(t*30)){
+  grain(f);
+  const [sx,sy]=[shake(t,2.62,.35,16),shake(t,5.25,.4,14),shake(t,15.6,.3,10)].reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
+  $('world').style.transform=`translate(${sx}px,${sy}px)`;
+  $('bg').style.transform=`scale(${1.08+t*0.007}) translateX(${-t*4}px)`;
+  // letterbox
+  const lb=t<2.2?eo(p(t,0,.6))*230:(1-eio(p(t,2.2,2.7)))*230;$('barT').style.height=$('barB').style.height=lb+'px';
+  // sweep
+  const sw=p(t,.9,1.9);$('sweep').style.opacity=sw>0&&sw<1?1:0;$('sweep').firstChild.style.transform=`translateX(${-400+sw*1900}px) skewX(-18deg)`;
+  // ---- S1 0-2.4
+  const o1=t<2.15?eo(p(t,0,.5)):1-p(t,2.15,2.35);
+  const z1=t<2.15?1:1+ei(p(t,2.15,2.4))*3;$('s1').style.opacity=o1;$('s1').style.transform=`scale(${z1})`;$('s1').style.filter=z1>1?`blur(${(z1-1)*8}px)`:'';
+  const km=eback(p(t,.15,1.0));$('mark').style.transform=`scale(${.4+.6*km}) rotate(${(1-eo(p(t,.15,1)))*-25}deg)`;$('mark').style.opacity=eo(p(t,.15,.5));
+  $('arc').setAttribute('stroke-dashoffset',100-100*eio(p(t,.7,1.6)));
+  $('needle').style.transformOrigin='60px 60px';$('needle').style.transform=`rotate(${-225+225*eio(p(t,.7,1.6))}deg)`;
+  rise($('brand'),t,1.25,.6,40);
+  // flash 2.35
+  let fl=bump(t,2.3,.06,.35)*.85+bump(t,5.05,.05,.3)*.6+bump(t,10.35,.05,.35)*.7+bump(t,15.3,.05,.4)*.8;$('flash').style.opacity=fl;
+  $('leak').style.opacity=bump(t,2.25,.25,1.2)*.55+bump(t,10.3,.2,1)*.45+bump(t,15.25,.3,1.4)*.6;
+  // ---- S2 2.35-5.1 kinetic
+  if(t>=2.3&&t<5.2){$('s2').style.opacity=1;slam($('w1'),t,2.4);slam($('w2'),t,2.62);
+    const wx=-ei(p(t,4.6,5.0))*1500;$('s2').style.transform=`translateX(${wx}px)`;$('mbs').setAttribute('stdDeviation',`${Math.abs(wx)>1?40*Math.sin(Math.PI*p(t,4.6,5.0)):0} 0`);$('s2').style.filter=wx<-1?'url(#mb)':'';
+    $('s2').style.transform+=` scale(${1+.05*p(t,2.9,4.6)})`;}else $('s2').style.opacity=0;
+  // ---- S3 4.7-7.6 whip in
+  if(t>=4.6&&t<7.8){const wx=(1-eo(p(t,4.6,5.05)))*1500;$('s3').style.opacity=1;
+    const z=t<7.2?1+.04*p(t,5,7.2):1+ei(p(t,7.2,7.65))*4.5;$('s3').style.transform=`translateX(${wx}px) scale(${z})`;
+    $('s3').style.opacity=t<7.35?1:1-p(t,7.35,7.65);$('s3').style.filter=wx>1?'url(#mb)':(z>1.05?`blur(${(z-1)*6}px)`:'');
+    if(wx>1)$('mbs').setAttribute('stdDeviation',`${40*(wx/1500)} 0`);
+    rise($('e3'),t,4.9,.5,30);slam($('t3a'),t,5.0,.35);slam($('t3b'),t,5.25,.4);
+    $('t3b').style.textShadow+=(t>5.6?'':'');if(t>5.6)$('t3b').style.textShadow=`0 0 ${50+20*Math.sin(t*6)}px rgba(25,227,255,.55)`;
+    rise($('t3c'),t,5.8,.6,30);}else $('s3').style.opacity=0;
+  // ---- S4 7.45-10.5 card
+  $('lines').style.opacity=t>7.4&&t<10.5?Math.min(eo(p(t,7.4,7.8)),1-p(t,10.1,10.5))*.8:0;
+  [...$('lines').children].forEach(e=>{const x=((t*1800*e.dataset.s+ +e.dataset.o)%2600)-800;e.style.left=x+'px'});
+  if(t>=7.4&&t<10.6){$('s4').style.opacity=t<10.15?eo(p(t,7.4,7.7)):1-p(t,10.15,10.45);
+    const z=t<10.1?.55+.45*eback(p(t,7.45,8.2)):1+ei(p(t,10.1,10.45))*.6;const ry=(1-eo(p(t,7.45,8.3)))*25;
+    $('s4').style.transform=`perspective(1600px) rotateX(${ry}deg) scale(${z}) translateY(${t>10.1?-ei(p(t,10.1,10.45))*500:0}px)`;
+    $('s4').style.filter=t<7.9?`blur(${(1-p(t,7.45,7.9))*20}px)`:(t>10.1?`blur(${p(t,10.1,10.45)*20}px)`:'');
+    rise($('note'),t,8.3,.5,20);const g=eio(p(t,8.0,9.6));
+    $('ks').textContent=Math.round(150+40*g);$('nm').textContent=Math.round(340+60*g);$('ksg').textContent='+'+Math.round(40*g)+' KS';$('nmg').textContent='+'+Math.round(60*g)+' Nm';
+    $('r1').setAttribute('stroke-dashoffset',100-79*eio(p(t,7.9,9.6)));$('r2').setAttribute('stroke-dashoffset',100-85*eio(p(t,8.0,9.7)));}else $('s4').style.opacity=0;
+  // ---- S5 10.4-15.4 IG tricks
+  if(t>=10.35&&t<15.5){const o=t<15.15?eo(p(t,10.35,10.7)):1-p(t,15.15,15.45);$('s5').style.opacity=o;
+    $('s5').style.transform=`scale(${t<15.15?1.06-.06*eo(p(t,10.35,11)):1+ei(p(t,15.15,15.45))*.5})`;
+    const post=$('post');const pk=eback(p(t,10.4,11.1));post.style.transform=`translateY(${(1-pk)*300}px)`;
+    // captions
+    const steps=[[10.5,'1','Zaprati'],[11.9,'2','Lajkaj'],[13.0,'3','Označi prijatelja'],[14.1,'4','Podijeli u story']];
+    let cur=steps.filter(s=>t>=s[0]).pop()||steps[0];$('capN').textContent=cur[1];$('capT').textContent=cur[2];
+    const ck=eo(p(t,cur[0],cur[0]+.35));$('cap').style.opacity=ck;$('cap').style.transform=`translateY(${(1-ck)*40}px) scale(${.9+.1*ck})`;
+    // finger path: follow btn (≈ 845,610) -> image center (540,1000) -> comment (400,1440) -> plane (330,1360)
+    const F=$('finger'),R=$('ripple');const pts=[[880,640,10.75,11.25],[540,960,11.95,12.3],[272,1296,13.05,13.4],[380,1296,14.15,14.5]];
+    let fx=1200,fy=1500;F.style.opacity=(t>10.6&&t<13.55)||(t>13.85&&t<14.75)?1:(t>=14.75&&t<15?1-p(t,14.75,14.95):0);
+    for(let i=0;i<pts.length;i++){const [x,y,a,b]=pts[i];const prev=i===3?[640,1150]:(i?pts[i-1]:[1150,1700]);if(t>=a-0.55){const k=eio(p(t,a-.55,a));fx=prev[0]+(x-prev[0])*k;fy=prev[1]+(y-prev[1])*k;}}
+    const tap=[11.25,12.3,12.48,13.4,14.5].map(a=>bump(t,a,.06,.25)).reduce((a,b)=>Math.max(a,b),0);
+    at(F,fx-55,fy-55);F.style.transform=`scale(${1-.25*tap})`;
+    const rp=[11.25,12.3,12.48,13.4,14.5].map(a=>p(t,a,a+.45)).find(k=>k>0&&k<1);at(R,fx-55,fy-55);R.style.opacity=rp?1-rp:0;R.style.transform=`scale(${1+(rp||0)*1.6})`;
+    // follow
+    const fb=$('follow');if(t>=11.3){fb.textContent='Pratiš';fb.style.background='rgba(255,255,255,.16)';fb.style.color='#fff'}else{fb.textContent='Prati';fb.style.background='#19e3ff';fb.style.color='#001318'}
+    fb.style.transform=`scale(${1+.12*bump(t,11.25,.08,.3)})`;
+    // like
+    const hb=$('heartBig');const hk=p(t,12.5,13.1);hb.style.opacity=hk>0&&hk<1?(hk<.7?1:1-(hk-.7)/.3):0;hb.style.transform=`scale(${hk<.25?eback(hk/.25):1+(hk-.25)*.25})`;
+    $('hrt').setAttribute('fill',t>=12.5?'#ff3b6b':'none');$('hrt').setAttribute('stroke',t>=12.5?'#ff3b6b':'#fff');
+    $('hrt').parentNode.style.transform=`scale(${1+.35*bump(t,12.5,.1,.3)})`;
+    [...$('parts').children].forEach(e=>{const k=p(t,12.52,13.2);const d=e.dataset.d*eo(k);e.style.left=(440+Math.cos(e.dataset.a)*d-13)+'px';e.style.top=(310+Math.sin(e.dataset.a)*d-13)+'px';e.style.opacity=k>0&&k<1?1-k:0;e.style.transform=`scale(${1-k*.6})`});
+    // typing
+    const txt='@prijatelj @frend 🏁'.replace(' 🏁','');const n=Math.floor(cl((t-13.45)/0.5)*txt.length);$('typed').textContent=t>13.45?txt.slice(0,n):'';
+    $('caret').style.opacity=t>13.0&&t<14.2&&Math.floor(t*4)%2===0?1:0;
+    // plane
+    const pl=p(t,14.5,15.0);$('plane').style.transform=pl>0?`translate(${eo(pl)*260}px,${-eo(pl)*260}px) rotate(${pl*20}deg)`:'';$('plane').style.opacity=pl>0?1-pl:1;
+  }else $('s5').style.opacity=0;
+  // ---- S6 15.3-18
+  if(t>=15.3){$('s6').style.opacity=eo(p(t,15.3,15.6));$('s6').style.transform=`scale(${1.15-.15*eo(p(t,15.3,16.2))})`;
+    rise($('lh'),t,15.4,.7,40);rise($('t6a'),t,15.8,.7);rise($('t6b'),t,16.3,.6,30);const k=rise($('t6c'),t,16.6,.6,30);$('t6c').style.transform+=` scale(${1+.04*Math.sin((t-16.6)*7)*k})`;
+  }else $('s6').style.opacity=0;
+};
+render(0);
+</script>
+</body></html>
