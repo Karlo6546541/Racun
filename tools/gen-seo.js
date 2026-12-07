@@ -185,7 +185,7 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
 // linkovi marki za početnu (umeće se između oznaka)
 const idx = path.join(ROOT, 'index.html');
 const h = fs.readFileSync(idx, 'utf8');
-const links = POPULAR.filter(b => DB[b]).map(b => `<li><a href="${urlB(b)}">${esc(b)}</a></li>`).join('') + '<li><a href="/chip-tuning/">Sve marke →</a></li>';
+const links = POPULAR.filter(b => DB[b]).slice(0, 12).map(b => `<li><a href="${urlB(b)}">${esc(b)}</a></li>`).join('') + '<li><a href="/chip-tuning/">Sve marke →</a></li>';
 if (h.includes('<!--brands-->')) fs.writeFileSync(idx, h.replace(/<!--brands-->[\s\S]*?<!--\/brands-->/, `<!--brands--><ul class="pills">${links}</ul><!--/brands-->`));
 
 console.log(`marke: ${brands.length}, modeli: ${nModels}, sitemap: ${sitemap.length + 1}`);

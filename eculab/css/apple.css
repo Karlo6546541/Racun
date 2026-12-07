@@ -140,3 +140,4 @@ footer{border:0;color:var(--mut)}
 #vodic .pills a{display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);font-size:16px;color:#f5f7fa;text-decoration:none;transition:border-color .2s}
 #vodic .pills a:hover{border-color:var(--cy)}
 #vodic .cfg-head .lead,#marke .cfg-head .lead{text-align:center!important;margin-left:auto;margin-right:auto}
+.faq .more{margin-top:18px;font-size:15px}.faq .more a{color:var(--cy);text-decoration:none}
