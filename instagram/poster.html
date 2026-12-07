@@ -13,11 +13,15 @@ body{font-family:'Inter Display','Inter',-apple-system,system-ui,sans-serif;colo
 .steps i{font-style:normal;color:#19e3ff;margin:0 18px}
 .row{left:0;right:0;display:flex;justify-content:center;align-items:flex-start}
 .col{width:270px;display:flex;flex-direction:column;align-items:center}
-.col b{margin-top:22px;font-size:36px;font-weight:600;letter-spacing:-.02em;color:#f5f5f7}
-.ic{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.22);background:radial-gradient(circle at 50% 30%,rgba(25,227,255,.14),rgba(255,255,255,.02) 70%)}
+.col b{text-shadow:0 2px 20px #000;margin-top:22px;font-size:36px;font-weight:600;letter-spacing:-.02em;color:#f5f5f7}
+.ic{width:112px;height:112px;border-radius:50%;backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.6);display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.22);background:radial-gradient(circle at 50% 30%,rgba(25,227,255,.14),rgba(255,255,255,.02) 70%)}
 .ic svg{width:54px;height:54px;fill:none;stroke:#19e3ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sep{width:1px;height:150px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.18),transparent);margin-top:4px}
+#car{left:-292px;top:560px;width:1664px;height:915px;background:url(hero.jpg) center/100% 100%;opacity:.62;filter:saturate(1.05) contrast(1.08);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 66%,rgba(0,0,0,.85) 82%,rgba(0,0,0,.45) 92%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+#carShade{inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.3) 52%,rgba(0,0,0,.1) 62%,rgba(0,0,0,.35) 68%,rgba(0,0,0,.05) 76%,transparent)}
 </style></head><body>
+<div id="car" class="abs"></div><div id="carShade" class="abs"></div>
 <div id="glow" class="abs"></div>
 <div id="streak" class="abs"></div>
 <svg class="abs" style="left:50%;top:300px;margin-left:-155px" viewBox="0 0 120 120" width="310" height="310">
@@ -29,7 +33,7 @@ body{font-family:'Inter Display','Inter',-apple-system,system-ui,sans-serif;colo
 <div class="abs c g" style="top:660px;font-size:60px">Danas poklanjamo</div>
 <div class="abs c w" style="top:750px;font-size:250px">Stage 1.</div>
 <div class="abs c w grad" style="top:1030px;font-size:196px">Besplatno.</div>
-<div class="abs c g" style="top:1268px;font-size:44px">Jednom sretnom dobitniku. <span style="color:#f5f5f7">8.–15. prosinca.</span></div>
+<div class="abs c g" style="top:1268px;font-size:44px;color:#a1a1a6;text-shadow:0 2px 24px #000,0 0 8px #000">Jednom sretnom dobitniku. <span style="color:#f5f5f7">8.–15. prosinca.</span></div>
 <div class="abs row" style="top:1362px">
  <div class="col"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.4-9.2-8.8C1.4 8.4 3.4 4.8 6.9 4.8c2 0 3.4 1.1 4.1 2.3.7-1.2 2.1-2.3 4.1-2.3 3.5 0 5.5 3.6 4.1 6.9-2 4.4-9.2 8.8-9.2 8.8z"/></svg></div><b>Lajkaj</b></div>
  <div class="sep"></div>
