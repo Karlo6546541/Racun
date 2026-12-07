@@ -119,3 +119,5 @@ footer{border:0;color:var(--mut)}
 #yr{display:none!important}
 .stg{margin-bottom:0}
 .spec{margin-top:18px}
+.logo img{width:26px;height:26px;display:block}
+.logo i{display:none}
