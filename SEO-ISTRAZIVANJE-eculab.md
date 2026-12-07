@@ -131,7 +131,7 @@ Postojećem `AutomotiveBusiness` dodaje se:
 > ECULAB je radionica za chip tuning i programiranje vozila. Radimo Stage 1 i Stage 2 optimizaciju motora, TCU tuning automatskih mjenjača (DSG, ZF), car coding i aktivaciju tvorničkih funkcija te kodiranje KAFAS kamera. Prije svakog rada radimo dijagnostiku, a originalni softver uvijek spremamo, pa se auto može vratiti na tvorničko stanje u bilo kojem trenutku. Cijenu znaš prije rada. Na eculab.hr možeš u kalkulatoru odabrati svoj auto i odmah vidjeti okvirnu snagu i moment prije i poslije, za više od 27.000 motora. Upit šalješ jednim klikom preko WhatsAppa. Radimo dizele i benzince svih popularnih marki: VW, Audi, Škoda, Seat, BMW, Mercedes-Benz i druge.
 - **Usluge** (svaka s opisom do 300 znakova):
   1. Chip tuning Stage 1: optimizacija softvera motora bez mehaničkih izmjena. Više snage i momenta, original spremljen.
-  2. Chip tuning Stage 2: softver za vozila s nadograđenim intercoolerom, ispuhom ili usisom.
+  2. Chip tuning Stage 2: jača softverska kalibracija za veći dobitak snage, uz detaljniju provjeru turba, kvačila i mjenjača.
   3. TCU / DSG tuning: brže promjene i veće ograničenje momenta automatskog mjenjača.
   4. Car coding: aktivacija skrivenih tvorničkih funkcija (npr. VW, Audi, BMW).
   5. KAFAS i kamere: kodiranje i kalibracija sustava pomoći vozaču.
