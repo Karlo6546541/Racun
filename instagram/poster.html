@@ -2,31 +2,54 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#05070a}
 body{font-family:'Inter Display','Inter',-apple-system,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;position:relative}
-.abs{position:absolute}
-#bg{inset:0;background:url(hero.jpg) center 40%/cover;filter:brightness(.55) saturate(1.2)}
-#g{inset:0;background:radial-gradient(900px 800px at 85% 22%,rgba(25,227,255,.34),transparent 60%),radial-gradient(900px 800px at 8% 92%,rgba(255,106,42,.32),transparent 60%),linear-gradient(180deg,rgba(5,7,10,.55) 0%,rgba(5,7,10,.15) 35%,rgba(5,7,10,.75) 75%,rgba(5,7,10,.95) 100%)}
-#lines i{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(25,227,255,.85),transparent)}
-.c{left:0;right:0;text-align:center}
-.eyebrow{font-size:36px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:#c9d1db}
-.h1{font-size:250px;font-weight:800;letter-spacing:-.07em;line-height:.85}
-.h2{font-size:158px;font-weight:800;letter-spacing:-.06em;line-height:.9;color:#19e3ff;text-shadow:0 0 90px rgba(25,227,255,.6)}
-.chip{display:flex;align-items:center;gap:26px;padding:26px 40px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);backdrop-filter:blur(20px);font-size:44px;font-weight:700}
-.chip b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#19e3ff;color:#001318;font-size:36px;font-weight:800}
-#cta{display:inline-block;font-size:48px;font-weight:800;padding:28px 76px;border-radius:999px;background:#19e3ff;color:#001318;box-shadow:0 0 80px rgba(25,227,255,.55)}
+.abs{position:absolute}.c{left:0;right:0;text-align:center}
+#bg{inset:0;background:url(hero.jpg) center 45%/cover;filter:brightness(.5) saturate(1.25) blur(2px);transform:scale(1.1)}
+#g{inset:0;background:radial-gradient(760px 760px at 50% 42%,rgba(25,227,255,.30),transparent 62%),radial-gradient(900px 700px at 100% 100%,rgba(255,106,42,.35),transparent 60%),radial-gradient(800px 600px at 0% 0%,rgba(25,227,255,.18),transparent 60%),linear-gradient(180deg,rgba(5,7,10,.6),rgba(5,7,10,.1) 40%,rgba(5,7,10,.85))}
+#sp i{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(25,227,255,.8),transparent)}
+.pill{display:inline-flex;align-items:center;gap:16px;font-size:34px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:18px 38px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(20px)}
+.free{font-size:150px;font-weight:800;letter-spacing:-.065em;line-height:1;color:#19e3ff;text-shadow:0 0 80px rgba(25,227,255,.65)}
+.st{display:flex;justify-content:center;gap:56px}
+.st div{width:260px;text-align:center;font-size:34px;font-weight:700;line-height:1.2;color:#e6ebf2}
+.st .ic{width:112px;height:112px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.25);box-shadow:0 20px 60px -20px rgba(0,0,0,.8)}
+.st svg{width:64px;height:64px}
+#cta{display:inline-block;font-size:46px;font-weight:800;padding:30px 78px;border-radius:999px;background:#19e3ff;color:#001318;box-shadow:0 0 90px rgba(25,227,255,.6)}
 </style></head><body>
-<div id="bg" class="abs"></div><div id="g" class="abs"></div><div id="lines" class="abs" style="inset:0"></div>
-<img class="abs" src="logo-horizontal.svg" style="left:50%;top:280px;width:520px;margin-left:-260px">
-<div class="abs c eyebrow" style="top:470px">Nagradna igra</div>
-<div class="abs c h1" style="top:540px">STAGE 1</div>
-<div class="abs c h2" style="top:770px">BESPLATNO</div>
-<div class="abs c" style="top:960px;font-size:44px;color:#dfe5ee;font-weight:500">Jedan sretni dobitnik. Tvoj auto. Jači.</div>
-<div class="abs" style="left:0;right:0;top:1060px;display:flex;flex-direction:column;align-items:center;gap:20px">
- <div class="chip"><b>1</b>Zaprati @eculab.hr</div>
- <div class="chip"><b>2</b>Lajkaj objavu</div>
- <div class="chip"><b>3</b>Označi prijatelja</div>
+<div id="bg" class="abs"></div><div id="g" class="abs"></div><div id="sp" class="abs" style="inset:0"></div>
+
+<img class="abs" src="logo-horizontal.svg" style="left:50%;top:270px;width:440px;margin-left:-220px">
+<div class="abs c" style="top:405px"><span class="pill">🎁 Nagradna igra</span></div>
+
+<svg class="abs" style="left:0;top:490px" width="1080" height="700" viewBox="0 0 1080 700">
+ <defs>
+  <linearGradient id="ga" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#19e3ff"/><stop offset=".7" stop-color="#7af0ff"/><stop offset="1" stop-color="#ff6a2a"/></linearGradient>
+  <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+  <radialGradient id="face"><stop offset="0" stop-color="rgba(20,32,44,.92)"/><stop offset="1" stop-color="rgba(6,10,14,.95)"/></radialGradient>
+ </defs>
+ <circle cx="540" cy="340" r="318" fill="url(#face)" stroke="rgba(255,255,255,.18)" stroke-width="3"/>
+ <g id="ticks"></g>
+ <path id="arcglow" fill="none" stroke="url(#ga)" stroke-width="26" stroke-linecap="round" filter="url(#gl)" opacity=".8"/>
+ <path id="arc" fill="none" stroke="url(#ga)" stroke-width="20" stroke-linecap="round"/>
+ <path id="needle" d="M540 340 L540 100" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="540" cy="340" r="30" fill="#19e3ff"/><circle cx="540" cy="340" r="12" fill="#05070a"/>
+ <text x="540" y="468" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="92" letter-spacing="-5" fill="#fff">STAGE 1</text>
+</svg>
+
+<div class="abs c free" style="top:1180px">BESPLATNO</div>
+
+<div class="abs st" style="top:1380px;left:0;right:0">
+ <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#19e3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg></div>Zaprati<br>@eculab.hr</div>
+ <div><div class="ic"><svg viewBox="0 0 24 24" fill="#ff3b6b"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>Lajkaj<br>objavu</div>
+ <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1120.5 11.5z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01" stroke-width="3"/></svg></div>Označi<br>prijatelja</div>
 </div>
-<div class="abs c" style="top:1478px"><span id="cta">Sudjeluj sada</span></div>
+
+
 <script>
-let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-for(let i=0;i<22;i++){const e=document.createElement('i');e.style.top=(r()*1920)+'px';e.style.left=(r()*1080-200)+'px';e.style.width=(250+r()*500)+'px';e.style.opacity=.12+r()*.35;document.getElementById('lines').appendChild(e)}
+const cx=540,cy=340;const pt=(a,r)=>[cx+Math.cos(a*Math.PI/180)*r,cy+Math.sin(a*Math.PI/180)*r];
+let t='';for(let i=0;i<=40;i++){const a=135+270*i/40,maj=i%5===0;const[p1,p2]=[pt(a,maj?268:278),pt(a,298)];t+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="rgba(255,255,255,${maj?.75:.3})" stroke-width="${maj?5:3}" stroke-linecap="round"/>`}
+document.getElementById('ticks').innerHTML=t;
+const A0=135,A1=135+270*.82;const s=pt(A0,236),e=pt(A1,236);const d=`M${s[0]} ${s[1]}A236 236 0 1 1 ${e[0]} ${e[1]}`;
+['arc','arcglow'].forEach(i=>document.getElementById(i).setAttribute('d',d));
+document.getElementById('needle').setAttribute('transform',`rotate(${A1-270} ${cx} ${cy})`);
+let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+for(let i=0;i<20;i++){const el=document.createElement('i');el.style.top=(r()*1920)+'px';el.style.left=(r()*1080-250)+'px';el.style.width=(250+r()*500)+'px';el.style.opacity=.1+r()*.3;document.getElementById('sp').appendChild(el)}
 </script></body></html>
