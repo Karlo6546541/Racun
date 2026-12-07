@@ -78,9 +78,9 @@ function engCard(b, m, e, i) {
   const s2 = e[7] ? `<div class="st s2"><span>Stage 2</span><b>${e[7]} KS</b><em>+${e[7] - e[2]} KS</em>${e[8] ? `<b class="nm">${e[8]} Nm</b>` : ''}</div>` : '';
   const meta = [e[4], FUEL[e[1]], kw(e) + ' kW', e[9]].filter(Boolean).join(' · ');
   const auto = encodeURIComponent([b, m, i].join('~'));
-  return `<li class="eng"><div class="eh"><h3>${esc(e[0])} <small>${e[2]} KS</small></h3><p>${esc(meta)}${e[10] ? ' · procjena' : ''}</p></div>
+  return `<li class="eng"><div class="eh"><h3>${esc(e[0].trim()||"Motor")} <small>${e[2]} KS</small></h3><p>${esc(meta)}${e[10] ? ' · procjena' : ''}</p></div>
 <div class="sts"><div class="st s0"><span>Serijski</span><b>${e[2]} KS</b><b class="nm">${e[3]} Nm</b></div>${s1}${s2}</div>
-<div class="ea"><a href="/?auto=${auto}&amp;s=1#konfigurator">Vidi graf</a><a href="${wa(`Pozdrav, zanima me chip tuning za ${b} ${m} ${e[0]} ${e[2]} KS.`)}" rel="nofollow">Upit na WhatsApp</a></div></li>`;
+<div class="ea"><a href="/?auto=${auto}&amp;s=1#konfigurator">Vidi graf</a><a href="${wa(`Pozdrav, zanima me chip tuning za ${[b, m, e[0].trim(), e[2] + " KS"].filter(Boolean).join(" ")}.`)}" rel="nofollow">Upit na WhatsApp</a></div></li>`;
 }
 
 const sitemap = [['/', '1.0'], ['/chip-tuning/', '0.9']];
