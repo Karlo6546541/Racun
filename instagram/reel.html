@@ -12,7 +12,7 @@ body{font-family:'Inter Display','Inter',-apple-system,system-ui,sans-serif;colo
 #lines i{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(25,227,255,.9),transparent)}
 .scene{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;will-change:transform,opacity}
 .eyebrow{font-size:34px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#9aa6b6}
-.kin{font-size:178px;font-weight:800;letter-spacing:-.055em;line-height:.9}
+.kin{font-size:140px;font-weight:800;letter-spacing:-.055em;line-height:.9}
 .big{font-size:150px;font-weight:700;letter-spacing:-.05em;line-height:.98}
 .cy{color:#19e3ff}
 .glass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1.5px solid rgba(255,255,255,.16);border-radius:56px;box-shadow:0 40px 120px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(30px)}
@@ -153,7 +153,7 @@ function grain(f){seed=f*7919+13;const d=gctx.createImageData(270,480);for(let i
 function shake(t,a,dur,amp){return[0,0];if(t<a||t>a+dur)return[0,0];const k=1-(t-a)/dur;return[Math.sin(t*95)*amp*k,Math.cos(t*80)*amp*k]}
 function S(el,o,tf,blur,mb){el.style.opacity=o;el.style.transform=tf||'';el.style.filter=(blur?`blur(${blur}px)`:'')}
 function rise(el,t,a,d=.6,dist=60){const k=eo(p(t,a,a+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dist}px)`;el.style.filter=k<1?`blur(${(1-k)*12}px)`:'';return k}
-function slam(el,t,a,d=.38){d=Math.max(d,.8);const k=p(t,a,a+d);const e=eio(k);el.style.opacity=e;el.style.transform=`scale(${1.18-.18*e}) translateY(${(1-e)*30}px)`;el.style.filter=k<1?`blur(${(1-e)*14}px)`:'';el.style.textShadow='none';return;
+function slam(el,t,a,d=.38){d=Math.max(d,.8);const k=p(t,a,a+d);const e=eio(k);el.style.opacity=e;el.style.transform=`scale(${1.05-.05*e}) translateY(${(1-e)*24}px)`;el.style.filter=k<1?`blur(${(1-e)*6}px)`:'';el.style.textShadow='none';return;
   const ca=(1-e)*14;el.style.textShadow=ca>0.3?`${-ca}px 0 rgba(255,40,90,.75),${ca}px 0 rgba(0,230,255,.75)`:'none'}
 function at(el,x,y){el.style.left=x+'px';el.style.top=y+'px'}
 window.render=function(t,f=Math.round(t*30)){
@@ -177,8 +177,8 @@ window.render=function(t,f=Math.round(t*30)){
   $('leak').style.opacity=bump(t,2.25,.25,1.2)*.55+bump(t,10.3,.2,1)*.45+bump(t,15.25,.3,1.4)*.6;
   // ---- S2 2.35-5.1 kinetic
   if(t>=2.1&&t<5.2){$('s2').style.opacity=t<4.5?1:1-eio(p(t,4.5,5.1));slam($('w1'),t,2.25);slam($('w2'),t,2.55);
-    const zo=eio(p(t,4.5,5.1));$('s2').style.transform='';$('s2').style.filter=zo>0?`blur(${zo*12}px)`:'';
-    $('s2').style.transform=`scale(${1+.04*p(t,2.3,4.5)+.06*zo})`;}else $('s2').style.opacity=0;
+    const zo=eio(p(t,4.5,5.1));$('s2').style.transform='';$('s2').style.filter=zo>0?`blur(${zo*6}px)`:'';
+    $('s2').style.transform=`scale(${1+.03*p(t,2.3,4.5)+.03*zo})`;}else $('s2').style.opacity=0;
   // ---- S3 4.7-7.6 whip in
   if(t>=4.6&&t<7.8){const wx=0;
     const z=t<7.1?.96+.06*eo(p(t,4.7,7.1)):1.02+eio(p(t,7.1,7.7))*.08;$('s3').style.transform=`scale(${z})`;
