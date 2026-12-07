@@ -54,7 +54,7 @@ q.addEventListener('input',()=>{
 });
 q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){const f=hits.querySelector('button[data-h]');if(f){e.preventDefault();f.focus()}}if(e.key==='Escape')hits.classList.remove('on')});
 hits.addEventListener('keydown',e=>{const b=e.target;if(e.key==='ArrowDown'&&b.nextElementSibling){e.preventDefault();b.nextElementSibling.focus()}if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||q).focus()}});
-function setCar(b,m,i,jump){S.b=b;S.m=m;S.e=i;sB.value=S.b;fillModels();fillEngines();update();if(jump&&innerWidth<760)$('#ttl').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function setCar(b,m,i,jump){S.b=b;S.m=m;S.e=i;sB.value=S.b;fillModels();fillEngines();update();if(jump&&innerWidth<760)$('#spec').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
 hits.addEventListener('click',e=>{if(e.target.closest('#hitMiss')){hits.classList.remove('on');missGo();return}const h=e.target.closest('[data-h]');if(!h)return;const x=IDX[+h.dataset.h];q.value='';hits.classList.remove('on');setCar(x.b,x.m,x.i,true)});
 /* quick picks + continue last */
 const QP=[['Volkswagen',/^Golf 7$/,/^2\.0 TDI$/,150,340,'Golf 7 2.0 TDI'],['Škoda',/^Octavia$/,/^2\.0 TDI$/,150,320,'Octavia 2.0 TDI'],['BMW',/^3 F30/,/^320d$/,190,0,'BMW 320d F30'],['Audi',/^A4$/,/^2\.0 TDI/,150,320,'Audi A4 2.0 TDI'],['Volkswagen',/^Passat B8$/,/^2\.0 TDI$/,150,340,'Passat B8 2.0 TDI'],['Volkswagen',/^Transporter T6$/,/^2\.0 TDI$/,150,340,'Transporter T6 2.0 TDI']];

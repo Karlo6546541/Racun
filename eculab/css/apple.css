@@ -113,3 +113,9 @@ footer{border:0;color:var(--mut)}
 .spec .k .kx{min-width:0;flex:1}
 .spec .k .nums b{padding-right:.04em}
 @media(max-width:560px){#konfigurator .card{padding:16px}.spec{padding:20px 16px;border-radius:26px}.spec .k{padding:18px 16px!important}.spec .k .nums b{font-size:50px}.spec .k .nums u{font-size:18px}.ring{width:80px}.ring span{font-size:16px}}
+/* otporno na prisilni tamni način preglednika: bez gradijent-teksta, jednobojni brojevi */
+.spec .k .nums b,.spec .k.t .nums b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 0 28px #19e3ff66}
+.spec .k.t .nums b{text-shadow:0 0 28px #ff6a2a66}
+#yr{display:none!important}
+.stg{margin-bottom:0}
+.spec{margin-top:18px}
