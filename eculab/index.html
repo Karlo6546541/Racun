@@ -34,18 +34,18 @@
   <video id="hv" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="wrap">
     <h1 class="rise">Vidi koliko tvoj auto <em>stvarno</em> može.</h1>
-    <p class="lead rise" style="animation-delay:.15s">Više snage i momenta, softverski, bez zahvata u motor. Odaberi auto i za 10 sekundi vidi okvirni rezultat na grafu.</p>
-    <div class="row rise" style="animation-delay:.3s"><a class="btn pri" href="#konfigurator">Provjeri snagu svog auta →</a><a class="btn" href="#usluge">Sve usluge</a></div>
-    <div class="trust rise" style="animation-delay:.45s"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Original uvijek spremljen, povratak na serijsko</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dijagnostika prije svakog rada</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cijenu znaš prije rada</span></div>
+    <p class="lead rise" style="animation-delay:.15s">Odaberi auto i odmah vidi koliko snage i momenta dobiva.</p>
+    <div class="row rise" style="animation-delay:.3s"><a class="btn pri" href="#konfigurator">Provjeri snagu svog auta →</a></div>
+    <div class="trust rise" style="animation-delay:.45s"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Original uvijek spremljen</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cijena prije rada</span></div>
   </div>
 </header>
 
 <section class="band cfg" id="konfigurator">
  <div class="wrap">
-  <div class="cfg-head rv"><div><h2>Provjeri snagu svog auta</h2><p class="lead" style="margin-top:12px">Upiši auto ili ga odaberi. Rezultat i graf vidiš odmah, a upit šalješ jednim klikom, bez obveze.</p></div></div>
+  <div class="cfg-head rv"><div><h2>Provjeri snagu svog auta</h2><p class="lead" style="margin-top:12px">Odaberi auto i vidi rezultat.</p></div></div>
   <div class="card rv">
    <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <input id="q" type="search" placeholder="Brza pretraga, npr. Golf 2.0 TDI ili 320d" autocomplete="off" aria-label="Pretraži auto ili motor">
+    <input id="q" type="search" placeholder="Upiši auto, npr. Golf 2.0 TDI" autocomplete="off" aria-label="Pretraži auto ili motor">
     <div class="hits" id="hits" role="listbox"></div></div>
    <div class="quick" id="quick"></div>
    <div class="pick">
@@ -53,7 +53,7 @@
     <label>Model<select id="sM" disabled></select></label>
     <label>Motor<select id="sE" disabled></select></label>
    </div>
-   <p class="miss">Nema tvog auta na popisu? <a href="#kontakt" id="missL">Pošalji podatke, javimo se s procjenom →</a></p>
+   <p class="miss">Nema tvog auta? <a href="#kontakt" id="missL">Javi nam se →</a></p>
    <div class="stg" id="stg"><button type="button" data-s="1" aria-pressed="true">Stage 1</button><button type="button" data-s="2" aria-pressed="false">Stage 2</button><span class="yr" id="yr"></span></div>
    <div class="ttl"><span class="exb">Primjer</span><span id="ttl">Odaberi auto</span></div><p class="sr" id="live" aria-live="polite"></p>
    <div class="kpi">
@@ -61,20 +61,19 @@
     <div class="k t"><span class="lb">Moment</span><div class="nums"><s id="t0">–</s><b id="t1">–</b><u>Nm</u></div><div class="gain"><big id="td">+0</big><span id="tp">+0 %</span></div><div class="meter"><i class="b" id="tm1"></i><i class="a" id="tm0"></i></div></div>
    </div>
    <div class="ben" id="ben"></div>
-   <p class="miss" id="estn" hidden>Za ovaj motor nemamo pouzdan podatak pa je prikazana okvirna procjena.</p>
-   <div class="na" id="na">Za ovaj motor Stage tuning nije dostupan, ali i dalje možemo puno: coding, Start/Stop, CarPlay, programiranje i kalibracije. Odaberi usluge ispod ili nas samo pitaj.<br><a class="btn pri" href="#kontakt">Pošalji upit za ovaj auto →</a></div>
+   <p class="miss" id="estn" hidden>Za ovaj motor je prikazana okvirna procjena.</p>
+   <div class="na" id="na">Za ovaj motor Stage nije dostupan, ali nudimo ostale usluge ispod.</div>
    <div class="dyno">
-    <div class="hd"><span>Krivulja snage i momenta (ilustrativno)</span><span class="lg"><span><i style="background:#7b8796"></i>Serijski</span><span><i style="background:var(--cy)"></i>Snaga tuning</span><span><i style="background:var(--or)"></i>Moment tuning</span></span></div>
+    <div class="hd"><span>Snaga i moment (ilustrativno)</span><span class="lg"><span><i style="background:#7b8796"></i>Serijski</span><span><i style="background:var(--cy)"></i>Snaga tuning</span><span><i style="background:var(--or)"></i>Moment tuning</span></span></div>
     <div class="fig"><svg id="chart" role="img" aria-label="Graf snage i momenta prije i poslije tuninga"></svg></div>
-    <div class="hint">Prijeđi mišem ili prstom preko grafa za vrijednosti na svakom broju okretaja.</div>
+    
    </div>
-   <div class="addon"><p>Dodaj u upit:</p><div class="opts" id="wants"></div></div>
+   <div class="addon"><p>Dodaj još:</p><div class="opts" id="wants"></div></div>
    <div class="send">
-    <a class="btn pri" id="goForm" href="#kontakt">Pošalji upit za ovaj auto →</a>
-    <a class="btn wa" id="goWa" href="#kontakt" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn" id="goMail" href="#kontakt">E-mail</a>
+    <a class="btn pri big" id="goWa" href="#kontakt" target="_blank" rel="noopener">Pošalji upit na WhatsApp →</a>
+    <a class="btn" id="goCall" href="#kontakt">Nazovi</a>
    </div>
-   <p class="note">Okvirne vrijednosti za serijski auto u dobrom stanju. Stvarni rezultat ovisi o stanju i izvedbi tvog auta. Cijena ovisi o autu, a ponudu dobivaš prije bilo kakvog rada.</p>
+   <p class="note">Okvirne vrijednosti. Cijenu znaš prije rada.</p>
   </div>
  </div>
 </section>
@@ -83,29 +82,22 @@
 
 <section class="svc" id="usluge">
  <div class="pin">
-  <div class="wrap hd2" id="hd2"><h2>Sve se događa u softveru.</h2><p class="lead" style="margin-top:10px">Scrollaj i dodaj usluge u upit.</p></div>
+  <div class="wrap hd2" id="hd2"><h2>Usluge</h2><p class="lead" style="margin-top:10px">Dodaj u upit što te zanima.</p></div>
   <div class="speed" id="speed" aria-hidden="true"></div>
   <div class="trk-wrap" id="trkWrap"><div class="track" id="track"></div></div>
   <div class="wrap prog" id="prog"><span id="pgN">01 / 11</span><span class="ln"><i id="pgB"></i></span><span>Scrollaj</span></div>
   <div class="sflash" id="sflash" aria-hidden="true"></div>
-  <div class="brake" id="brake"><b>Spremno za tvoj auto?</b><a class="btn pri" href="#konfigurator">Pošalji upit</a></div>
+  <div class="brake" id="brake"><b>Spreman za upit?</b><a class="btn pri" href="#konfigurator">Pošalji upit</a></div>
  </div>
 </section>
 
 <section class="band" id="proces" style="background:var(--bg2)">
  <div class="wrap">
-  <div class="rv"><h2>Kako radimo</h2><p class="lead" style="margin-top:12px">Bez nagađanja. Svaki korak je provjerljiv.</p></div>
+  <div class="rv"><h2>Kako radimo</h2></div>
   <div class="steps" id="steps">
-   <div class="st"><h3>Dijagnostika</h3><p>Očitanje grešaka i stanja motora prije bilo kakve izmjene.</p></div>
-   <div class="st"><h3>Backup</h3><p>Spremamo originalnu mapu. Uvijek se možeš vratiti na serijsko.</p></div>
-   <div class="st"><h3>Kalibracija</h3><p>Gorivo, turbo tlak, paljenje i moment, prilagođeno tvom autu.</p></div>
-   <div class="st"><h3>Upis i provjera</h3><p>Checksum, test vožnja i logiranje parametara.</p></div>
-   <div class="st"><h3>Predaja</h3><p>Objasnimo što je promijenjeno i što to znači za održavanje.</p></div>
-  </div>
-  <div class="promise">
-   <div><b>Original uvijek spremljen</b><span>Povratak na tvorničku mapu kad god želiš.</span></div>
-   <div><b>Sigurne granice</b><span>Kalibracija unutar granica motora i mjenjača.</span></div>
-   <div><b>Jasna cijena</b><span>Cijenu znaš prije početka rada.</span></div>
+   <div class="st"><h3>Dijagnostika</h3><p>Provjera auta prije rada.</p></div>
+   <div class="st"><h3>Backup</h3><p>Original ostaje spremljen.</p></div>
+   <div class="st"><h3>Tuning i provjera</h3><p>Kalibracija i test.</p></div>
   </div>
  </div>
 </section>
@@ -113,17 +105,13 @@
 <section class="band" id="faq">
  <div class="wrap faqw">
   <div class="rv">
-   <h2>Pitanja prije odluke</h2>
-   <p class="lead">Iskreni odgovori na ono što nas najčešće pitaju.</p>
-   <a class="btn pri" href="#kontakt">Pitaj nas direktno →</a>
+   <h2>Pitanja</h2>
   </div>
   <div class="faq rv">
-   <details><summary>Hoće li motor izdržati?</summary><p>Kalibriramo unutar sigurnih granica motora, turba i mjenjača. Prije rada radimo dijagnostiku. Ako auto ima kvar ili istrošen dio, reći ćemo ti to prije tuninga, a ne nakon.</p></details>
-   <details><summary>Gubim li tvorničko jamstvo?</summary><p>Izmjena softvera može utjecati na tvorničko jamstvo, posebno kod novijih auta. Ako je auto još pod jamstvom, javi nam prije pa ćemo ti iskreno objasniti opcije.</p></details>
-   <details><summary>Mogu li vratiti originalni softver?</summary><p>Da. Originalnu datoteku spremamo prije bilo kakve izmjene i možemo je vratiti kad god želiš.</p></details>
-   <details><summary>Je li to legalno?</summary><p>Softverska optimizacija je prilagodba postojećih parametara. Promjena snage može imati posljedice za homologaciju i osiguranje, pa te o tome informiramo prije rada. Deaktivacija DPF, EGR i AdBlue sustava dopuštena je samo za vozila izvan javnih cesta.</p></details>
-   <details><summary>Koliko traje?</summary><p>Stage 1 s dijagnostikom i provjerom obično je gotov unutar jednog dana. Točno trajanje: <span class="ph">[POTVRDITI]</span>.</p></details>
-   <details><summary>Koliko košta?</summary><p>Cijena ovisi o autu i usluzi. Ponudu s točnom cijenom dobivaš nakon upita, prije bilo kakvog rada. Okvirno: <span class="ph">[POTVRDITI: Stage 1 od X €]</span>.</p></details>
+   <details><summary>Hoće li motor izdržati?</summary><p>Da. Radimo unutar sigurnih granica motora i mjenjača, uz dijagnostiku prije rada.</p></details>
+   <details><summary>Mogu li se vratiti na original?</summary><p>Da. Originalni softver spremamo prije svake izmjene.</p></details>
+   <details><summary>Što s jamstvom?</summary><p>Izmjena softvera može utjecati na tvorničko jamstvo. Javi nam prije pa ćemo ti reći opcije.</p></details>
+   <details><summary>Koliko košta?</summary><p>Ovisi o autu i usluzi. Cijenu dobivaš nakon upita, prije rada.</p></details>
   </div>
  </div>
 </section>
@@ -131,13 +119,11 @@
 <section class="band" id="kontakt">
  <div class="wrap ct">
   <div class="rv">
-   <h2>Pošalji upit, bez obveze</h2>
-   <p class="lead" style="margin-top:14px">Auto i usluge su već upisani iz konfiguratora. Treba nam samo tvoj kontakt.</p>
+   <h2>Pošalji upit</h2>
+   <p class="lead" style="margin-top:14px">Upiši broj, javimo se.</p>
    <div class="info">
-    <div><span>Web</span><b>eculab.hr</b></div>
     <div><span>Telefon</span><b><a href="tel:+385919445089">+385 91 944 5089</a></b></div>
     <div><span>Instagram</span><b><a href="https://www.instagram.com/eculab.hr/" target="_blank" rel="noopener">@eculab.hr</a></b></div>
-    <div><span>E-mail</span><b>[VAŠ E-MAIL]</b></div>
    </div>
    <div class="wsp" id="wsp"><div class="ecu"><svg viewBox="0 0 480 270" aria-hidden="true">
 <defs><linearGradient id="ecg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#19e3ff" stop-opacity=".06"/></linearGradient>
@@ -149,25 +135,22 @@
 <rect class="chip2" x="209" y="89" width="62" height="92" rx="9"/>
 <text x="240" y="128" text-anchor="middle" class="t1">ECU</text><text x="240" y="150" text-anchor="middle" class="t2">ECULAB</text>
 <path class="wv" d="M214 168 q8 -14 13 0 t13 0 t13 0 t13 0"/>
-</svg><div class="steps3"><span>Dijagnostika</span><span>Kalibracija</span><span>Provjera</span></div></div></div>
+</svg></div></div>
   </div>
   <div>
   <form id="qf" novalidate>
    <div class="sum" id="sum"></div>
-   <details id="carD"><summary>Upiši podatke o autu ručno</summary><div>
+   <details id="carD"><summary>Upiši auto ručno</summary><div>
     <div class="two">
      <label>Marka<input id="fMake" placeholder="npr. Audi" autocomplete="off"></label>
-     <label>Model / godište<input id="fModel" placeholder="npr. A4 B9, 2018." autocomplete="off"></label>
+     <label>Model<input id="fModel" placeholder="npr. A4 2018." autocomplete="off"></label>
     </div>
-    <label>Motor<input id="fEng" placeholder="npr. 2.0 TDI 150 KS" autocomplete="off"></label>
-    <label>Usluge<input id="fSvc" placeholder="npr. Stage 1, Start/Stop" autocomplete="off"></label>
+    <label>Motor<input id="fEng" placeholder="npr. 2.0 TDI 150 KS" autocomplete="off"></label><input id="fSvc" type="hidden">
    </div></details>
-   <label><span>Telefon ili e-mail <em>*</em></span><input id="fCon" placeholder="npr. 091 234 5678" autocomplete="tel" aria-describedby="eCon" required></label>
+   <label><span>Tvoj telefon ili e-mail</span><input id="fCon" placeholder="091 234 5678" autocomplete="tel" aria-describedby="eCon" required></label>
    <p class="err" id="eCon" aria-live="polite"></p>
-   <label>Ime (opcionalno)<input id="fName" autocomplete="given-name" placeholder="Kako da ti se obratimo?"></label>
-   <details id="noteD"><summary>+ Dodaj napomenu (opcionalno)</summary><label><span class="sr">Napomena</span><textarea id="fNote" placeholder="Što želiš postići? Ugrađeni dijelovi, kilometraža…"></textarea></label></details>
    <button class="btn pri big" type="submit" id="fGo">Pošalji upit →</button>
-   <p class="micro">Bez obveze. Odgovaramo s prijedlogom i cijenom, prije bilo kakvog rada. Rok odgovora: <span class="ph">[POTVRDITI]</span></p>
+   <p class="micro">Bez obveze.</p>
    <div class="alt" id="alt"></div>
   </form>
   <div class="thx" id="thx" hidden>
@@ -175,18 +158,13 @@
    <p id="thxP"></p>
    <div id="out"></div>
    <button class="btn" type="button" id="copy">Kopiraj upit</button>
-   <ol class="tl">
-    <li><b>Odgovor</b><span>Javljamo se s prijedlogom rješenja i cijenom.</span></li>
-    <li><b>Dogovor termina</b><span>Biraš termin koji ti odgovara.</span></li>
-    <li><b>Dijagnostika i tuning</b><span>Provjera stanja, kalibracija i provjera rezultata.</span></li>
-   </ol>
    <button class="btn" type="button" id="back">← Uredi upit</button>
   </div>
   </div>
  </div>
 </section>
 
-<footer><div class="wrap"><span>© ECULAB.hr · ECU tuning · TCU · car coding · <a href="https://www.instagram.com/eculab.hr/" target="_blank" rel="noopener" style="color:var(--cy)">Instagram @eculab.hr</a> · <a href="privatnost.html" style="color:var(--mut);text-decoration:underline">Privatnost</a></span><span>Deaktivacija sustava emisija dopuštena je samo za vozila izvan javnih cesta.</span></div></footer>
+<footer><div class="wrap"><span>© ECULAB.hr · <a href="https://www.instagram.com/eculab.hr/" target="_blank" rel="noopener" style="color:var(--cy)">Instagram @eculab.hr</a> · <a href="privatnost.html" style="color:var(--mut);text-decoration:underline">Privatnost</a></span></div></footer>
 <div class="qbar" id="qbar" role="region" aria-label="Tvoj upit"><div class="qt" id="qbT"></div><a class="btn pri" id="qbGo" href="#konfigurator">Provjeri snagu svog auta →</a></div>
 
 <script src="js/cars.js"></script>

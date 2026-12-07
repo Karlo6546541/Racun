@@ -136,9 +136,9 @@ nav ul a:hover{color:var(--cy)}
 .brake b{font-family:'Unbounded';font-weight:500;font-size:clamp(15px,1.8vw,20px)}
 @media(max-width:700px){.sc{min-height:0;padding:22px}.sc .vis{width:90px;height:90px}.sc .num{font-size:56px}.brake{border-radius:22px;padding:14px 16px;bottom:104px;gap:10px;flex-direction:column;width:max-content}.brake b{text-align:center}.svc.braked .sc .add{visibility:hidden}}
 /* process */
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px;counter-reset:s}
-@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;counter-reset:s}
+@media(max-width:960px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}}
 .st{border-top:2px solid var(--line);padding-top:18px;position:relative}
 .st:before{counter-increment:s;content:counter(s);font-family:'Unbounded';font-size:13px;color:var(--cy);display:block;margin-bottom:10px}
 .st.lit{border-color:var(--cy)}

@@ -11,17 +11,17 @@ const DB=window.CARDB||{};
 const WANTS=[['tcu','TCU · mjenjač'],['tva','TVA · odziv gasa'],['ss','Start / Stop'],['pb','Pops & Bangs'],['dpf','DPF · EGR · AdBlue'],['code','Car coding'],['kafas','KAFAS kamere'],['cp','CarPlay · Android Auto'],['prog','Programiranje']];
 const NAME=Object.assign({s1:'Stage 1',s2:'Stage 2'},Object.fromEntries(WANTS));
 const SV=[
- ['s1','Stage 1','Softverska optimizacija bez izmjene hardvera. Više snage i momenta, oštriji odziv.','M13 2L4 14h7l-1 8 9-12h-7z'],
- ['s2','Stage 2','Kalibracija za ugrađene dodatke: downpipe, intercooler, usis. Mapa za tvoj paket.','M7 7h10v10H7zM9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5'],
- ['tcu','TCU · mjenjač','Brže promjene, veći limit momenta, launch control i prilagodba tuningu motora.','M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'],
- ['tva','TVA · odziv gasa','Direktniji odziv papučice gasa. Auto reagira odmah, bez zadrške.','M4 17a8 8 0 1116 0M12 17l4-6'],
- ['ss','Start / Stop','Trajna deaktivacija Start/Stop sustava u softveru, bez dodatnih uređaja.','M12 3v9M6.5 7a8 8 0 1011 0'],
- ['pb','Pops & Bangs','Sportski zvuk ispuha pri otpuštanju gasa, intenzitet po želji.','M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-4 3-6 1 2 2 2 3 0z'],
- ['dpf','DPF · EGR · AdBlue','Dijagnostika, regeneracija i rješavanje grešaka sustava za emisije.','M3 5h18l-7 8v6l-4-2v-4z','Deaktivacija sustava emisija dopuštena je samo za vozila izvan javnih cesta.'],
- ['code','Car coding','Skrivene funkcije: svjetla, komfor, prikazi instrumenata, asistenti.','M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12'],
- ['kafas','KAFAS kamere','Programiranje i kalibracija KAFAS / ADAS kamera nakon zamjene stakla.','M3 7h18v12H3zM12 9.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM8 7l1.5-2h5L16 7'],
- ['cp','CarPlay · Android Auto','Aktivacija Apple CarPlay i Android Auto, žično i bežično, gdje je podržano.','M7 2h10v20H7zM11 18h2'],
- ['prog','Programiranje i kalibracije','Moduli, retrofit, ažuriranja, adaptacije mjenjača, kut volana, ADAS.','M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9a4 4 0 00-2-2z']];
+ ['s1','Stage 1','Više snage i momenta, softverski.','M13 2L4 14h7l-1 8 9-12h-7z'],
+ ['s2','Stage 2','Za auta s downpipeom, intercoolerom i usisom.','M7 7h10v10H7zM9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5'],
+ ['tcu','TCU · mjenjač','Brže promjene, veći limit momenta.','M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'],
+ ['tva','TVA · odziv gasa','Brži odziv gasa.','M4 17a8 8 0 1116 0M12 17l4-6'],
+ ['ss','Start / Stop','Trajno isključenje u softveru.','M12 3v9M6.5 7a8 8 0 1011 0'],
+ ['pb','Pops & Bangs','Sportski zvuk ispuha.','M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-4 3-6 1 2 2 2 3 0z'],
+ ['dpf','DPF · EGR · AdBlue','Dijagnostika i rješavanje grešaka.','M3 5h18l-7 8v6l-4-2v-4z','Deaktivacija sustava emisija dopuštena je samo za vozila izvan javnih cesta.'],
+ ['code','Car coding','Skrivene funkcije: svjetla, komfor, prikazi.','M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12'],
+ ['kafas','KAFAS kamere','Kalibracija kamere nakon zamjene stakla.','M3 7h18v12H3zM12 9.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM8 7l1.5-2h5L16 7'],
+ ['cp','CarPlay · Android Auto','Aktivacija gdje je podržano.','M7 2h10v20H7zM11 18h2'],
+ ['prog','Programiranje i kalibracije','Moduli, retrofit, ažuriranja.','M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9a4 4 0 00-2-2z']];
 
 /* stvarni podaci iz baze; red: [motor,gorivo,KS,Nm,godišta,S1 KS,S1 Nm,S2 KS,S2 Nm,ECU,procjena,kW] */
 function gain(e,stage){return stage===1?(e[5]?{p:e[5],t:e[6]}:null):(e[7]?{p:e[7],t:e[8]}:null)}
@@ -126,19 +126,17 @@ function msg(r){
   return `Pozdrav, zanima me ${svc.join(', ')||'tuning'}`+(e?` za ${S.b} ${S.m} ${e[0]} (${KWe(e)} kW / ${e[2]} KS / ${e[3]} Nm, ${e[4]}${codeOf(S.b,e)?', '+codeOf(S.b,e):''}).`:'.')+(r&&r.st?` Okvirni cilj: ${r.p1} KS / ${r.t1} Nm.`:'');
 }
 function links(r){
-  const m=msg(r),wa=$('#goWa'),ml=$('#goMail');
+  const m=msg(r),wa=$('#goWa'),cl=$('#goCall');cl.href=CONTACT.phone?'tel:+'+CONTACT.phone:'#kontakt';
   if(CONTACT.phone){wa.href='https://wa.me/'+CONTACT.phone+'?text='+encodeURIComponent(m);wa.target='_blank'}else{wa.href='#kontakt';wa.removeAttribute('target')}
-  if(CONTACT.email){ml.href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Upit ECULAB')+'&body='+encodeURIComponent(m)}else ml.href='#kontakt';
-  if(CONTACT.phone&&COARSE){wa.classList.add('pri');$('#goForm').classList.remove('pri');wa.textContent='Pošalji na WhatsApp →'}
-  $('#alt').innerHTML=(CONTACT.phone?`<a href="${wa.href}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+${CONTACT.phone}">Nazovi</a>`:'')+(CONTACT.email?`<a href="${ml.href}">E-mail</a>`:'')+`<a href="https://www.instagram.com/eculab.hr/" target="_blank" rel="noopener">Instagram</a>`;
+  $('#alt').innerHTML=(CONTACT.phone?`<a href="${wa.href}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+${CONTACT.phone}">Nazovi</a>`:'');
 }
 function fillForm(r){
   const e=eng();
-  if(S.b)$('#fMake').value=S.b;if(S.m)$('#fModel').value=S.m+(e?' ('+e[4]+')':'');
+  if(S.b)$('#fMake').value=S.b;if(S.m)$('#fModel').value=S.m+(e&&e[4]?' ('+e[4]+')':'');
   if(e)$('#fEng').value=`${e[0]} ${KWe(e)} kW / ${e[2]} KS / ${e[3]} Nm (${FUEL[e[1]]}${codeOf(S.b,e)?', '+codeOf(S.b,e):''})`;
   $('#fSvc').value=[r&&r.st?NAME[r.st]:null,...[...S.want].map(k=>NAME[k])].filter(Boolean).join(', ');
   const svc=[r&&r.st?NAME[r.st]:null,...[...S.want].map(k=>NAME[k])].filter(Boolean);
-  $('#sum').innerHTML=`<div class="sum-h"><b>Tvoj upit</b><a href="#konfigurator">${e?'Uredi':'Odaberi auto'}</a></div>`+(e?`<dl><dt>Auto</dt><dd>${esc(S.b+' '+S.m)} (${esc(e[4])})</dd><dt>Motor</dt><dd>${esc(e[0])} · ${KWe(e)} kW / ${e[2]} KS${codeOf(S.b,e)?' · '+esc(codeOf(S.b,e)):''}</dd><dt>Usluge</dt><dd>${svc.length?esc(svc.join(', ')):'po dogovoru'}</dd>${r.st?`<dt>Okvirni cilj</dt><dd>${r.p1} KS / ${r.t1} Nm</dd>`:''}</dl>`:`<p class="empty">Auto još nije odabran. Odaberi ga u konfiguratoru ili upiši podatke ručno.${svc.length?' Usluge: '+esc(svc.join(', '))+'.':''}</p>`);
+  $('#sum').innerHTML=`<div class="sum-h"><b>Tvoj upit</b><a href="#konfigurator">${e?'Uredi':'Odaberi auto'}</a></div>`+(e?`<dl><dt>Auto</dt><dd>${esc(S.b+' '+S.m)}${e[4]?' ('+esc(e[4])+')':''}</dd><dt>Motor</dt><dd>${esc(e[0])} · ${KWe(e)} kW / ${e[2]} KS${codeOf(S.b,e)?' · '+esc(codeOf(S.b,e)):''}</dd><dt>Usluge</dt><dd>${svc.length?esc(svc.join(', ')):'po dogovoru'}</dd>${r.st?`<dt>Okvirni cilj</dt><dd>${r.p1} KS / ${r.t1} Nm</dd>`:''}</dl>`:`<p class="empty">Auto još nije odabran.${svc.length?' Usluge: '+esc(svc.join(', '))+'.':''}</p>`);
   if(e)$('#carD').open=false;else if(!$('#carD').dataset.touched)$('#carD').open=true;
   $('#fGo').textContent=e?`Pošalji upit za ${S.m} ${e[0]} →`:'Pošalji upit →';
 }
@@ -217,7 +215,6 @@ function tick(now){
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-$('#goForm').addEventListener('click',()=>setTimeout(()=>$('#fCon').focus({preventScroll:true}),700));
 
 /* ---------- services: turbo track (scroll-driven, brake on Stage 1) ---------- */
 const track=$('#track'),trkWrap=$('#trkWrap'),svcSec=$('#usluge'),hd2=$('#hd2'),speed=$('#speed'),brake=$('#brake'),sflash=$('#sflash'),prog=$('#prog');
@@ -278,12 +275,12 @@ fCon.addEventListener('input',()=>vCon(touched));fCon.addEventListener('blur',()
 $('#carD').addEventListener('toggle',function(){if(this.open)this.dataset.touched=1});
 $('#qf').addEventListener('submit',e=>{
   e.preventDefault();touched=true;if(!vCon(true)){fCon.focus();return}
-  const r=calc(),nm=$('#fName').value.trim();
-  const t=`UPIT · ECULAB.HR${nm?'\nIme: '+nm:''}\nVozilo: ${$('#fMake').value||'-'} ${$('#fModel').value||''}\nMotor: ${$('#fEng').value||'-'}\nUsluge: ${$('#fSvc').value||'po dogovoru'}${r&&r.st?`\nOkvirni cilj: ${r.p1} KS / ${r.t1} Nm (procjena)`:''}\nKontakt: ${fCon.value.trim()}\nNapomena: ${$('#fNote').value.trim()||'-'}`;
+  const r=calc();
+  const t=`UPIT · ECULAB.HR\nVozilo: ${$('#fMake').value||'-'} ${$('#fModel').value||''}\nMotor: ${$('#fEng').value||'-'}\nUsluge: ${$('#fSvc').value||'po dogovoru'}${r&&r.st?`\nOkvirni cilj: ${r.p1} KS / ${r.t1} Nm (procjena)`:''}\nKontakt: ${fCon.value.trim()}`;
   const o=$('#out');o.textContent=t;o.style.display='block';$('#copy').style.display='inline-flex';$('#copy').textContent='Kopiraj upit';
   let p;
-  if(CONTACT.phone){window.open('https://wa.me/'+CONTACT.phone+'?text='+encodeURIComponent(t),'_blank','noopener');p='Otvorili smo WhatsApp s tvojim upitom. Samo pritisni Pošalji. Ako se nije otvorio, kopiraj upit ispod.'}
-  else if(CONTACT.email){location.href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Upit ECULAB')+'&body='+encodeURIComponent(t);p='Otvorili smo e-mail s tvojim upitom. Samo ga pošalji. Ako se nije otvorio, kopiraj upit ispod.'}
+  if(CONTACT.phone){window.open('https://wa.me/'+CONTACT.phone+'?text='+encodeURIComponent(t),'_blank','noopener');p='WhatsApp je otvoren s tvojim upitom. Samo pritisni Pošalji.'}
+  else if(CONTACT.email){location.href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Upit ECULAB')+'&body='+encodeURIComponent(t);p='E-mail je otvoren s tvojim upitom. Samo ga pošalji.'}
   else p='Kopiraj upit i pošalji ga na <span class="ph">[VAŠ BROJ TELEFONA]</span> (WhatsApp ili SMS) ili na <span class="ph">[VAŠ E-MAIL]</span>.';
   $('#thxP').innerHTML=p;$('#qf').hidden=true;const th=$('#thx');th.hidden=false;
   const h=$('#thxH');h.tabIndex=-1;h.focus({preventScroll:true});th.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
