@@ -155,28 +155,28 @@ const chart=$('#chart');let HV=null;const shp=f=>f==='d'?'d':(f==='t'||f==='h')?
 const ease3=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 function drawChart(){
   const W=chart.clientWidth,H=chart.clientHeight;if(!W)return;
-  const r=calc(),f=shp(r?r.e[1]:EXE[1]),sm=W<520,fs=sm?12:11;
+  const r=calc(),f=shp(r?r.e[1]:EXE[1]),sm=W<520,fs=sm?12:13;
   const p0=C.p0||0,p1=C.p1||0,t0=C.t0||0,t1=C.t1||0;
-  const L=sm?36:44,R=sm?40:50,T=28,B=28,iw=W-L-R,ih=H-T-B;
+  const L=sm?40:50,R=sm?44:56,T=34,B=32,iw=W-L-R,ih=H-T-B;
   const rmax=f==='d'?4800:f==='t'?6600:7000,PM=Math.max(100,Math.ceil(Math.max(p1,p0,1)*1.15/50)*50),TM=Math.max(200,Math.ceil(Math.max(t1,t0,1)*1.15/100)*100);
   const X=v=>L+(v-1000)/(rmax-1000)*iw,YP=v=>T+ih-v/PM*ih,YT=v=>T+ih-v/TM*ih;
   const mono=`font-family="JetBrains Mono" font-size="${fs}"`;
   let s='';
-  for(let i=0;i<=4;i++){const y=T+ih*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#ffffff10"/><text x="${L-6}" y="${y+4}" text-anchor="end" fill="#19e3ff" ${mono}>${Math.round(PM*(1-i/4))}</text><text x="${W-R+6}" y="${y+4}" fill="#ff6a2a" ${mono}>${Math.round(TM*(1-i/4))}</text>`}
-  const step=sm?2000:1000;for(let v=1000;v<=rmax;v+=step)s+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" fill="#a3afbf" ${mono}>${v}</text>`;
-  if(!sm)s+=`<text x="${W-R}" y="${H-8}" text-anchor="end" fill="#a3afbf" ${mono}>o/min</text>`;
+  for(let i=0;i<=4;i++){const y=T+ih*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#ffffff1c"/><text x="${L-6}" y="${y+4}" text-anchor="end" fill="#19e3ff" ${mono}>${Math.round(PM*(1-i/4))}</text><text x="${W-R+6}" y="${y+4}" fill="#ff6a2a" ${mono}>${Math.round(TM*(1-i/4))}</text>`}
+  const step=sm?2000:1000;for(let v=1000;v<=rmax;v+=step)s+=`<text x="${X(v)}" y="${H-9}" text-anchor="middle" fill="#c3ccd8" ${mono}>${v}</text>`;
+  if(!sm)s+=`<text x="${W-R}" y="${H-9}" text-anchor="end" fill="#c3ccd8" ${mono}>o/min</text>`;
   s+=`<text x="${L-6}" y="12" text-anchor="end" fill="#19e3ff" ${mono}>KS</text><text x="${W-R+6}" y="12" fill="#ff6a2a" ${mono}>Nm</text>`;
   if(p0>1){
     const c0=curves(f,p0,t0,false),c1=curves(f,p1,t1,true),same=Math.abs(p1-p0)<1;
     const path=(c,i,Y)=>c.map((q,k)=>(k?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[i]).toFixed(1)).join('');
     const pr=RM?1:ease3((performance.now()-RV.t0)/1100);
     s+=`<clipPath id="rvc"><rect x="0" y="0" width="${(L+iw*pr+1).toFixed(1)}" height="${H}"/></clipPath>`;
-    s+=`<path d="${path(c0,2,YP)}" fill="none" stroke="#7b8796" stroke-width="2" stroke-dasharray="5 5"/><path d="${path(c0,1,YT)}" fill="none" stroke="#7b8796" stroke-width="2" stroke-dasharray="2 4"/>`;
+    s+=`<path d="${path(c0,2,YP)}" fill="none" stroke="#aab4c2" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(c0,1,YT)}" fill="none" stroke="#aab4c2" stroke-width="2" stroke-dasharray="2 5"/>`;
     if(!same){
-      s+=`<g clip-path="url(#rvc)"><path d="${path(c1,2,YP)}L${X(c1[c1.length-1][0])} ${T+ih}L${L} ${T+ih}Z" fill="url(#gp)" opacity=".5"/><path d="${path(c1,2,YP)}" fill="none" stroke="#19e3ff" stroke-width="2.5" filter="url(#gl)"/><path d="${path(c1,1,YT)}" fill="none" stroke="#ff6a2a" stroke-width="2.5" filter="url(#gl)"/></g>`;
+      s+=`<g clip-path="url(#rvc)"><path d="${path(c1,2,YP)}L${X(c1[c1.length-1][0])} ${T+ih}L${L} ${T+ih}Z" fill="url(#gp)" opacity=".5"/><path d="${path(c1,2,YP)}" fill="none" stroke="#19e3ff" stroke-width="3.2" filter="url(#gl)"/><path d="${path(c1,1,YT)}" fill="none" stroke="#ff6a2a" stroke-width="3.2" filter="url(#gl)"/></g>`;
       if(pr>.97&&HV==null){
         let ip=0,it=0;c1.forEach((q,k)=>{if(q[2]>c1[ip][2])ip=k;if(q[1]>c1[it][1]+.01)it=k});
-        const pk=(x,y,col,txt,up)=>{const anc=x>W-R-80?'end':x<L+80?'start':'middle';return `<circle cx="${x}" cy="${y}" r="9" fill="${col}" opacity=".18"/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><text x="${x}" y="${up?y-14:y+22}" text-anchor="${anc}" fill="${col}" font-family="JetBrains Mono" font-size="${fs+1}" font-weight="600">${txt}</text>`};
+        const pk=(x,y,col,txt,up)=>{const anc=x>W-R-80?'end':x<L+80?'start':'middle';return `<circle cx="${x}" cy="${y}" r="9" fill="${col}" opacity=".18"/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><text x="${x}" y="${up?y-14:y+22}" text-anchor="${anc}" fill="${col}" font-family="JetBrains Mono" font-size="${fs+2}" font-weight="700" stroke="#0b0f14" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${txt}</text>`};
         const xp=X(c1[ip][0]),yp=YP(c1[ip][2]),xt=X(c1[it][0]),yt=YT(c1[it][1]);
         s+=pk(xt,yt,'#ff6a2a',`${Math.round(c1[it][1])} Nm @ ${c1[it][0]}`,true)+pk(xp,yp,'#19e3ff',`${Math.round(c1[ip][2])} KS @ ${c1[ip][0]}`,Math.abs(yp-yt)>40||yp<yt);
       }
@@ -192,7 +192,7 @@ function drawChart(){
   }
   chart.innerHTML=`<defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19e3ff" stop-opacity=".35"/><stop offset="1" stop-color="#19e3ff" stop-opacity="0"/></linearGradient><filter id="gl" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`+s;
 }
-const hov=ev=>{const b=chart.getBoundingClientRect(),f=shp(calc()?calc().e[1]:EXE[1]),rmax=f==='d'?4800:f==='t'?6600:7000,sm=b.width<520,L=sm?36:44,R=sm?40:50;const x=ev.clientX-b.left;HV=x<L-10||x>b.width-R+10?null:1000+Math.max(0,Math.min(1,(x-L)/(b.width-L-R)))*(rmax-1000);drawChart()};
+const hov=ev=>{const b=chart.getBoundingClientRect(),f=shp(calc()?calc().e[1]:EXE[1]),rmax=f==='d'?4800:f==='t'?6600:7000,sm=b.width<520,L=sm?40:50,R=sm?44:56;const x=ev.clientX-b.left;HV=x<L-10||x>b.width-R+10?null:1000+Math.max(0,Math.min(1,(x-L)/(b.width-L-R)))*(rmax-1000);drawChart()};
 chart.addEventListener('pointermove',hov);chart.addEventListener('pointerdown',hov);
 chart.addEventListener('pointerleave',()=>{HV=null;drawChart()});
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){if(!carKey)RV.t0=performance.now();o.disconnect()}},{threshold:.4}).observe(chart);
