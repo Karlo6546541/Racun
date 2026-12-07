@@ -62,5 +62,5 @@ Izvori: [zakon.hr: Pravilnik NN 125/2025](https://zakon.hr/c/podzakonski-propis/
 
 - `eculab-nagradna-igra-reel.mp4`: Reel 1080×1920, 18 s, 30 fps. Glazbu dodaj u Instagramu (trending audio).
 - `post-nagradna-igra.jpg`: objava u feedu, 1080×1350.
-- `story-nagradna-igra.jpg` i `story-kraj.jpg`: storyji, 1080×1920.
+- `story-nagradna-igra.jpg`, `story-1-8-tfsi.jpg` i `story-kraj.jpg`: storyji, 1080×1920.
 - `reel.html`: izvor animacije (renderira se Playwrightom).
