@@ -176,9 +176,9 @@ function drawChart(){
       s+=`<g clip-path="url(#rvc)"><path d="${path(c1,2,YP)}L${X(c1[c1.length-1][0])} ${T+ih}L${L} ${T+ih}Z" fill="url(#gp)" opacity=".5"/><path d="${path(c1,2,YP)}" fill="none" stroke="#19e3ff" stroke-width="3.2" filter="url(#gl)"/><path d="${path(c1,1,YT)}" fill="none" stroke="#ff6a2a" stroke-width="3.2" filter="url(#gl)"/></g>`;
       if(pr>.97&&HV==null){
         let ip=0,it=0;c1.forEach((q,k)=>{if(q[2]>c1[ip][2])ip=k;if(q[1]>c1[it][1]+.01)it=k});
-        const pk=(x,y,col,txt,up)=>{const anc=x>W-R-80?'end':x<L+80?'start':'middle';return `<circle cx="${x}" cy="${y}" r="9" fill="${col}" opacity=".18"/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><text x="${x}" y="${up?y-14:y+22}" text-anchor="${anc}" fill="${col}" font-family="JetBrains Mono" font-size="${fs+2}" font-weight="700" stroke="#0b0f14" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${txt}</text>`};
+        const pk=(x,y,col,txt,up)=>{const f2=fs+2,w=txt.length*f2*.62+26,h=f2+16,base=up?y-16:y+26,anc=x>W-R-80?'end':x<L+80?'start':'middle',rx=anc==='end'?x-w+10:anc==='start'?x-10:x-w/2,ry=base-f2-4;return `<circle cx="${x}" cy="${y}" r="9" fill="${col}" opacity=".18"/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><g class="gl"><rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${h/2}" fill="#0c121b" fill-opacity=".62"/><rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${h/2}" fill="url(#gg)" stroke="url(#gs)" stroke-width="1"/><text x="${(rx+w/2).toFixed(1)}" y="${base}" text-anchor="middle" fill="${col}" font-family="JetBrains Mono" font-size="${f2}" font-weight="700">${txt}</text></g>`};
         const xp=X(c1[ip][0]),yp=YP(c1[ip][2]),xt=X(c1[it][0]),yt=YT(c1[it][1]);
-        s+=pk(xt,yt,'#ff6a2a',`${Math.round(c1[it][1])} Nm @ ${c1[it][0]}`,true)+pk(xp,yp,'#19e3ff',`${Math.round(c1[ip][2])} KS @ ${c1[ip][0]}`,Math.abs(yp-yt)>40||yp<yt);
+        s+=pk(xt,yt,'#ff6a2a',`${Math.round(c1[it][1])} Nm @ ${c1[it][0]}`,true)+pk(xp,yp,'#19e3ff',`${Math.round(c1[ip][2])} KS @ ${c1[ip][0]}`,Math.abs(xp-xt)<(sm?170:200)?false:(Math.abs(yp-yt)>40||yp<yt));
       }
     }
     if(HV!=null){
@@ -186,11 +186,11 @@ function drawChart(){
       s+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ih}" stroke="#ffffff55" stroke-dasharray="3 3"/>`;
       [[c0[k][2],YP,'#7b8796'],[c0[k][1],YT,'#7b8796'],[c1[k][2],YP,'#19e3ff'],[c1[k][1],YT,'#ff6a2a']].forEach(([v,Y,col])=>s+=`<circle cx="${x}" cy="${Y(v)}" r="4" fill="${col}" stroke="#05070a" stroke-width="2"/>`);
       const bw=sm?150:186,bh=same?62:78,bx=Math.max(4,Math.min(W-bw-4,x+12+bw>W-R?x-12-bw:x+12)),by=T+6;
-      s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="#05070af0" stroke="#ffffff22"/><text x="${bx+12}" y="${by+20}" fill="#a3afbf" ${mono}>${rpm} o/min</text>`+
+      s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="16" fill="#0c121b" fill-opacity=".88"/><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="16" fill="url(#gg)" stroke="url(#gs)"/><text x="${bx+12}" y="${by+20}" fill="#a3afbf" ${mono}>${rpm} o/min</text>`+
         `<text x="${bx+12}" y="${by+42}" fill="#19e3ff" ${mono}>${Math.round(c0[k][2])}${same?'':' → '+Math.round(c1[k][2])} KS</text><text x="${bx+12}" y="${by+(same?58:62)}" fill="#ff6a2a" ${mono}>${Math.round(c0[k][1])}${same?'':' → '+Math.round(c1[k][1])} Nm</text>`;
     }
   }
-  chart.innerHTML=`<defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19e3ff" stop-opacity=".35"/><stop offset="1" stop-color="#19e3ff" stop-opacity="0"/></linearGradient><filter id="gl" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`+s;
+  chart.innerHTML=`<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19e3ff" stop-opacity=".35"/><stop offset="1" stop-color="#19e3ff" stop-opacity="0"/></linearGradient><filter id="gl" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`+s;
 }
 const hov=ev=>{const b=chart.getBoundingClientRect(),f=shp(calc()?calc().e[1]:EXE[1]),rmax=f==='d'?4800:f==='t'?6600:7000,sm=b.width<520,L=sm?40:50,R=sm?44:56;const x=ev.clientX-b.left;HV=x<L-10||x>b.width-R+10?null:1000+Math.max(0,Math.min(1,(x-L)/(b.width-L-R)))*(rmax-1000);drawChart()};
 chart.addEventListener('pointermove',hov);chart.addEventListener('pointerdown',hov);
