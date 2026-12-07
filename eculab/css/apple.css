@@ -1,0 +1,68 @@
+/* Minimalistički stil: puno praznog prostora, jedan naglasak, velika tipografija */
+:root{--bg:#000;--bg2:#000;--card:#1d1d1f;--line:#2a2a2d;--tx:#f5f5f7;--mut:#86868b;--cy:#2997ff;--or:#ff9f0a;--ok:#30d158}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue','Space Grotesk',system-ui,sans-serif;background:#000;letter-spacing:-.011em}
+.amb{display:none}
+h1,h2,h3,.logo,.promise b,.st h3{font-family:inherit;font-weight:700;letter-spacing:-.04em}
+h2{font-size:clamp(34px,5.5vw,64px);line-height:1.04}
+.lead{font-size:clamp(19px,2.2vw,24px);color:var(--mut)}
+.band{padding:clamp(80px,12vw,150px) 0}
+/* gumbi */
+.btn{border:0;background:#1d1d1f;color:var(--tx);min-height:50px;padding:0 28px;font-size:17px;font-weight:500;box-shadow:none;backdrop-filter:none}
+.btn:hover{background:#2c2c2e;transform:none;border:0}
+.btn.pri{background:#0071e3;color:#fff;box-shadow:none}
+.btn.pri:hover{background:#0077ed;box-shadow:none}
+.btn.big{min-height:58px;font-size:18px}
+/* nav */
+nav,nav.solid{background:#000000b3;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:0}
+nav .wrap{height:56px}
+.logo{font-size:15px;letter-spacing:.16em}
+.logo i{border-color:#fff}.logo i:after{background:#fff}
+nav .btn.pri{min-height:34px!important;padding:0 16px!important;font-size:14px}
+/* hero */
+.hero{align-items:center;text-align:center;justify-content:center}
+.hero:after{background:radial-gradient(ellipse at center,#00000066,#000 85%)}
+.hero .wrap{padding:0 max(5vw,18px);display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(56px,11vw,140px);max-width:none;line-height:.98}
+.hero h1 em{color:#fff}
+.hero .lead{margin:22px 0 34px;color:#d2d2d7}
+.hero .row{justify-content:center}
+.trust{display:none}
+/* konfigurator */
+.cfg-head{text-align:center;margin-bottom:36px}
+.cfg-head h2{margin:0 auto}
+.card,.k,.dyno,.sum,.na,.ben+.na{background:#1d1d1f!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:28px}
+.card:before,.card:after{display:none}
+.card{padding:clamp(22px,4vw,48px)}
+.k{background:#000!important;border-radius:22px}
+.srch input,.pick select,input,textarea,select{background:#000!important;border:1px solid #38383c!important;border-radius:14px;box-shadow:none}
+input:focus,select:focus,textarea:focus{border-color:#0071e3!important;outline:0}
+.exb{display:none}
+.ben{display:none}
+.dyno .hint{display:none}
+.note{text-align:center;color:var(--mut)}
+.quick button,.quick a,.stg button,.opts button{background:#000;border:1px solid #38383c;box-shadow:none;backdrop-filter:none}
+.stg button[aria-pressed=true],.quick button:hover{background:#fff;color:#000;border-color:#fff}
+.addon{margin:18px 0}
+.addon summary{cursor:pointer;color:#2997ff;font-size:17px;list-style:none;text-align:center}
+.addon summary::-webkit-details-marker{display:none}
+.addon[open] summary{margin-bottom:14px}
+.send{justify-content:center}
+#goWa{min-width:min(100%,360px)}
+.qbar{background:#1d1d1fe6;border:0;backdrop-filter:blur(20px);box-shadow:0 10px 40px #000a}
+.qbar .btn.pri{background:#0071e3;color:#fff}
+.qbar .n{background:#fff;color:#000}
+/* kontakt */
+.wsp{display:none}
+.info>div{border-color:#2a2a2d}
+#kontakt .lead{display:none}
+details summary{color:#2997ff}
+.micro{margin-top:0}
+.alt a{background:transparent;border:0;color:#2997ff}
+.thx h3{font-family:inherit;font-weight:700}
+footer{border:0;color:var(--mut)}
+.send{grid-template-columns:minmax(0,1fr);max-width:420px;margin:26px auto 0}
+.send .btn{width:100%}
+.btn:not(.pri){background:#2c2c2e!important;box-shadow:none!important;border:0!important}
+.btn:not(.pri):hover{background:#3a3a3c!important}
+form{background:#1d1d1f!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:28px}
+#ttl,.ttl,.k b,.sum-h b{font-family:inherit!important;font-weight:700;letter-spacing:-.03em}

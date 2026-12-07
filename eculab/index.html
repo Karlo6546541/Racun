@@ -19,13 +19,14 @@
 <link rel="preload" href="fonts/Unbounded-latin-ext-80da0c.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/apple.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutomotiveBusiness","name":"ECULAB","url":"https://eculab.hr/","telephone":"+385919445089","image":"https://eculab.hr/media/hero.jpg","description":"ECU i TCU tuning, Stage 1 i Stage 2, car coding, KAFAS kamere i programiranje.","sameAs":["https://www.instagram.com/eculab.hr/"]}</script>
 </head>
 <body>
 <div class="amb" aria-hidden="true"></div>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top"><i></i>ECULAB<small>.hr</small></a>
-  <ul><li><a href="#konfigurator">Provjeri snagu</a></li><li><a href="#usluge">Usluge</a></li><li><a href="#proces">Kako radimo</a></li><li><a href="#faq">Pitanja</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  
   <a class="btn pri" href="#kontakt" style="min-height:42px;padding:0 18px">Pošalji upit</a>
 </div></nav>
 
@@ -33,16 +34,16 @@
   <img class="po" src="media/hero.jpg" alt="">
   <video id="hv" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="wrap">
-    <h1 class="rise">Vidi koliko tvoj auto <em>stvarno</em> može.</h1>
-    <p class="lead rise" style="animation-delay:.15s">Odaberi auto i odmah vidi koliko snage i momenta dobiva.</p>
-    <div class="row rise" style="animation-delay:.3s"><a class="btn pri" href="#konfigurator">Provjeri snagu svog auta →</a></div>
+    <h1 class="rise">Tvoj auto.<br><em>Jači.</em></h1>
+    <p class="lead rise" style="animation-delay:.15s">Odaberi auto. Vidi razliku.</p>
+    <div class="row rise" style="animation-delay:.3s"><a class="btn pri" href="#konfigurator">Provjeri snagu</a></div>
     <div class="trust rise" style="animation-delay:.45s"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Original uvijek spremljen</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cijena prije rada</span></div>
   </div>
 </header>
 
 <section class="band cfg" id="konfigurator">
  <div class="wrap">
-  <div class="cfg-head rv"><div><h2>Provjeri snagu svog auta</h2><p class="lead" style="margin-top:12px">Odaberi auto i vidi rezultat.</p></div></div>
+  <div class="cfg-head rv"><div><h2>Odaberi auto.</h2></div></div>
   <div class="card rv">
    <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="q" type="search" placeholder="Upiši auto, npr. Golf 2.0 TDI" autocomplete="off" aria-label="Pretraži auto ili motor">
@@ -68,9 +69,9 @@
     <div class="fig"><svg id="chart" role="img" aria-label="Graf snage i momenta prije i poslije tuninga"></svg></div>
     
    </div>
-   <div class="addon"><p>Dodaj još:</p><div class="opts" id="wants"></div></div>
+   <details class="addon"><summary>Dodaj usluge</summary><div class="opts" id="wants"></div></details>
    <div class="send">
-    <a class="btn pri big" id="goWa" href="#kontakt" target="_blank" rel="noopener">Pošalji upit na WhatsApp →</a>
+    <a class="btn pri big" id="goWa" href="#kontakt" target="_blank" rel="noopener">Pošalji na WhatsApp</a>
     <a class="btn" id="goCall" href="#kontakt">Nazovi</a>
    </div>
    <p class="note">Okvirne vrijednosti. Cijenu znaš prije rada.</p>
@@ -78,9 +79,9 @@
  </div>
 </section>
 
-<div class="brands" aria-hidden="true"><div id="brandRun"></div></div>
+<div class="brands" hidden aria-hidden="true"><div id="brandRun"></div></div>
 
-<section class="svc" id="usluge">
+<section class="svc" id="usluge" hidden>
  <div class="pin">
   <div class="wrap hd2" id="hd2"><h2>Usluge</h2><p class="lead" style="margin-top:10px">Dodaj u upit što te zanima.</p></div>
   <div class="speed" id="speed" aria-hidden="true"></div>
@@ -91,7 +92,7 @@
  </div>
 </section>
 
-<section class="band" id="proces" style="background:var(--bg2)">
+<section class="band" id="proces" hidden>
  <div class="wrap">
   <div class="rv"><h2>Kako radimo</h2></div>
   <div class="steps" id="steps">
@@ -102,7 +103,7 @@
  </div>
 </section>
 
-<section class="band" id="faq">
+<section class="band" id="faq" hidden>
  <div class="wrap faqw">
   <div class="rv">
    <h2>Pitanja</h2>
@@ -119,8 +120,7 @@
 <section class="band" id="kontakt">
  <div class="wrap ct">
   <div class="rv">
-   <h2>Pošalji upit</h2>
-   <p class="lead" style="margin-top:14px">Upiši broj, javimo se.</p>
+   <h2>Pošalji upit.</h2>
    <div class="info">
     <div><span>Telefon</span><b><a href="tel:+385919445089">+385 91 944 5089</a></b></div>
     <div><span>Instagram</span><b><a href="https://www.instagram.com/eculab.hr/" target="_blank" rel="noopener">@eculab.hr</a></b></div>
@@ -140,14 +140,14 @@
   <div>
   <form id="qf" novalidate>
    <div class="sum" id="sum"></div>
-   <details id="carD"><summary>Upiši auto ručno</summary><div>
+   <details id="carD"><summary>Auto nije na popisu?</summary><div>
     <div class="two">
      <label>Marka<input id="fMake" placeholder="npr. Audi" autocomplete="off"></label>
      <label>Model<input id="fModel" placeholder="npr. A4 2018." autocomplete="off"></label>
     </div>
     <label>Motor<input id="fEng" placeholder="npr. 2.0 TDI 150 KS" autocomplete="off"></label><input id="fSvc" type="hidden">
    </div></details>
-   <label><span>Tvoj telefon ili e-mail</span><input id="fCon" placeholder="091 234 5678" autocomplete="tel" aria-describedby="eCon" required></label>
+   <label><span>Telefon</span><input id="fCon" placeholder="Tvoj broj telefona" autocomplete="tel" aria-describedby="eCon" required></label>
    <p class="err" id="eCon" aria-live="polite"></p>
    <button class="btn pri big" type="submit" id="fGo">Pošalji upit →</button>
    <p class="micro">Bez obveze.</p>
