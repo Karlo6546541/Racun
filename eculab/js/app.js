@@ -107,7 +107,7 @@ function update(){
   const r=calc(),e=r&&r.e;
   const card=$('#konfigurator .card');card.classList.toggle('ex',!e);
   const key=e?S.b+S.m+S.e+'|'+S.stage:'';
-  if(key!==carKey){carKey=key;if(e){RV.t0=performance.now();store.set({b:S.b,m:S.m,n:e[0],k:e[2],t:e[3],y:e[4]});$$('.k').forEach(k=>{k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop')});
+  if(key!==carKey){carKey=key;specUpd(r);specReveal();if(e){RV.t0=performance.now();store.set({b:S.b,m:S.m,n:e[0],k:e[2],t:e[3],y:e[4]});$$('.k').forEach(k=>{k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop')});
     $('#live').textContent=r.st?`${S.b} ${S.m} ${e[0]}: ${r.p0} na ${r.p1} KS, ${r.t0} na ${r.t1} Nm (procjena)`:`${S.b} ${S.m} ${e[0]}: Stage tuning nije dostupan`}}
   $('#estn').hidden=!(r&&r.st&&S.stage===1&&e[10]);
   const bf=e?(r.st?e[1]:''):'d';$('#ben').innerHTML=(BEN[bf]||BEN.t).map(t=>`<span>${t}</span>`).join('');
@@ -118,7 +118,7 @@ function update(){
   $('#yr').textContent=e?`${e[4]?e[4]+' · ':''}${FUEL[e[1]]} · ${KWe(e)} kW / ${e[2]} KS / ${e[3]} Nm`+(codeOf(S.b,e)?` · ${codeOf(S.b,e)}`:''):'';
   $('#na').style.display=e&&!r.st?'block':'none';
   if(r)Object.assign(A,{p0:r.p0,p1:r.p1,t0:r.t0,t1:r.t1});else{const g=gain(EXE,1);Object.assign(A,{p0:EXE[2],t0:EXE[3],p1:g.p,t1:g.t})}
-  $$('[data-w]').forEach(b=>{const on=S.want.has(b.dataset.w);b.setAttribute('aria-pressed',on);if(b.classList.contains('add'))b.textContent=on?'✓ U upitu':'+ Dodaj u upit'});
+  $$('[data-w]').forEach(b=>{const on=S.want.has(b.dataset.w)||(b.classList.contains('tile')&&!!eng()&&b.dataset.w==='s'+S.stage);b.setAttribute('aria-pressed',on);if(b.classList.contains('add'))b.textContent=on?'✓ U upitu':'+ Dodaj u upit'});
   links(r);fillForm(r);drawChart();qbarUpd(true);
 }
 function msg(r){
@@ -158,7 +158,7 @@ function drawChart(){
   const r=calc(),f=shp(r?r.e[1]:EXE[1]),sm=W<520,fs=sm?12:13;
   const p0=C.p0||0,p1=C.p1||0,t0=C.t0||0,t1=C.t1||0;
   const L=sm?40:50,R=sm?44:56,T=34,B=32,iw=W-L-R,ih=H-T-B;
-  const rmax=f==='d'?4800:f==='t'?6600:7000,PM=Math.max(100,Math.ceil(Math.max(p1,p0,1)*1.15/50)*50),TM=Math.max(200,Math.ceil(Math.max(t1,t0,1)*1.15/100)*100);
+  const rmax=f==='d'?4800:f==='t'?6600:7000,PM=Math.max(80,Math.ceil(Math.max(p1,p0,1)*1.12/40)*40),TM=Math.max(160,Math.ceil(Math.max(t1,t0,1)*1.12/80)*80);
   const X=v=>L+(v-1000)/(rmax-1000)*iw,YP=v=>T+ih-v/PM*ih,YT=v=>T+ih-v/TM*ih;
   const mono=`font-family="JetBrains Mono" font-size="${fs}"`;
   let s='';
@@ -185,7 +185,7 @@ function drawChart(){
       const k=Math.max(0,Math.min(c1.length-1,Math.round((HV-1000)/100))),rpm=c1[k][0],x=X(rpm);
       s+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${T+ih}" stroke="#ffffff55" stroke-dasharray="3 3"/>`;
       [[c0[k][2],YP,'#7b8796'],[c0[k][1],YT,'#7b8796'],[c1[k][2],YP,'#19e3ff'],[c1[k][1],YT,'#ff6a2a']].forEach(([v,Y,col])=>s+=`<circle cx="${x}" cy="${Y(v)}" r="4" fill="${col}" stroke="#05070a" stroke-width="2"/>`);
-      const bw=sm?168:186,bh=same?62:78,bx=x+12+bw>W-R?x-12-bw:x+12,by=T+6;
+      const bw=sm?150:186,bh=same?62:78,bx=Math.max(4,Math.min(W-bw-4,x+12+bw>W-R?x-12-bw:x+12)),by=T+6;
       s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="#05070af0" stroke="#ffffff22"/><text x="${bx+12}" y="${by+20}" fill="#a3afbf" ${mono}>${rpm} o/min</text>`+
         `<text x="${bx+12}" y="${by+42}" fill="#19e3ff" ${mono}>${Math.round(c0[k][2])}${same?'':' → '+Math.round(c1[k][2])} KS</text><text x="${bx+12}" y="${by+(same?58:62)}" fill="#ff6a2a" ${mono}>${Math.round(c0[k][1])}${same?'':' → '+Math.round(c1[k][1])} Nm</text>`;
     }
@@ -195,6 +195,7 @@ function drawChart(){
 const hov=ev=>{const b=chart.getBoundingClientRect(),f=shp(calc()?calc().e[1]:EXE[1]),rmax=f==='d'?4800:f==='t'?6600:7000,sm=b.width<520,L=sm?40:50,R=sm?44:56;const x=ev.clientX-b.left;HV=x<L-10||x>b.width-R+10?null:1000+Math.max(0,Math.min(1,(x-L)/(b.width-L-R)))*(rmax-1000);drawChart()};
 chart.addEventListener('pointermove',hov);chart.addEventListener('pointerdown',hov);
 chart.addEventListener('pointerleave',()=>{HV=null;drawChart()});
+let hvT;chart.addEventListener('pointerup',ev=>{if(ev.pointerType!=='mouse'){clearTimeout(hvT);hvT=setTimeout(()=>{HV=null;drawChart()},2200)}});
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){if(!carKey)RV.t0=performance.now();o.disconnect()}},{threshold:.4}).observe(chart);
 new ResizeObserver(drawChart).observe(chart);
 let lastT=performance.now(),still=0;
@@ -216,47 +217,9 @@ function tick(now){
 }
 requestAnimationFrame(tick);
 
-/* ---------- services: turbo track (scroll-driven, brake on Stage 1) ---------- */
-const track=$('#track'),trkWrap=$('#trkWrap'),svcSec=$('#usluge'),hd2=$('#hd2'),speed=$('#speed'),brake=$('#brake'),sflash=$('#sflash'),prog=$('#prog');
-const MOB=matchMedia('(pointer:coarse)').matches||innerWidth<820;
-const card=(s,i,clone)=>{const [k,n,d,ic,w]=s,col=i%2?'#ff6a2a':'#19e3ff';return `<article class="sc"${clone?' aria-hidden="true"':''}><span class="num">${String(i+1).padStart(2,'0')}</span><div class="vis"><svg viewBox="0 0 130 130" aria-hidden="true"><circle class="rg" cx="65" cy="65" r="60" stroke="${col}" stroke-opacity=".3" stroke-dasharray="2 6" style="animation-duration:40s"/><circle class="rg" cx="65" cy="65" r="48" stroke="${col}" stroke-width="1.6" stroke-dasharray="90 212" style="animation-duration:${5+i%3}s"/><circle class="rg" cx="65" cy="65" r="38" stroke="#fff" stroke-opacity=".18" stroke-dasharray="30 8 3 8" style="animation-duration:18s;animation-direction:reverse"/><circle cx="65" cy="65" r="27" fill="${col}" fill-opacity=".07" stroke="${col}" stroke-opacity=".5"/><g transform="translate(51 51) scale(1.17)"><path class="ic" stroke="${col}" d="${ic}"/></g></svg></div><h3>${esc(n)}</h3><p>${esc(d)}</p>${w?`<div class="warn">${esc(w)}</div>`:''}<button class="btn add" type="button" data-w="${k}" aria-pressed="false"${clone?' tabindex="-1"':''}>+ Dodaj u upit</button></article>`};
-track.innerHTML=SV.map((s,i)=>card(s,i,false)).join('')+SV.map((s,i)=>card(s,i,true)).join('')+SV.map((s,i)=>card(s,i,true)).join('');
-const cards=[...track.children];
-(()=>{const c=document.createElement('canvas');c.width=1200;c.height=600;const x=c.getContext('2d');for(let i=0;i<120;i++){const y=Math.random()*600,l=80+Math.random()*500,x0=Math.random()*1200,col=Math.random()<.2?'255,106,42':'25,227,255',g=x.createLinearGradient(x0,0,x0+l,0);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.8,`rgba(${col},${.25+Math.random()*.6})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(x0,y,l,Math.random()<.85?1:2)}const i=document.createElement('i');i.style.backgroundImage=`url(${c.toDataURL()})`;speed.appendChild(i);speed._i=i})();
-const V={pw:0,O:0,v:0,mode:0,nv:0,braked:false,sx:0,sv:0,so:0,cur:-1,lastY:-1};
-function svcStep(dt){
-  const r=svcSec.getBoundingClientRect(),VH=innerHeight,VW=innerWidth;
-  if(r.top>=VH||r.bottom<=0)return;
-  if(!V.pw){V.pw=cards[0].offsetWidth+24;V.W=SV.length*V.pw}
-  const pw=V.pw,W=V.W,sp=Math.max(0,Math.min(1,-r.top/(r.height-VH)));
-  const A1=.38,A2=.76;let Ot,mode;
-  if(sp<A1){Ot=sp/A1*(SV.length-1)*pw;mode=0}
-  else if(sp<A2){const u=(sp-A1)/(A2-A1);Ot=(SV.length-1)*pw+pw*(2.5*u+40*u*u*u);mode=1}
-  else{Ot=Math.ceil((SV.length-1+42.5)/SV.length)*W;mode=2}
-  if(RM){V.O=Ot;V.v=0}
-  else if(mode===2){
-    if(V.mode!==2){V.sx=V.O;V.sv=Math.max(-pw*9,Math.min(pw*9,V.v));if(!V.braked&&V.O<Ot-pw*.5){V.braked=true;sflash.classList.remove('go');void sflash.offsetWidth;sflash.classList.add('go')}}
-    const o=V.O,a=120*(Ot-V.sx)-10.5*V.sv;V.sv+=a*dt;V.sx+=V.sv*dt;V.O=V.sx;V.v+=((V.O-o)/Math.max(dt,.001)-V.v)*.5;
-  } else {const o=V.O;V.O+=(Ot-V.O)*(1-Math.pow(mode?.8:.86,dt*60));V.v+=((V.O-o)/Math.max(dt,.001)-V.v)*.3;if(sp<A2-.04)V.braked=false}
-  V.mode=mode;
-  const Om=((V.O%W)+W)%W,nv0=RM?0:Math.min(1,Math.abs(V.v)/(VW*7));V.nv+=(nv0-V.nv)*.25;const nv=V.nv,dir=V.v>=0?1:-1,mk=MOB?.6:1;
-  const sk=-dir*20*Math.pow(nv,.8)*mk,sx=1+.25*nv*mk,jy=nv>.55?(Math.random()-.5)*5*(nv-.55)*mk:0;
-  track.style.transform=`translate3d(${-Om}px,0,0)`;
-  trkWrap.style.transform=`translate3d(0,${jy.toFixed(2)}px,0) skewX(${sk.toFixed(2)}deg) scaleX(${sx.toFixed(3)})`;
-  speed.style.opacity=Math.min(1,nv*1.6).toFixed(3);V.so=(V.so+V.v*dt*1.8)%1200;speed._i.style.transform=`translate3d(${-V.so-1200}px,0,0)`;
-  hd2.style.transform=`translate3d(${-dir*nv*40}px,0,0) scaleX(${(1+nv*.6*mk).toFixed(3)}) skewX(${(sk*.6).toFixed(2)}deg)`;
-  const fl=1-Math.min(1,nv*2);
-  for(let i=0;i<cards.length;i++){const cc=(i*pw-Om)/VW,ac=Math.abs(cc);if(ac>1.4){if(cards[i]._v!==0){cards[i]._v=0;cards[i].style.opacity=0}continue}cards[i]._v=1;
-    cards[i].style.transform=`perspective(1200px) rotateY(${(-cc*20*fl).toFixed(2)}deg) translateZ(${(-ac*140*fl).toFixed(1)}px)`;cards[i].style.opacity=(1-Math.min(1,Math.max(0,ac-.35))*1.1*fl).toFixed(3)}
-  const best=Math.round(Om/pw)%SV.length,ci=nv>.3?-1:Math.round(Om/pw);
-  if(ci!==V.cur){if(cards[V.cur])cards[V.cur].classList.remove('act');V.cur=ci;if(cards[ci])cards[ci].classList.add('act')}
-  $('#pgN').textContent=nv>.35?'>>> '+String(Math.floor(Math.random()*99)).padStart(2,'0'):String(best+1).padStart(2,'0')+' / '+SV.length;
-  $('#pgB').style.width=sp*100+'%';prog.style.opacity=mode===2?0:1;
-  const on=mode===2&&Math.abs(V.O-Ot)<pw*.3;if(brake.classList.contains('on')!==on){brake.classList.toggle('on',on);svcSec.classList.toggle('braked',on)}
-}
-let svT=performance.now();
-(function sloop(now){const dt=Math.min(.05,(now-svT)/1000);svT=now;svcStep(dt);requestAnimationFrame(sloop)})(svT);
-addEventListener('resize',()=>{V.pw=0});
+/* ---------- usluge: jednostavna mreža pločica ---------- */
+const V={pw:0};
+$('#svcGrid').innerHTML=SV.map(([k,n,d,ic])=>`<button type="button" class="tile" data-w="${k}" aria-pressed="false"><span class="tk" aria-hidden="true"></span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ic}"/></svg></span><b>${esc(n)}</b><span class="td">${esc(d)}</span></button>`).join('');
 
 /* ---------- shared click for add-ons ---------- */
 document.addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(!w)return;const k=w.dataset.w;w.classList.remove('tap');void w.offsetWidth;w.classList.add('tap');
@@ -266,6 +229,68 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(!w
   update();
 });
 update();
+
+/* ---------- kartica rezultata: prstenovi, otkrivanje, dijeljenje ---------- */
+function specReveal(){if(RM)return;[$('#spec'),$('.dyno')].forEach(el=>{if(!el)return;el.classList.remove('show');void el.offsetWidth;el.classList.add('show')})}
+function specVals(r){if(r)return {p0:r.p0,p1:r.p1,t0:r.t0,t1:r.t1,on:!!r.st};const g=gain(EXE,1);return {p0:EXE[2],t0:EXE[3],p1:g.p,t1:g.t,on:true}}
+function specUpd(r){
+  const e=r&&r.e,v=specVals(r),C=2*Math.PI*52;
+  const bd=$('#spBadge');bd.textContent=e?(r.st?NAME[r.st]+' · procjena':'Stage nije dostupan'):'Primjer';bd.classList.toggle('off',!!e&&!r.st);
+  $('#spSub').textContent=e?[e[4],FUEL[e[1]],KWe(e)+' kW'].filter(Boolean).join(' · '):'Odaberi svoj auto i vidi svoj rezultat';
+  [['p',v.p0/v.p1],['t',v.t0/v.t1]].forEach(([k,f])=>{const g=$('#'+k+'r0'),c=$('#'+k+'r1');
+    [g,c].forEach(z=>{z.style.transition='none';z.style.strokeDasharray='0 999'});void g.getBoundingClientRect();
+    requestAnimationFrame(()=>{[g,c].forEach(z=>z.style.transition='');c.style.strokeDasharray=(v.on?C:0.01)+' 999';g.style.strokeDasharray=((v.on?f:1)*C)+' 999'})});
+  $('#spAct').hidden=!e;
+}
+function shareURL(){const u=new URL(location.href);u.search='';u.hash='konfigurator';if(eng()){u.searchParams.set('auto',[S.b,S.m,S.e].join('~'));u.searchParams.set('s',S.stage)}return u.toString()}
+function shareText(r){const e=r.e;if(!r.st)return `${S.b} ${S.m} ${e[0]} na ECULAB.hr`;const pp=Math.round((r.p1-r.p0)/r.p0*100);return `${S.b} ${S.m} ${e[0]}: ${r.p0} → ${r.p1} KS (+${pp} %), ${r.t0} → ${r.t1} Nm uz ${NAME[r.st]}. Provjeri svoj auto:`}
+function shotCanvas(r){
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),e=r.e,v=specVals(r);
+  const F='-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Space Grotesk",Arial,sans-serif';
+  x.fillStyle='#05070a';x.fillRect(0,0,W,H);
+  const glow=(cx,cy,rad,col)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)};
+  glow(900,180,620,'rgba(25,227,255,.22)');glow(120,1200,640,'rgba(255,106,42,.18)');
+  const rr=(X,Y,w,h,rd)=>{x.beginPath();x.moveTo(X+rd,Y);x.arcTo(X+w,Y,X+w,Y+h,rd);x.arcTo(X+w,Y+h,X,Y+h,rd);x.arcTo(X,Y+h,X,Y,rd);x.arcTo(X,Y,X+w,Y,rd);x.closePath()};
+  x.fillStyle='#19e3ff';x.strokeStyle='#19e3ff';x.lineWidth=5;x.strokeRect(80,84,34,34);x.fillRect(89,93,16,16);
+  x.fillStyle='#fff';x.font=`700 34px ${F}`;x.textBaseline='middle';x.fillText('ECULAB',134,102);const lw=x.measureText('ECULAB').width;x.fillStyle='#86868b';x.font=`400 34px ${F}`;x.fillText('.hr',140+lw,102);
+  const badge=r.st?NAME[r.st]:'ECU';x.font=`700 26px ${F}`;const bw=x.measureText(badge.toUpperCase()).width+44;rr(W-80-bw,78,bw,48,24);x.fillStyle='#19e3ff';x.fill();x.fillStyle='#001318';x.textAlign='center';x.fillText(badge.toUpperCase(),W-80-bw/2,103);x.textAlign='left';
+  x.textBaseline='alphabetic';x.fillStyle='#86868b';x.font=`500 38px ${F}`;x.fillText(S.b,80,250);
+  x.fillStyle='#fff';x.font=`700 76px ${F}`;let t=`${S.m} ${e[0]||''}`.trim();while(x.measureText(t).width>W-160&&t.length>4)t=t.slice(0,-2)+'…';x.fillText(t,80,336);
+  x.fillStyle='#a3afbf';x.font=`400 32px ${F}`;x.fillText([e[4],FUEL[e[1]],KWe(e)+' kW'].filter(Boolean).join(' · '),80,392);
+  const block=(Y,lab,a0,a1,u,col,col2,f)=>{
+    rr(60,Y,W-120,350,48);x.fillStyle='rgba(255,255,255,.06)';x.fill();x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;x.stroke();
+    x.fillStyle='#a3afbf';x.font=`500 34px ${F}`;x.fillText(lab,110,Y+78);
+    const g=x.createLinearGradient(0,Y+100,0,Y+250);g.addColorStop(0,'#fff');g.addColorStop(1,col2);x.fillStyle=g;x.font=`700 190px ${F}`;x.fillText(String(a1),100,Y+250);
+    const nw=x.measureText(String(a1)).width;x.fillStyle='#c3ccd8';x.font=`600 52px ${F}`;x.fillText(u,116+nw,Y+250);
+    x.fillStyle='#86868b';x.font=`400 32px ${F}`;x.fillText(`serijski ${a0} ${u}`,110,Y+310);
+    const cx=W-230,cy=Y+175,R=104;x.lineCap='round';x.lineWidth=22;
+    x.strokeStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
+    if(v.on){x.strokeStyle=col;x.beginPath();x.arc(cx,cy,R,-Math.PI/2,Math.PI*1.5-0.0001);x.stroke()}
+    x.strokeStyle='#8e9aab';x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*(v.on?f:1));x.stroke();
+    x.fillStyle='#fff';x.textAlign='center';x.font=`700 50px ${F}`;x.fillText(v.on?`+${Math.round((a1-a0)/a0*100)}%`:'–',cx,cy+18);x.textAlign='left';
+  };
+  block(470,'Snaga',v.p0,v.on?v.p1:v.p0,'KS','#19e3ff','#7cf1ff',v.p0/v.p1);
+  block(850,'Moment',v.t0,v.on?v.t1:v.t0,'Nm','#ff6a2a','#ffb27a',v.t0/v.t1);
+  x.fillStyle='#fff';x.font=`600 40px ${F}`;x.fillText('Provjeri svoj auto na eculab.hr',80,1268);
+  x.fillStyle='#6e7787';x.font=`400 26px ${F}`;x.fillText('Okvirna procjena za serijski auto u dobrom stanju.',80,1312);
+  return cv;
+}
+function blobOf(r){return new Promise(res=>{try{shotCanvas(r).toBlob(res,'image/png')}catch(x){res(null)}})}
+function btnMsg(b,t){const o=b.dataset.o||(b.dataset.o=b.innerHTML);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.innerHTML=o,2200)}
+$('#share').addEventListener('click',async function(){
+  const r=calc();if(!r)return;const url=shareURL(),text=shareText(r);
+  try{
+    if(navigator.share){
+      const bl=await blobOf(r),file=bl&&new File([bl],'eculab-'+S.m.replace(/\W+/g,'-')+'.png',{type:'image/png'});
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text:text+' '+url});
+      else await navigator.share({title:'ECULAB.hr',text,url});
+      return}
+  }catch(x){if(x&&x.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);btnMsg(this,'Link kopiran ✓')}catch(x){prompt('Kopiraj link:',url)}
+});
+$('#shot').addEventListener('click',async function(){const r=calc();if(!r)return;const bl=await blobOf(r);if(!bl)return;const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='eculab-'+S.m.replace(/\W+/g,'-')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);btnMsg(this,'Spremljeno ✓')});
+specUpd(calc());
+(function(){const P=new URLSearchParams(location.search),q=P.get('auto');if(!q)return;const [b,m,i]=q.split('~');if(DB[b]&&DB[b][m]&&DB[b][m][+i]){S.stage=P.get('s')==='2'?2:1;setCar(b,m,+i);setTimeout(()=>$('#konfigurator').scrollIntoView({behavior:'auto'}),200)}})();
 
 /* ---------- form: validate, compose, open channel, thank-you ---------- */
 const fCon=$('#fCon'),eCon=$('#eCon');let touched=false;

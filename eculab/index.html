@@ -6,6 +6,7 @@
 <meta name="description" content="Chip tuning Stage 1 i Stage 2, TCU, car coding, KAFAS i programiranje. Odaberi auto, odmah vidi okvirnu snagu i moment na grafu i pošalji upit jednim klikom.">
 <title>ECULAB.hr – Chip tuning, Stage 1 i 2, car coding | Provjeri snagu svog auta</title>
 <meta name="theme-color" content="#05070a">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://eculab.hr/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ECULAB.hr – Vidi koliko tvoj auto stvarno može">
@@ -57,10 +58,16 @@
    </div>
    <p class="miss">Nema tvog auta? <a href="#kontakt" id="missL">Javi nam se →</a></p>
    <div class="stg" id="stg"><button type="button" data-s="1" aria-pressed="true">Stage 1</button><button type="button" data-s="2" aria-pressed="false">Stage 2</button><span class="yr" id="yr"></span></div>
-   <div class="ttl"><span class="exb">Primjer</span><span id="ttl">Odaberi auto</span></div><p class="sr" id="live" aria-live="polite"></p>
-   <div class="kpi">
-    <div class="k p"><span class="lb">Snaga</span><div class="nums"><s id="p0">–</s><b id="p1">–</b><u>KS</u></div><div class="gain"><big id="pd">+0</big><span id="pp">+0 %</span></div><div class="meter"><i class="b" id="pm1"></i><i class="a" id="pm0"></i></div></div>
-    <div class="k t"><span class="lb">Moment</span><div class="nums"><s id="t0">–</s><b id="t1">–</b><u>Nm</u></div><div class="gain"><big id="td">+0</big><span id="tp">+0 %</span></div><div class="meter"><i class="b" id="tm1"></i><i class="a" id="tm0"></i></div></div>
+   <div class="spec" id="spec">
+    <div class="sp-hd">
+     <div class="sp-id"><span class="sp-badge" id="spBadge">Primjer</span><h3 class="ttl"><span id="ttl">Odaberi auto</span></h3><p class="sp-sub" id="spSub"></p></div>
+     <div class="sp-act" id="spAct" hidden><button type="button" class="btn sm pri" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>Podijeli</button><button type="button" class="btn sm" id="shot">Spremi sliku</button></div>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <div class="kpi">
+     <div class="k p"><div class="kx"><span class="lb">Snaga</span><div class="nums"><b id="p1">–</b><u>KS</u></div><div class="from">serijski <s id="p0">–</s> KS</div><div class="gain"><big id="pd">+0</big></div></div><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rb" cx="60" cy="60" r="52"/><circle class="r1" id="pr1" cx="60" cy="60" r="52"/><circle class="r0" id="pr0" cx="60" cy="60" r="52"/></svg><span id="pp">+0 %</span></div><div class="meter" hidden><i class="b" id="pm1"></i><i class="a" id="pm0"></i></div></div>
+     <div class="k t"><div class="kx"><span class="lb">Moment</span><div class="nums"><b id="t1">–</b><u>Nm</u></div><div class="from">serijski <s id="t0">–</s> Nm</div><div class="gain"><big id="td">+0</big></div></div><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rb" cx="60" cy="60" r="52"/><circle class="r1" id="tr1" cx="60" cy="60" r="52"/><circle class="r0" id="tr0" cx="60" cy="60" r="52"/></svg><span id="tp">+0 %</span></div><div class="meter" hidden><i class="b" id="tm1"></i><i class="a" id="tm0"></i></div></div>
+    </div>
    </div>
    <div class="ben" id="ben"></div>
    <p class="miss" id="estn" hidden>Za ovaj motor je prikazana okvirna procjena.</p>
@@ -82,14 +89,11 @@
 
 <div class="brands" hidden aria-hidden="true"><div id="brandRun"></div></div>
 
-<section class="svc" id="usluge">
- <div class="pin">
-  <div class="wrap hd2" id="hd2"><h2>Usluge</h2><p class="lead" style="margin-top:10px">Dodaj u upit što te zanima.</p></div>
-  <div class="speed" id="speed" aria-hidden="true"></div>
-  <div class="trk-wrap" id="trkWrap"><div class="track" id="track"></div></div>
-  <div class="wrap prog" id="prog"><span id="pgN">01 / 11</span><span class="ln"><i id="pgB"></i></span><span>Scrollaj</span></div>
-  <div class="sflash" id="sflash" aria-hidden="true"></div>
-  <div class="brake" id="brake"><b>Spreman za upit?</b><a class="btn pri" href="#konfigurator">Pošalji upit</a></div>
+<section class="band svc2" id="usluge">
+ <div class="wrap">
+  <div class="cfg-head"><h2>Usluge.</h2><p class="lead">Dodirni što te zanima i ide u upit.</p></div>
+  <div class="tiles" id="svcGrid"></div>
+  <p class="note">Deaktivacija sustava emisija dopuštena je samo za vozila izvan javnih cesta.</p>
  </div>
 </section>
 
