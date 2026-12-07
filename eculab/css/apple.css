@@ -127,3 +127,16 @@ footer{border:0;color:var(--mut)}
 #marke .cfg-head{text-align:center}
 #marke .lead{text-align:center}
 .hero .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9aa6b6;font-weight:600;margin-bottom:14px}
+#vodic .cfg-head{text-align:center}#vodic .lead{text-align:center}
+#vodic .what{max-width:760px;margin:28px auto 0;border:1px solid rgba(255,255,255,.1);border-radius:22px;background:rgba(255,255,255,.04);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:0 24px}
+#vodic .what summary{list-style:none;cursor:pointer;min-height:60px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:18px;color:#fff}
+#vodic .what summary::-webkit-details-marker{display:none}
+#vodic .what summary:after{content:"+";color:var(--cy);font-size:24px;font-weight:400;transition:transform .3s}
+#vodic .what[open] summary:after{transform:rotate(45deg)}
+#vodic .what div{padding:0 0 20px;color:#c9d1db;line-height:1.65}
+#vodic .what p+p{margin-top:12px}
+#vodic .what b{color:#fff}
+#vodic .pills{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px;padding:0}
+#vodic .pills a{display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);font-size:16px;color:#f5f7fa;text-decoration:none;transition:border-color .2s}
+#vodic .pills a:hover{border-color:var(--cy)}
+#vodic .cfg-head .lead,#marke .cfg-head .lead{text-align:center!important;margin-left:auto;margin-right:auto}

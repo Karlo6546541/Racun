@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://eculab.hr/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
   <url><loc>https://eculab.hr/chip-tuning/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://eculab.hr/vodic/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://eculab.hr/chip-tuning/abarth/124/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://eculab.hr/chip-tuning/abarth/500/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://eculab.hr/chip-tuning/abarth/124-spider/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
@@ -3161,5 +3162,9 @@
   <url><loc>https://eculab.hr/chip-tuning/wiesmann/gt-mf4/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://eculab.hr/chip-tuning/wiesmann/roadster/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://eculab.hr/chip-tuning/wiesmann/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://eculab.hr/vodic/stage-1-ili-stage-2/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://eculab.hr/vodic/koliko-kosta-chip-tuning/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://eculab.hr/vodic/je-li-chip-tuning-stetan/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://eculab.hr/vodic/chip-tuning-tehnicki-pregled/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://eculab.hr/privatnost.html</loc><lastmod>2026-12-07</lastmod><priority>0.2</priority></url>
 </urlset>

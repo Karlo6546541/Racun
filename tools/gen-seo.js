@@ -67,7 +67,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : ''}<link rel="ca
 <ol class="bc">${crumbs.map(([n, u], i) => i < crumbs.length - 1 ? `<li><a href="${u}">${esc(n)}</a></li>` : `<li aria-current="page">${esc(n)}</li>`).join('')}</ol>
 ${body}
 </main>
-<footer><div class="w"><a class="logo" href="/"><img src="/logo/logo-mark.svg" alt="" width="22" height="22">ECULAB<small>.hr</small></a><p>Chip tuning, Stage 1 i Stage 2, car coding. <a href="tel:+${PHONE}">+385 91 944 5089</a> · <a href="/chip-tuning/">Sve marke</a> · <a href="/privatnost.html">Privatnost</a></p><p class="fine">Prikazane vrijednosti su okvirne i ovise o stanju vozila. Točan rezultat i cijenu dobivaš prije rada.</p></div></footer>
+<footer><div class="w"><a class="logo" href="/"><img src="/logo/logo-mark.svg" alt="" width="22" height="22">ECULAB<small>.hr</small></a><p>Chip tuning, Stage 1 i Stage 2, car coding. <a href="tel:+${PHONE}">+385 91 944 5089</a> · <a href="/chip-tuning/">Sve marke</a> · <a href="/vodic/">Vodiči</a> · <a href="/privatnost.html">Privatnost</a></p><p class="fine">Prikazane vrijednosti su okvirne i ovise o stanju vozila. Točan rezultat i cijenu dobivaš prije rada.</p></div></footer>
 </body>
 </html>
 `;
@@ -142,6 +142,37 @@ fs.writeFileSync(path.join(OUT, 'index.html'), page({
 <ul class="grid">${ord.map(b => `<li><a href="${urlB(b)}"><b>${esc(b)}</b><span>${Object.keys(DB[b]).length} modela</span></a></li>`).join('')}</ul>`,
   ld: [service('Chip tuning', '/chip-tuning/')]
 }));
+
+// vodiči
+const VDIR = path.join(__dirname, 'vodic'), VOUT = path.join(ROOT, 'vodic');
+fs.rmSync(VOUT, { recursive: true, force: true });
+const arts = fs.readdirSync(VDIR).filter(f => f.endsWith('.html')).map(f => {
+  const raw = fs.readFileSync(path.join(VDIR, f), 'utf8'); const m = raw.match(/^<!--([\s\S]*?)-->\s*/);
+  return { ...JSON.parse(m[1]), html: raw.slice(m[0].length) };
+});
+const ORDER = ['stage-1-ili-stage-2', 'koliko-kosta-chip-tuning', 'je-li-chip-tuning-stetan', 'chip-tuning-tehnicki-pregled'];
+arts.sort((a, b) => (ORDER.indexOf(a.slug) + 1 || 99) - (ORDER.indexOf(b.slug) + 1 || 99));
+const fmtD = d => { const [y, mo, da] = d.split('-'); return `${+da}. ${+mo}. ${y}.` };
+for (const a of arts) {
+  const url = `/vodic/${a.slug}/`;
+  const words = a.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const rel = arts.filter(x => x !== a).map(x => `<li><a href="/vodic/${x.slug}/"><b>${esc(x.title)}</b><span>${esc(x.lead)}</span></a></li>`).join('');
+  const body = `<article class="art"><header class="hd"><h1>${esc(a.title)}</h1><p class="lead">${esc(a.lead)}</p><p class="meta">ECULAB · ${fmtD(a.date)} · ${Math.max(1, Math.round(words / 200))} min čitanja</p></header>
+<div class="prose">${a.html}</div>
+<aside class="box"><h2>Vidi što tvoj auto može.</h2><p>Odaberi auto i pogledaj okvirni dobitak snage i momenta. Cijenu dobivaš prije rada.</p><div class="cta"><a class="btn pri" href="/#konfigurator">Provjeri snagu</a><a class="btn" href="${wa('Pozdrav, imam pitanje o chip tuningu.')}" rel="nofollow">Pitaj na WhatsApp</a></div></aside>
+<section class="more"><h2>Još vodiča</h2><ul class="grid">${rel}</ul></section></article>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, datePublished: a.date, dateModified: a.date, inLanguage: 'hr', mainEntityOfPage: SITE + url, image: SITE + '/media/og.jpg', author: { '@type': 'Organization', name: 'ECULAB', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'ECULAB', logo: { '@type': 'ImageObject', url: SITE + '/logo/logo-mark.png' } } };
+  const dir = path.join(VOUT, a.slug); fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), page({ title: a.seo, desc: a.desc, canon: url, crumbs: [['Početna', '/'], ['Vodiči', '/vodic/'], [a.title, url]], body, ld: [ld] }));
+  sitemap.push([url, '0.7']);
+}
+fs.writeFileSync(path.join(VOUT, 'index.html'), page({
+  title: 'Vodiči o chip tuningu: Stage 1, cijena, tehnički | ECULAB.hr',
+  desc: 'Jasni vodiči o chip tuningu: razlika Stage 1 i Stage 2, koliko košta, je li štetno za motor i kako proći tehnički pregled.',
+  canon: '/vodic/', crumbs: [['Početna', '/'], ['Vodiči', '/vodic/']],
+  body: `<header class="hd"><h1>Vodiči.</h1><p class="lead">Sve što trebaš znati prije chip tuninga.</p></header><ul class="grid big">${arts.map(x => `<li><a href="/vodic/${x.slug}/"><b>${esc(x.title)}</b><span>${esc(x.lead)}</span></a></li>`).join('')}</ul>`
+}));
+sitemap.splice(2, 0, ['/vodic/', '0.8']);
 
 // sitemap
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
