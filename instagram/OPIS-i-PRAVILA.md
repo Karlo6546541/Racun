@@ -12,8 +12,8 @@ Kako sudjelovati:
 3️⃣ Označi prijatelja u komentaru (svaki komentar s novim prijateljem = dodatna prilika)
 4️⃣ Bonus: podijeli objavu u story i označi nas
 
-📅 Traje od [DATUM POČETKA] do [DATUM ZAVRŠETKA] u 23:59.
-🏆 Dobitnika biramo nasumično [DATUM IZVLAČENJA] i objavljujemo ga u storyju.
+📅 Traje od 8. 12. 2026. do 15. 12. 2026. u 23:59.
+🏆 Dobitnika biramo nasumično 16. 12. 2026. i objavljujemo ga u storyju.
 
 Provjeri koliko tvoj auto može dobiti na eculab.hr 🔧
 
@@ -27,7 +27,7 @@ Pravila ukratko: igra je otvorena za punoljetne osobe s prebivalištem u RH. Nag
 
 **Priređivač:** [NAZIV OBRTA/TVRTKE], [ADRESA], OIB [OIB].
 
-**Trajanje:** od [DATUM] do [DATUM] u 23:59, na Instagram profilu @eculab.hr.
+**Trajanje:** od 8. 12. 2026. do 15. 12. 2026. u 23:59, na Instagram profilu @eculab.hr.
 
 **Tko može sudjelovati:** punoljetne fizičke osobe s prebivalištem u Republici Hrvatskoj. Ne mogu sudjelovati zaposlenici priređivača i članovi njihovih obitelji.
 
@@ -35,7 +35,7 @@ Pravila ukratko: igra je otvorena za punoljetne osobe s prebivalištem u RH. Nag
 
 **Nagrada:** 1 (jedan) Stage 1 chip tuning (softverska optimizacija ECU-a) za jedno vozilo dobitnika, okvirne vrijednosti [IZNOS] € s PDV-om. Nagrada vrijedi za vozila za koja je Stage 1 softver dostupan i koja su u ispravnom tehničkom stanju (provjera prije rada). Nagrada se ne može zamijeniti za novac ni prenijeti na treću osobu. Iskoristiti se mora do [DATUM].
 
-**Izvlačenje:** [DATUM] nasumičnim odabirom među valjanim sudionicima, uz [komisiju / snimku izvlačenja]. Dobitnik se objavljuje u storyju i obavještava porukom. Ako se ne javi u roku od 7 dana, izvlači se novi dobitnik.
+**Izvlačenje:** 16. 12. 2026. nasumičnim odabirom među valjanim sudionicima, uz [komisiju / snimku izvlačenja]. Dobitnik se objavljuje u storyju i obavještava porukom. Ako se ne javi u roku od 7 dana, izvlači se novi dobitnik.
 
 **Osobni podaci:** korisničko ime i podaci dobitnika koriste se samo za provedbu igre i uručenje nagrade, u skladu s GDPR-om.
 
