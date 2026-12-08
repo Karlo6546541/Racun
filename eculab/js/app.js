@@ -304,6 +304,7 @@ $('#qf').addEventListener('submit',e=>{
   const t=`UPIT · ECULAB.HR\nVozilo: ${$('#fMake').value||'-'} ${$('#fModel').value||''}\nMotor: ${$('#fEng').value||'-'}\nUsluge: ${$('#fSvc').value||'po dogovoru'}${r&&r.st?`\nOkvirni cilj: ${r.p1} KS / ${r.t1} Nm (procjena)`:''}\nKontakt: ${fCon.value.trim()}`;
   const o=$('#out');o.textContent=t;o.style.display='block';$('#copy').style.display='inline-flex';$('#copy').textContent='Kopiraj upit';
   let p;
+  if(window.va)va('event',{name:'whatsapp_upit'});
   if(CONTACT.phone){window.open('https://wa.me/'+CONTACT.phone+'?text='+encodeURIComponent(t),'_blank','noopener');p='WhatsApp je otvoren s tvojim upitom. Samo pritisni Pošalji.'}
   else if(CONTACT.email){location.href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Upit ECULAB')+'&body='+encodeURIComponent(t);p='E-mail je otvoren s tvojim upitom. Samo ga pošalji.'}
   else p='Kopiraj upit i pošalji ga na <span class="ph">[VAŠ BROJ TELEFONA]</span> (WhatsApp ili SMS) ili na <span class="ph">[VAŠ E-MAIL]</span>.';

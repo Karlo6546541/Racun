@@ -68,6 +68,8 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : ''}<link rel="ca
 ${body}
 </main>
 <footer><div class="w"><a class="logo" href="/"><img src="/logo/logo-mark.svg" alt="" width="22" height="22">ECULAB<small>.hr</small></a><p>Chip tuning, Stage 1 i Stage 2, car coding. <a href="tel:+${PHONE}">+385 91 944 5089</a> · <a href="/chip-tuning/">Sve marke</a> · <a href="/vodic/">Vodiči</a> · <a href="/privatnost.html">Privatnost</a></p><p class="fine">Prikazane vrijednosti su okvirne i ovise o stanju vozila. Točan rezultat i cijenu dobivaš prije rada.</p></div></footer>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*=\\"wa.me\\"],#goWa,a[href^=\\"tel:\\"]");if(a)va("event",{name:(a.getAttribute("href")||"").indexOf("tel:")===0?"poziv":"whatsapp_upit"})},true)</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 `;
