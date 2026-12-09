@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+*.pem
+client_secret*.json
+token*.json
+credentials*.json
+.vercel/
+*.tsbuildinfo
+next-env.d.ts

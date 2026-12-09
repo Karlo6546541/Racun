@@ -1,0 +1,16 @@
+[Unit]
+Description=YT daljinski worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=TVOJEIME
+WorkingDirectory=/home/TVOJEIME/yt-remote/worker
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=10
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target

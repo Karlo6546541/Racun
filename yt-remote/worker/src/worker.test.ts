@@ -1,0 +1,59 @@
+import { describe, it, expect } from "vitest";
+import { requireApproval, type ApprovalSource } from "./guards.js";
+import { nextSlots, zonedToUtc } from "./slots.js";
+import { parseResult } from "./claude.js";
+import { validateScript } from "./handlers/make_script.js";
+import type { Job } from "./types.js";
+
+// config.ts traži env: uvezen preko claude.ts, pa ga postavljamo prije (vitest hoist nije potreban, dotenv ne radi bez datoteke)
+const job = (o: Partial<Job>): Job => ({ id: "j", type: "upload_video", payload: {}, status: "running", video_id: "v1", log: "", attempts: 1, ...o });
+const src = (decision: string | null): ApprovalSource => ({ async latest() { return decision ? { decision } : null; } });
+
+describe("guards", () => {
+  it("upload bez approvals zapisa se odbija", async () => {
+    await expect(requireApproval(src(null), job({}))).rejects.toThrow("ODBIJENO");
+  });
+  it("upload s najnovijim 'changes' se odbija", async () => {
+    await expect(requireApproval(src("changes"), job({}))).rejects.toThrow("ODBIJENO");
+  });
+  it("upload s approved prolazi", async () => {
+    await expect(requireApproval(src("approved"), job({}))).resolves.toBeUndefined();
+  });
+  it("upload bez video_id se odbija", async () => {
+    await expect(requireApproval(src("approved"), job({ video_id: null }))).rejects.toThrow("ODBIJENO");
+  });
+  it("post_reply traži comment_id i approved", async () => {
+    await expect(requireApproval(src("approved"), job({ type: "post_reply" }))).rejects.toThrow("ODBIJENO");
+    await expect(requireApproval(src(null), job({ type: "post_reply", payload: { comment_id: "c" } }))).rejects.toThrow("ODBIJENO");
+    await expect(requireApproval(src("approved"), job({ type: "post_reply", payload: { comment_id: "c" } }))).resolves.toBeUndefined();
+  });
+  it("ostali tipovi ne traže approval", async () => {
+    await expect(requireApproval(src(null), job({ type: "make_script" }))).resolves.toBeUndefined();
+  });
+});
+
+describe("slots", () => {
+  it("Pon 16:00 ET u zimi = 21:00 UTC, u ljeto 20:00 UTC", () => {
+    expect(new Date(zonedToUtc(2026, 1, 5, 16, 0, "America/New_York")).toISOString()).toBe("2026-01-05T21:00:00.000Z");
+    expect(new Date(zonedToUtc(2026, 7, 6, 16, 0, "America/New_York")).toISOString()).toBe("2026-07-06T20:00:00.000Z");
+  });
+  it("vraća tri termina Pon/Sri/Pet po redu", () => {
+    const s = nextSlots(new Date("2026-12-09T12:00:00Z"), ["Mon 16:00", "Wed 16:00", "Fri 16:00"], "America/New_York", 3);
+    expect(s.map((d) => d.toISOString())).toEqual(["2026-12-09T21:00:00.000Z", "2026-12-11T21:00:00.000Z", "2026-12-14T21:00:00.000Z"]);
+  });
+  it("termin koji je već prošao se preskače", () => {
+    const s = nextSlots(new Date("2026-12-09T22:00:00Z"), ["Wed 16:00"], "America/New_York", 1);
+    expect(s[0].toISOString()).toBe("2026-12-16T21:00:00.000Z");
+  });
+});
+
+describe("rezultat claudea", () => {
+  it("uzima zadnju RESULT liniju", () => {
+    expect(parseResult('foo\nRESULT: {"a":1}\nRESULT: {"a":2}\n')).toEqual({ a: 2 });
+  });
+  it("bez RESULT: baca", () => { expect(() => parseResult("ništa")).toThrow(); });
+  it("validateScript traži facts s izvorom", () => {
+    expect(() => validateScript({ hook: "h", structure: ["a"], facts: [{ claim: "c" }] })).toThrow();
+    expect(validateScript({ hook: "h", structure: ["a"], facts: [{ claim: "c", source: "s" }] }).facts).toHaveLength(1);
+  });
+});
