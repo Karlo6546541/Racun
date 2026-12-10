@@ -11,8 +11,9 @@ laptop: worker (30 s petlja, `claude -p`, YouTube OAuth) ──────┘
 
 Faza 1: pristup ključem, tablice, ekrani Ideje / Odobrenje A / Odobrenje B / Status,
 worker za `make_week`, `make_script` i probni privatni upload od 5 s.
-Faza 2 (ovo): Komentari, Kalendar, Postavke, push obavijesti, `produce_video`, `render_shorts`,
-`fetch_comments`, `draft_replies`, `post_reply`. Faza 3: Analitika (`analyze_channel`).
+Faza 2: Komentari, Kalendar, Postavke, push obavijesti, `produce_video`, `render_shorts`,
+`fetch_comments`, `draft_replies`, `post_reply`.
+Faza 3 (ovo): Analitika (`analyze_channel`): tablica, grafikon i jedan prijedlog za idući tjedan.
 
 ## 1. Supabase
 
@@ -112,6 +113,21 @@ radi s tvojim dopuštenjima, ne daj mu šire ovlasti nego što treba (`CLAUDE_EX
 
 **Kalendar:** tjedni prikaz, pomak ±1 dan ili točan termin. Pomak nije moguć kad je video već na YouTubeu
 (termin je tamo zadan; mijenja se u YouTube Studiju). Zadani termini i zona su u Postavkama.
+
+## Analitika (faza 3)
+
+Ekran Analitika → "Osvježi analitiku" zadaje `analyze_channel`. Worker za svaki objavljeni video (zadnjih 30, bez probnih)
+povuče dnevne metrike iz YouTube Analytics API-ja za zadnjih 28 dana (pregledi, sati gledanja, prosječni % pogledanog,
+novi pretplatnici) u tablicu `metrics`, zapiše sažetak u `~/moj-video/out/_analytics/summary.json` i Claude daje
+**jedan** prijedlog za idući tjedan (≤ 80 riječi, spremljen u `settings.weekly_suggestion`).
+Ekran prikazuje prijedlog, linijski grafikon dnevnih pregleda (5 najgledanijih videa; dodir ili miš daje očitanje po
+danu) i tablicu za sve videe.
+
+- Token mora imati scope `yt-analytics.readonly`. `npm run auth` ga već traži; ako je `token.json` nastao prije faze 3 ili
+  bez tog scopea, obriši ga i ponovi `npm run auth`. U Google Cloud projektu uključi i **YouTube Analytics API**.
+- CTR impresija se u ovoj verziji ne dohvaća (stupac se skriva dok nema podataka).
+- Analiza se ne pokreće sama; pritisni gumb (ili dodaj raspored kad ti zatreba).
+- Prompt `worker/prompts/analyze_channel.md` čita samo `summary.json` s brojkama i tvojim naslovima, bez tuđeg teksta.
 
 ## Sigurnosni model
 

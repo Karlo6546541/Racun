@@ -14,7 +14,7 @@ const NAV = [
   { href: "/status", label: "Status" },
   { href: "/kalendar", label: "Kalendar" },
   { href: "/komentari", label: "Komentari" },
-  { href: "/postavke", label: "Postavke" },
+  { href: "/analitika", label: "Analitika" },
 ];
 
 /**
@@ -53,7 +53,12 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           Laptop offline — poslovi čekaju u redu
         </div>
       )}
-      <main className="mx-auto min-h-screen max-w-xl px-4 pb-28 pt-4">{children}</main>
+      <main className="mx-auto min-h-screen max-w-xl px-4 pb-28 pt-2">
+        <div className="flex justify-end">
+          <Link href="/postavke" className={`flex items-center px-2 text-sm ${path.startsWith("/postavke") ? "font-semibold text-emerald-400" : "text-neutral-400"}`}>Postavke</Link>
+        </div>
+        {children}
+      </main>
       <nav className="fixed inset-x-0 bottom-0 border-t border-neutral-800 bg-neutral-950 pb-[env(safe-area-inset-bottom)]">
         <ul className="mx-auto flex max-w-xl">
           {NAV.map((n) => {

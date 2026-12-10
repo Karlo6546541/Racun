@@ -72,3 +72,20 @@ describe("nacrti odgovora", () => {
     expect(wordCount(long)).toBe(31);
   });
 });
+
+import { toMetricRow, validateSuggestion } from "./handlers/analyze_channel.js";
+describe("analitika", () => {
+  it("pretvara YouTube redak u redak metrics", () => {
+    expect(toMetricRow("v", ["2026-03-01", 120, 90, 47.256, 3])).toEqual(
+      { video_id: "v", date: "2026-03-01", views: 120, watch_hours: 1.5, avg_view_pct: 47.26, subs: 3, ctr: null });
+  });
+  it("neispravni brojevi postaju 0", () => {
+    const r = toMetricRow("v", ["2026-03-01", -5, "x" as unknown as number, NaN, 1.4]);
+    expect([r.views, r.watch_hours, r.avg_view_pct, r.subs]).toEqual([0, 0, 0, 1]);
+  });
+  it("prijedlog mora imati 10–600 znakova", () => {
+    expect(() => validateSuggestion({ suggestion: "kratko" })).toThrow();
+    expect(() => validateSuggestion({})).toThrow();
+    expect(validateSuggestion({ suggestion: "  Make more explainers about history topics.  " })).toBe("Make more explainers about history topics.");
+  });
+});

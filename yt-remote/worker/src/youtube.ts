@@ -3,12 +3,24 @@ import { createReadStream } from "node:fs";
 import { google } from "googleapis";
 import { config } from "./config.js";
 
-export async function ytClient() {
+async function ytAuth() {
   const secret = JSON.parse(await readFile(config.ytClientSecret, "utf8"));
   const c = secret.installed ?? secret.web;
   const oauth = new google.auth.OAuth2(c.client_id, c.client_secret);
   oauth.setCredentials(JSON.parse(await readFile(config.ytToken, "utf8")));
-  return google.youtube({ version: "v3", auth: oauth });
+  return oauth;
+}
+export async function ytClient() { return google.youtube({ version: "v3", auth: await ytAuth() }); }
+
+export type AnalyticsRow = [day: string, views: number, minutes: number, avgViewPct: number, subs: number];
+/** Dnevne metrike jednog videa (YouTube Analytics API). */
+export async function videoDailyReport(videoId: string, startDate: string, endDate: string): Promise<AnalyticsRow[]> {
+  const yta = google.youtubeAnalytics({ version: "v2", auth: await ytAuth() });
+  const res = await yta.reports.query({
+    ids: "channel==MINE", startDate, endDate, dimensions: "day", sort: "day",
+    metrics: "views,estimatedMinutesWatched,averageViewPercentage,subscribersGained", filters: `video==${videoId}`,
+  });
+  return (res.data.rows ?? []) as AnalyticsRow[];
 }
 
 export async function insertVideo(opts: { file: string; title: string; description: string; privacy: "private" | "public"; publishAt?: string }): Promise<string> {

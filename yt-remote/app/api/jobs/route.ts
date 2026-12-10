@@ -18,8 +18,8 @@ export const POST = guarded(async (req) => {
   }
   if (b.topic) payload.topic = String(b.topic).slice(0, 200);
   if (SLUG_JOB_TYPES.includes(type) && !videoId) return bad("slug");
-  // make_week i fetch_comments: najviše jedan aktivan posao odjednom
-  if (type === "make_week" || type === "fetch_comments") {
+  // make_week, fetch_comments i analyze_channel: najviše jedan aktivan posao odjednom
+  if (type === "make_week" || type === "fetch_comments" || type === "analyze_channel") {
     const { data: act } = await getDb().from("jobs").select("id").eq("type", type).in("status", ["queued","running"]).limit(1);
     if (act?.length) return NextResponse.json({ id: act[0].id, existing: true });
   }

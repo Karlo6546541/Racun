@@ -14,7 +14,7 @@ const STEPS: { label: string; type: string }[] = [
   { label: "Upload", type: "upload_video" },
 ];
 const ICON = { queued: "⏳", running: "▶️", done: "✅", failed: "❌" } as const;
-const JOB_LABEL: Record<string, string> = { make_week: "Napravi tjedan", make_script: "Scenarij", produce_video: "Produkcija", render_shorts: "Shortsi", upload_video: "Upload" };
+const JOB_LABEL: Record<string, string> = { make_week: "Napravi tjedan", make_script: "Scenarij", produce_video: "Produkcija", render_shorts: "Shortsi", upload_video: "Upload", fetch_comments: "Dohvat komentara", draft_replies: "Prijedlozi odgovora", post_reply: "Slanje odgovora", analyze_channel: "Analiza kanala" };
 
 function JobRow({ job, onRetry }: { job: Job; onRetry: () => void }) {
   const [open, setOpen] = useState(false);

@@ -8,6 +8,7 @@ import { makeWeek } from "./handlers/make_week.js";
 import { uploadVideo } from "./handlers/upload_video.js";
 import { produceVideo } from "./handlers/produce_video.js";
 import { renderShorts } from "./handlers/render_shorts.js";
+import { analyzeChannel } from "./handlers/analyze_channel.js";
 import { fetchComments, draftReplies, postReplyJob } from "./handlers/comments.js";
 
 const handlers: Partial<Record<Job["type"], (j: Job, l: JobLog) => Promise<void>>> = {
@@ -19,6 +20,7 @@ const handlers: Partial<Record<Job["type"], (j: Job, l: JobLog) => Promise<void>
   fetch_comments: fetchComments,
   draft_replies: draftReplies,
   post_reply: postReplyJob,
+  analyze_channel: analyzeChannel,
 };
 
 async function heartbeat() {
