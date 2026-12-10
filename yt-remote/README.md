@@ -9,9 +9,10 @@ mobitel (PWA) ──► Vercel (Next.js API, provjera ključa) ──► Supabas
 laptop: worker (30 s petlja, `claude -p`, YouTube OAuth) ──────┘
 ```
 
-Faza 1 (ovo): pristup ključem, tablice, ekrani Ideje / Odobrenje A / Odobrenje B / Status,
+Faza 1: pristup ključem, tablice, ekrani Ideje / Odobrenje A / Odobrenje B / Status,
 worker za `make_week`, `make_script` i probni privatni upload od 5 s.
-Faza 2: Komentari, Kalendar, push, `produce_video`/`render_shorts`. Faza 3: Analitika.
+Faza 2 (ovo): Komentari, Kalendar, Postavke, push obavijesti, `produce_video`, `render_shorts`,
+`fetch_comments`, `draft_replies`, `post_reply`. Faza 3: Analitika (`analyze_channel`).
 
 ## 1. Supabase
 
@@ -41,6 +42,17 @@ Najmanje 32 znaka; kraći ključ poslužitelj odbija kao neispravnu konfiguracij
 Bez ispravnog ključa stranica je prazna, a API vraća 401. Nakon 5 krivih pokušaja u 15 min
 IP dobiva 429 (i s ispravnim ključem, da napadač ne može nastaviti pogađati).
 Ako ključ procuri: promijeni `APP_KEY` u Vercelu, redeploy i otvori novu poveznicu.
+
+## 3b. Push obavijesti (faza 2)
+
+```bash
+cd yt-remote && npx web-push generate-vapid-keys
+```
+Postavi `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (`mailto:tvoj@email`) u Vercelu **i** u `worker/.env`
+(isti par). Redeploy. U aplikaciji: Postavke → "Uključi na ovom uređaju" → "Pošalji probnu obavijest".
+Na iPhoneu push radi tek kad je aplikacija dodana na početni zaslon (iOS 16.4+).
+Obavijest stiže kad scenarij čeka odobrenje A, video odobrenje B ili ima komentara s prijedlogom odgovora.
+Nema sadržaja osim naslova videa; mrtve pretplate se brišu same.
 
 ## 4. Worker na laptopu
 
@@ -83,6 +95,24 @@ sudo systemctl daemon-reload && sudo systemctl enable --now mojvideo-worker
 journalctl -u mojvideo-worker -f
 ```
 
+## Tijek videa (faza 2)
+
+`make_week` → `make_script` → **Odobrenje A** → `produce_video` (glas, render, pregled, 2 thumbnaila, opis)
+→ `render_shorts` (3 Shorta) → **Odobrenje B** → `upload_video`.
+Worker očekuje datoteke u `~/moj-video/out/<slug>/`: `final.mp4`, `preview.mp4` (≤ 50 MB, limit Storagea),
+`thumb_A.png`, `thumb_B.png`, `shorts/short_1..3.mp4`. Točan format opisan je u `worker/prompts/*.md`; prilagodi ih.
+"Vrati s napomenom" na A ponovno pokreće `make_script`, a na B `produce_video`, s tvojom napomenom.
+
+**Komentari:** "Dohvati nove komentare" → `fetch_comments` (YouTube API, do 50 top-level komentara po objavljenom videu;
+komentari koji već imaju odgovor se preskaču) → `draft_replies` (Claude kategorizira i predlaže ≤ 30 riječi).
+Spam i uvrede su označeni crveno i imaju samo "Preskoči". "Objavi" traži potvrdu "Objavi odgovor?", upisuje
+`approvals` (stage `reply`) i zadaje `post_reply`. Dnevni limit iz Postavki ograničava broj objavljenih odgovora po danu (UTC).
+Tekst komentara je nepouzdan: ide u datoteku, a prompt izričito zabranjuje slijeđenje uputa iz njega. Ipak, jer `claude -p`
+radi s tvojim dopuštenjima, ne daj mu šire ovlasti nego što treba (`CLAUDE_EXTRA_ARGS`).
+
+**Kalendar:** tjedni prikaz, pomak ±1 dan ili točan termin. Pomak nije moguć kad je video već na YouTubeu
+(termin je tamo zadan; mijenja se u YouTube Studiju). Zadani termini i zona su u Postavkama.
+
 ## Sigurnosni model
 
 - Ključ se provjerava samo na poslužitelju (`lib/auth.ts`, usporedba konstantnog vremena).
@@ -93,6 +123,7 @@ journalctl -u mojvideo-worker -f
 - Idempotentnost: `jobs.idempotency_key` (unique), `videos.youtube_id` i `videos.upload_state`.
   Ako se worker prekine usred uploada, job ostaje `failed` i traži ručnu provjeru u YouTube Studiju;
   slijepog ponovnog uploada nema.
+- `post_reply` je idempotentan na isti način (`comments.reply_state`), a prekinuto slanje traži ručnu provjeru.
 - Job koji je ostao `running` pri restartu workera postaje `failed` (ne vraća se automatski u red).
 
 ## Razvoj
@@ -110,4 +141,5 @@ Ikone: `npm run icons` (generira PNG-ove u `public/icons`).
 - `videos` ima dodatna polja za ekrane: `hook`, `structure`, `facts`, `description`, `thumb_choice`,
   `change_note`, `idea_id`, `upload_state`, `is_test`. `*_url` stupci drže putanju u Storageu,
   a API ih pretvara u potpisane URL-ove.
+- Spam/uvrede nemaju gumb "Objavi" (samo "Preskoči"); "dnevni limit automatskih odgovora" tumačim kao najviše objavljenih odgovora po danu (sve i dalje traži tvoj klik).
 - Na ekranu Status "glas" i "render" su jedan korak (jedan job `produce_video`).

@@ -6,11 +6,19 @@ import { JOB_TYPES, type Job } from "./types.js";
 import { makeScript } from "./handlers/make_script.js";
 import { makeWeek } from "./handlers/make_week.js";
 import { uploadVideo } from "./handlers/upload_video.js";
+import { produceVideo } from "./handlers/produce_video.js";
+import { renderShorts } from "./handlers/render_shorts.js";
+import { fetchComments, draftReplies, postReplyJob } from "./handlers/comments.js";
 
 const handlers: Partial<Record<Job["type"], (j: Job, l: JobLog) => Promise<void>>> = {
   make_week: makeWeek,
   make_script: makeScript,
+  produce_video: produceVideo,
+  render_shorts: renderShorts,
   upload_video: uploadVideo,
+  fetch_comments: fetchComments,
+  draft_replies: draftReplies,
+  post_reply: postReplyJob,
 };
 
 async function heartbeat() {

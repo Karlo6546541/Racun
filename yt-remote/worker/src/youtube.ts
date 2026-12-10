@@ -30,3 +30,23 @@ export async function setThumbnail(videoId: string, file: string): Promise<void>
   const yt = await ytClient();
   await yt.thumbnails.set({ videoId, media: { body: createReadStream(file) } });
 }
+
+export interface YtComment { id: string; author: string; text: string; replies: number }
+
+/** Zadnjih do 50 top-level komentara videa. */
+export async function listComments(videoId: string): Promise<YtComment[]> {
+  const yt = await ytClient();
+  const res = await yt.commentThreads.list({ part: ["snippet"], videoId, maxResults: 50, order: "time", textFormat: "plainText" });
+  return (res.data.items ?? []).flatMap((t) => {
+    const c = t.snippet?.topLevelComment;
+    if (!c?.id || !c.snippet?.textDisplay) return [];
+    return [{ id: c.id, author: c.snippet.authorDisplayName ?? "?", text: c.snippet.textDisplay, replies: t.snippet?.totalReplyCount ?? 0 }];
+  });
+}
+
+export async function postReply(parentId: string, text: string): Promise<string> {
+  const yt = await ytClient();
+  const res = await yt.comments.insert({ part: ["snippet"], requestBody: { snippet: { parentId, textOriginal: text } } });
+  if (!res.data.id) throw new Error("YouTube nije vratio id odgovora");
+  return res.data.id;
+}

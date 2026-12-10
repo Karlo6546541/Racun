@@ -57,3 +57,18 @@ describe("rezultat claudea", () => {
     expect(validateScript({ hook: "h", structure: ["a"], facts: [{ claim: "c", source: "s" }] }).facts).toHaveLength(1);
   });
 });
+
+import { validateDrafts, wordCount } from "./handlers/comments.js";
+describe("nacrti odgovora", () => {
+  const ids = new Set(["a", "b", "c", "d"]);
+  it("odbacuje nepoznate id-eve i kategorije", () => {
+    const r = validateDrafts({ drafts: [{ id: "x", category: "praise", reply: "Thanks" }, { id: "a", category: "weird", reply: "Hi" }, { id: "b", category: "praise", reply: "Thanks!" }] }, ids);
+    expect(r).toEqual([{ id: "b", category: "praise", reply: "Thanks!" }]);
+  });
+  it("odgovor dulji od 30 riječi postaje null, spam/uvreda nikad nema odgovor", () => {
+    const long = Array(31).fill("w").join(" ");
+    const r = validateDrafts({ drafts: [{ id: "a", category: "question", reply: long }, { id: "b", category: "spam", reply: "hi" }, { id: "c", category: "abuse", reply: "hi" }, { id: "d", category: "question", reply: Array(30).fill("w").join(" ") }] }, ids);
+    expect(r.map((x) => x.reply === null)).toEqual([true, true, true, false]);
+    expect(wordCount(long)).toBe(31);
+  });
+});

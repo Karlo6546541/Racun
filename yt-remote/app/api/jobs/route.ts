@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { guarded, bad, body } from "@/lib/http";
 import { enqueue } from "@/lib/jobs";
-import { CLIENT_JOB_TYPES, SLUG_RE, type JobType } from "@/lib/constants";
+import { CLIENT_JOB_TYPES, SLUG_JOB_TYPES, SLUG_RE, type JobType } from "@/lib/constants";
 import { getDb } from "@/lib/supabase-server";
 
 export const POST = guarded(async (req) => {
@@ -17,10 +17,10 @@ export const POST = guarded(async (req) => {
     videoId = data.id; payload.slug = b.slug;
   }
   if (b.topic) payload.topic = String(b.topic).slice(0, 200);
-  if (type !== "make_week" && !videoId) return bad("slug");
-  // make_week: najviše jedan aktivan posao odjednom
-  if (type === "make_week") {
-    const { data: act } = await getDb().from("jobs").select("id").eq("type", "make_week").in("status", ["queued","running"]).limit(1);
+  if (SLUG_JOB_TYPES.includes(type) && !videoId) return bad("slug");
+  // make_week i fetch_comments: najviše jedan aktivan posao odjednom
+  if (type === "make_week" || type === "fetch_comments") {
+    const { data: act } = await getDb().from("jobs").select("id").eq("type", type).in("status", ["queued","running"]).limit(1);
     if (act?.length) return NextResponse.json({ id: act[0].id, existing: true });
   }
   return NextResponse.json(await enqueue(type, payload, videoId));

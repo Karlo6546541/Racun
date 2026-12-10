@@ -10,8 +10,11 @@ export const useWorker = () => useContext(Ctx);
 
 const NAV = [
   { href: "/", label: "Ideje" },
-  { href: "/odobrenja", label: "Odobrenja" },
+  { href: "/odobrenja", label: "Odobri" },
   { href: "/status", label: "Status" },
+  { href: "/kalendar", label: "Kalendar" },
+  { href: "/komentari", label: "Komentari" },
+  { href: "/postavke", label: "Postavke" },
 ];
 
 /**
@@ -57,7 +60,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
             const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
             return (
               <li key={n.href} className="flex-1">
-                <Link href={n.href} className={`flex min-h-[56px] items-center justify-center text-base ${active ? "font-semibold text-emerald-400" : "text-neutral-400"}`}>
+                <Link href={n.href} className={`flex min-h-[56px] items-center justify-center text-xs ${active ? "font-semibold text-emerald-400" : "text-neutral-400"}`}>
                   {n.label}
                 </Link>
               </li>

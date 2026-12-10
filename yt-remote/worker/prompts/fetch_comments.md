@@ -1,2 +1,1 @@
-<!-- Faza 1: još nije implementirano. Worker odbija ovaj tip dok se handler ne napiše. -->
-Slug: {{slug}}
+Ovaj tip NE koristi `claude`: dohvat radi kôd workera (src/handlers/comments.ts) preko YouTube API-ja.
