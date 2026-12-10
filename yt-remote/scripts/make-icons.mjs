@@ -22,7 +22,7 @@ function png(size, scale) { // scale = udio trokuta u slici (maskable: manji)
       const t = (x - x0) / (x1 - x0); // 0..1 duž trokuta
       const inside = t >= 0 && t <= 1 && Math.abs(y - size / 2) <= (h / 2) * (1 - t);
       const o = y * (size * 4 + 1) + 1 + x * 4;
-      const col = inside ? [255, 255, 255] : [10, 10, 10];
+      const col = inside ? [255, 255, 255] : [0, 0, 0];
       raw[o] = col[0]; raw[o + 1] = col[1]; raw[o + 2] = col[2]; raw[o + 3] = 255;
     }
   }

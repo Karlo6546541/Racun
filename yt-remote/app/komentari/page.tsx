@@ -16,16 +16,16 @@ function Row({ c, onChange }: { c: C; onChange: () => void }) {
   const run = async (f: () => Promise<unknown>) => { try { await f(); setErr(""); setEdit(false); onChange(); } catch { setErr("Nije uspjelo."); setConfirm(false); } };
 
   return (
-    <Card className={flagged ? "border-red-700" : ""}>
-      <p className="text-xs text-neutral-400">{c.videos?.title ?? "—"} · {c.author ?? "?"}
-        {c.category && <span className={`ml-2 rounded px-2 py-0.5 ${flagged ? "bg-red-700 text-white" : "bg-neutral-800"}`}>{CAT[c.category] ?? c.category}</span>}</p>
+    <Card className={flagged ? "ring-1 ring-ios-red/60" : ""}>
+      <p className="text-xs text-ios-label2">{c.videos?.title ?? "—"} · {c.author ?? "?"}
+        {c.category && <span className={`ml-2 rounded px-2 py-0.5 ${flagged ? "bg-ios-red text-white" : "bg-ios-fill"}`}>{CAT[c.category] ?? c.category}</span>}</p>
       <p className="mt-2 whitespace-pre-wrap">{c.text}</p>
-      {c.status === "approved" ? <p className="mt-3 text-sm text-amber-400">Odobreno{c.reply_state === "posting" ? ": slanje prekinuto, provjeri YouTube" : ": laptop šalje odgovor"}.</p> : (
+      {c.status === "approved" ? <p className="mt-3 text-sm text-ios-orange">Odobreno{c.reply_state === "posting" ? ": slanje prekinuto, provjeri YouTube" : ": laptop šalje odgovor"}.</p> : (
         <div className="mt-3 space-y-2">
           {edit ? (
             <>
-              <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={3} className="w-full rounded-lg border border-neutral-700 bg-neutral-900 p-3" />
-              <p className={`text-sm ${countWords(draft) > MAX_REPLY_WORDS ? "text-red-400" : "text-neutral-400"}`}>{countWords(draft)}/{MAX_REPLY_WORDS} riječi</p>
+              <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={3} className="w-full rounded-xl bg-ios-fill p-3" />
+              <p className={`text-sm ${countWords(draft) > MAX_REPLY_WORDS ? "text-ios-red" : "text-ios-label2"}`}>{countWords(draft)}/{MAX_REPLY_WORDS} riječi</p>
               <div className="grid grid-cols-2 gap-2">
                 <Btn tone="primary" disabled={!validReply(draft)} onClick={() => run(() => patch(`/api/comments/${c.id}`, { draft_reply: draft }))}>Spremi</Btn>
                 <Btn onClick={() => { setEdit(false); setDraft(c.draft_reply ?? ""); }}>Odustani</Btn>
@@ -33,7 +33,7 @@ function Row({ c, onChange }: { c: C; onChange: () => void }) {
             </>
           ) : (
             <>
-              <div className="rounded bg-neutral-950 p-3 text-sm">{c.draft_reply ?? <span className="text-neutral-500">Još nema prijedloga odgovora.</span>}</div>
+              <div className="rounded bg-black p-3 text-sm">{c.draft_reply ?? <span className="text-ios-label3">Još nema prijedloga odgovora.</span>}</div>
               <div className={`grid gap-2 ${flagged ? "grid-cols-1" : "grid-cols-3"}`}>
                 {!flagged && <Btn tone="primary" disabled={!c.draft_reply} onClick={() => setConfirm(true)}>Objavi</Btn>}
                 {!flagged && <Btn onClick={() => setEdit(true)}>Uredi</Btn>}
@@ -43,7 +43,7 @@ function Row({ c, onChange }: { c: C; onChange: () => void }) {
           )}
         </div>
       )}
-      {err && <p className="mt-2 text-sm text-red-400" role="alert">{err}</p>}
+      {err && <p className="mt-2 text-sm text-ios-red" role="alert">{err}</p>}
       <ConfirmSheet open={confirm} title="Objavi odgovor?" confirmLabel="Da, objavi odgovor" text={`„${c.draft_reply}”`}
         onConfirm={() => run(() => post(`/api/comments/${c.id}/send`, { confirm: true }))} onCancel={() => setConfirm(false)} />
     </Card>
@@ -61,8 +61,8 @@ export default function Komentari() {
     <div className="space-y-4">
       <Title>Komentari</Title>
       <Btn className="w-full" onClick={fetchNow}>Dohvati nove komentare</Btn>
-      {msg && <p className="text-sm text-neutral-300" role="status">{msg}</p>}
-      {data && data.comments.length === 0 && <p className="text-neutral-400">Nema komentara za obradu.</p>}
+      {msg && <p className="text-sm text-ios-label2" role="status">{msg}</p>}
+      {data && data.comments.length === 0 && <p className="text-ios-label2">Nema komentara za obradu.</p>}
       {data?.comments.map((c) => <Row key={c.id} c={c} onChange={reload} />)}
     </div>
   );

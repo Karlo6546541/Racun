@@ -26,22 +26,22 @@ export default function Ideje() {
     <div className="space-y-4">
       <Title>Ideje</Title>
       <Btn tone="primary" className="w-full" onClick={makeWeek}>Napravi tjedan</Btn>
-      {msg && <p className="text-sm text-neutral-300" role="status">{msg}</p>}
+      {msg && <p className="text-sm text-ios-label2" role="status">{msg}</p>}
       <div className="flex gap-2">
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Nova ideja (engleski)"
-          className="min-w-0 flex-1 rounded-lg border border-neutral-700 bg-neutral-900 px-3" />
+          className="min-w-0 flex-1 rounded-xl bg-ios-fill px-3" />
         <Btn onClick={add}>Dodaj</Btn>
       </div>
-      {data && ideas.length === 0 && <p className="text-neutral-400">Nema ideja. Dodaj ih ili zadaj „Napravi tjedan”.</p>}
+      {data && ideas.length === 0 && <p className="text-ios-label2">Nema ideja. Dodaj ih ili zadaj „Napravi tjedan”.</p>}
       <ul className="space-y-3">
         {ideas.map((i) => (
           <li key={i.id}>
             <Card>
               <div className="flex items-start justify-between gap-3">
                 <p className="font-medium">{i.title}</p>
-                <span className="shrink-0 rounded bg-neutral-800 px-2 py-1 text-sm">{i.score}</span>
+                <span className="shrink-0 rounded bg-ios-fill px-2 py-1 text-sm">{i.score}</span>
               </div>
-              <p className="mt-1 text-sm text-neutral-400">{i.pillar ?? "—"} · {LABEL[i.status]}</p>
+              <p className="mt-1 text-sm text-ios-label2">{i.pillar ?? "—"} · {LABEL[i.status]}</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <Btn tone={i.status === "approved" ? "primary" : "ghost"} onClick={() => setStatus(i.id, "approved")}>Odobri</Btn>
                 <Btn onClick={() => setStatus(i.id, "rejected")}>Odbaci</Btn>

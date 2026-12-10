@@ -3,7 +3,7 @@ import { useState } from "react";
 
 // Kategorijske boje za tamnu podlogu (validirano: validate_palette.js --mode dark). Fiksni redoslijed.
 export const SERIES = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"];
-const SURFACE = "#171717", GRID = "#2e2e2e", MUTED = "#9c9c9c";
+const SURFACE = "#1c1c1e", GRID = "#38383a", MUTED = "#8e8e93";
 
 export interface Series { name: string; values: number[] }
 
@@ -33,7 +33,7 @@ export default function LineChart({ dates, series }: { dates: string[]; series: 
   return (
     <div>
       <div className="mb-2 min-h-[56px] text-sm" aria-live="polite">
-        <p className="text-neutral-400">{short(dates[at])} {hover === null ? "(zadnji dan, dodirni grafikon)" : ""}</p>
+        <p className="text-ios-label2">{short(dates[at])} {hover === null ? "(zadnji dan, dodirni grafikon)" : ""}</p>
         <ul className="mt-1 grid grid-cols-1 gap-x-4 gap-y-0.5">
           {series.map((s, i) => (
             <li key={s.name} className="flex items-center gap-2">

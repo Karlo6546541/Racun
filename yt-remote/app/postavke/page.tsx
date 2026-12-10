@@ -5,7 +5,7 @@ import { Btn, Card, Title, useFetch } from "@/components/ui";
 
 type S = { channel_name: string; tone: string; daily_auto_reply_limit: number; schedule: string[]; timezone: string };
 const b64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
-const input = "w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3";
+const input = "w-full rounded-xl bg-ios-fill px-3";
 
 export default function Postavke() {
   const { data } = useFetch<{ settings: S }>("/api/settings");
@@ -48,11 +48,11 @@ export default function Postavke() {
     <div className="space-y-4">
       <Title>Postavke</Title>
       <Card className="space-y-3">
-        <label className="block text-sm text-neutral-400">Ime kanala<input className={input} value={f.channel_name} onChange={set("channel_name")} /></label>
-        <label className="block text-sm text-neutral-400">Ton (engleski)<textarea className={input + " py-2"} rows={2} value={f.tone} onChange={set("tone")} /></label>
-        <label className="block text-sm text-neutral-400">Dnevni limit objavljenih odgovora<input className={input} inputMode="numeric" value={f.limit} onChange={set("limit")} /></label>
-        <label className="block text-sm text-neutral-400">Termini (npr. Mon 16:00, Wed 16:00, Fri 16:00)<input className={input} value={f.schedule} onChange={set("schedule")} /></label>
-        <label className="block text-sm text-neutral-400">Vremenska zona termina<input className={input} value={f.timezone} onChange={set("timezone")} /></label>
+        <label className="block text-sm text-ios-label2">Ime kanala<input className={input} value={f.channel_name} onChange={set("channel_name")} /></label>
+        <label className="block text-sm text-ios-label2">Ton (engleski)<textarea className={input + " py-2"} rows={2} value={f.tone} onChange={set("tone")} /></label>
+        <label className="block text-sm text-ios-label2">Dnevni limit objavljenih odgovora<input className={input} inputMode="numeric" value={f.limit} onChange={set("limit")} /></label>
+        <label className="block text-sm text-ios-label2">Termini (npr. Mon 16:00, Wed 16:00, Fri 16:00)<input className={input} value={f.schedule} onChange={set("schedule")} /></label>
+        <label className="block text-sm text-ios-label2">Vremenska zona termina<input className={input} value={f.timezone} onChange={set("timezone")} /></label>
         <Btn tone="primary" className="w-full" onClick={save}>Spremi</Btn>
         {msg && <p className="text-sm" role="status">{msg}</p>}
       </Card>

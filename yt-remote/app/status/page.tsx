@@ -24,15 +24,15 @@ function JobRow({ job, onRetry }: { job: Job; onRetry: () => void }) {
     catch { setErr("Ponovni pokušaj odbijen (za upload provjeri YouTube Studio)."); }
   };
   return (
-    <div className="border-t border-neutral-800 py-2">
+    <div className="border-t border-ios-sep py-2">
       <div className="flex items-center gap-2">
         <span aria-hidden>{ICON[job.status]}</span>
         <button onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left">{JOB_LABEL[job.type] ?? job.type}
-          <span className="ml-2 text-xs text-neutral-500">pokušaji: {job.attempts}</span></button>
+          <span className="ml-2 text-xs text-ios-label3">pokušaji: {job.attempts}</span></button>
         {job.status === "failed" && <Btn onClick={retry}>Pokušaj ponovno</Btn>}
       </div>
-      {err && <p className="text-sm text-red-400" role="alert">{err}</p>}
-      {open && <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded bg-black p-2 text-xs text-neutral-300">{job.log || "(nema loga)"}</pre>}
+      {err && <p className="text-sm text-ios-red" role="alert">{err}</p>}
+      {open && <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded bg-black p-2 text-xs text-ios-label2">{job.log || "(nema loga)"}</pre>}
     </div>
   );
 }
@@ -55,22 +55,22 @@ export default function Status() {
       {data?.videos.map((v) => (
         <Card key={v.id}>
           <p className="font-medium">{v.title}</p>
-          <p className="mb-2 text-sm text-neutral-400">{v.status}{v.youtube_id ? ` · youtu.be/${v.youtube_id}` : ""}</p>
+          <p className="mb-2 text-sm text-ios-label2">{v.status}{v.youtube_id ? ` · youtu.be/${v.youtube_id}` : ""}</p>
           {v.upload_state === "uploading" && !v.youtube_id &&
-            <p className="mb-2 rounded bg-amber-900/50 p-2 text-sm">Upload je prekinut usred rada. Provjeri YouTube Studio prije bilo čega.</p>}
+            <p className="mb-2 rounded bg-ios-orange/15 p-2 text-sm">Upload je prekinut usred rada. Provjeri YouTube Studio prije bilo čega.</p>}
           <ul>{STEPS.map((s) => {
             const j = latest(v.id, s.type);
             return j ? <li key={s.type}><JobRow job={j} onRetry={reload} /></li>
-              : <li key={s.type} className="border-t border-neutral-800 py-2 text-neutral-500">· {s.label}</li>;
+              : <li key={s.type} className="border-t border-ios-sep py-2 text-ios-label3">· {s.label}</li>;
           })}</ul>
         </Card>
       ))}
       {general.length > 0 && <Card><p className="mb-1 font-medium">Opći poslovi</p>
         {general.slice(0, 8).map((j) => <JobRow key={j.id} job={j} onRetry={reload} />)}</Card>}
-      {data && data.videos.length === 0 && general.length === 0 && <p className="text-neutral-400">Još nema poslova.</p>}
+      {data && data.videos.length === 0 && general.length === 0 && <p className="text-ios-label2">Još nema poslova.</p>}
       <Card>
         <p className="mb-2 font-medium">Probni upload</p>
-        <p className="mb-3 text-sm text-neutral-400">Uploada video od 5 s kao PRIVATAN, da provjeriš vezu s YouTubeom.</p>
+        <p className="mb-3 text-sm text-ios-label2">Uploada video od 5 s kao PRIVATAN, da provjeriš vezu s YouTubeom.</p>
         <Btn className="w-full" onClick={() => setConfirm(true)}>Probni upload</Btn>
         {msg && <p className="mt-2 text-sm" role="status">{msg}</p>}
       </Card>

@@ -33,17 +33,17 @@ export default function OdobrenjeB() {
   return (
     <div className="space-y-4">
       <Title>Odobrenje B</Title>
-      {m.preview ? <video src={m.preview} controls playsInline preload="metadata" className="w-full rounded-lg bg-black" /> : <Card>Pregled još nije dostupan.</Card>}
-      <Card><p className="text-lg font-medium">{v.title}</p><p className="mt-1 text-sm text-neutral-400">Termin: {fmtDate(v.publish_at)}</p></Card>
+      {m.preview ? <video src={m.preview} controls playsInline preload="metadata" className="w-full rounded-xl bg-black" /> : <Card>Pregled još nije dostupan.</Card>}
+      <Card><p className="text-lg font-medium">{v.title}</p><p className="mt-1 text-sm text-ios-label2">Termin: {fmtDate(v.publish_at)}</p></Card>
       <Card>
-        <h2 className="mb-2 text-sm uppercase text-neutral-400">Thumbnail</h2>
+        <h2 className="mb-2 text-sm uppercase text-ios-label2">Thumbnail</h2>
         <div className="grid grid-cols-2 gap-2">
           {(["A", "B"] as const).map((k) => {
             const src = k === "A" ? m.thumbA : m.thumbB;
             return (
               <button key={k} onClick={() => setThumb(k)} aria-pressed={thumb === k}
-                className={`overflow-hidden rounded-lg border-2 p-0 ${thumb === k ? "border-emerald-500" : "border-neutral-700"}`}>
-                {src ? <img src={src} alt={`Thumbnail ${k}`} className="aspect-video w-full object-cover" /> : <span className="block aspect-video bg-neutral-800" />}
+                className={`overflow-hidden rounded-xl border-2 p-0 ${thumb === k ? "border-ios-blue" : "border-ios-sep"}`}>
+                {src ? <img src={src} alt={`Thumbnail ${k}`} className="aspect-video w-full object-cover" /> : <span className="block aspect-video bg-ios-fill" />}
                 <span className="block py-2 text-center">{k}{thumb === k ? " ✓" : ""}</span>
               </button>
             );
@@ -51,17 +51,17 @@ export default function OdobrenjeB() {
         </div>
       </Card>
       <Card>
-        <h2 className="mb-2 text-sm uppercase text-neutral-400">Shortsi ({m.shorts.length}/3)</h2>
+        <h2 className="mb-2 text-sm uppercase text-ios-label2">Shortsi ({m.shorts.length}/3)</h2>
         <div className="grid grid-cols-3 gap-2">
           {m.shorts.map((s, i) => <video key={i} src={s} controls playsInline preload="metadata" className="aspect-[9/16] w-full rounded bg-black object-cover" />)}
         </div>
       </Card>
-      <Card><h2 className="mb-2 text-sm uppercase text-neutral-400">Opis</h2><p className="whitespace-pre-wrap text-sm">{v.description ?? "—"}</p></Card>
-      {err && <p className="text-red-400" role="alert">{err}</p>}
+      <Card><h2 className="mb-2 text-sm uppercase text-ios-label2">Opis</h2><p className="whitespace-pre-wrap text-sm">{v.description ?? "—"}</p></Card>
+      {err && <p className="text-ios-red" role="alert">{err}</p>}
       {asking ? (
         <div className="space-y-2">
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={4} placeholder="Napomena za izmjene (engleski)"
-            className="w-full rounded-lg border border-neutral-700 bg-neutral-900 p-3" />
+            className="w-full rounded-xl bg-ios-fill p-3" />
           <Btn className="w-full" disabled={!note.trim()} onClick={changes}>Pošalji napomenu</Btn>
           <Btn className="w-full" onClick={() => setAsking(false)}>Odustani</Btn>
         </div>

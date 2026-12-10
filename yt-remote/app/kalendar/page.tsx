@@ -18,18 +18,18 @@ function Item({ v, onChange }: { v: V; onChange: () => void }) {
   };
   const shift = (days: number) => move(new Date(+new Date(v.publish_at) + days * DAY).toISOString());
   return (
-    <div className="border-t border-neutral-800 py-3">
+    <div className="border-t border-ios-sep py-3">
       <p className="font-medium">{v.title}</p>
-      <p className="text-sm text-neutral-400">{new Date(v.publish_at).toLocaleTimeString("hr-HR", { timeStyle: "short" })} · {v.status}</p>
-      {locked ? <p className="mt-1 text-sm text-amber-400">Već na YouTubeu: termin mijenjaj u YouTube Studiju.</p> : (
+      <p className="text-sm text-ios-label2">{new Date(v.publish_at).toLocaleTimeString("hr-HR", { timeStyle: "short" })} · {v.status}</p>
+      {locked ? <p className="mt-1 text-sm text-ios-orange">Već na YouTubeu: termin mijenjaj u YouTube Studiju.</p> : (
         <div className="mt-2 space-y-2">
           <div className="grid grid-cols-2 gap-2"><Btn onClick={() => shift(-1)}>−1 dan</Btn><Btn onClick={() => shift(1)}>+1 dan</Btn></div>
           <input type="datetime-local" defaultValue={toLocalInput(v.publish_at)} aria-label="Novi termin"
             onChange={(e) => e.target.value && move(new Date(e.target.value).toISOString())}
-            className="w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3" />
+            className="w-full rounded-xl bg-ios-fill px-3" />
         </div>
       )}
-      {err && <p className="mt-1 text-sm text-red-400" role="alert">{err}</p>}
+      {err && <p className="mt-1 text-sm text-ios-red" role="alert">{err}</p>}
     </div>
   );
 }
@@ -50,12 +50,12 @@ export default function Kalendar() {
         <Btn onClick={() => setOffset(0)} className="text-sm">Ovaj tjedan</Btn>
         <Btn onClick={() => setOffset(offset + 1)} aria-label="Sljedeći tjedan">→</Btn>
       </div>
-      <p className="text-sm text-neutral-400">{fmt(start)} – {fmt(new Date(+end - DAY))}. Vremena su u tvojoj vremenskoj zoni.</p>
+      <p className="text-sm text-ios-label2">{fmt(start)} – {fmt(new Date(+end - DAY))}. Vremena su u tvojoj vremenskoj zoni.</p>
       {days.map((d) => {
         const items = (data?.videos ?? []).filter((v) => mondayOf(new Date(v.publish_at)).getTime() === start.getTime() && new Date(v.publish_at).toDateString() === d.toDateString());
         return (
           <Card key={+d} className={items.length ? "" : "opacity-60"}>
-            <h2 className="text-sm uppercase text-neutral-400">{fmt(d)}</h2>
+            <h2 className="text-sm uppercase text-ios-label2">{fmt(d)}</h2>
             {items.map((v) => <Item key={v.slug} v={v} onChange={reload} />)}
           </Card>
         );

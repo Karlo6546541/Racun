@@ -3,6 +3,15 @@
 @tailwind utilities;
 
 :root { color-scheme: dark; }
-html, body { background: #0a0a0a; color: #ededed; }
-body { -webkit-tap-highlight-color: transparent; padding-bottom: env(safe-area-inset-bottom); }
+html, body { background: #000; color: #fff; }
+body {
+  font-size: 17px; line-height: 1.35; letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
 button, a, input, textarea, select { min-height: 44px; }
+button { transition: opacity .15s, transform .1s; }
+button:active:not(:disabled) { opacity: .6; }
+input, textarea { outline: none; font-size: 17px; }
+input:focus, textarea:focus { box-shadow: 0 0 0 2px #0a84ff; }
+::placeholder { color: #636366; }
