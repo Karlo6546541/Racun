@@ -21,6 +21,9 @@ def arm30(S,Tg,bend,seed,sleeve,shadow):
     s=limb([S,E,Wr],92,72,sl,seed,6.0)+ticks(E[0],E[1],5,(40,20),14,seed+5,1.0,2.4,shadow)
     a=math.atan2(Wr[1]-E[1],Wr[0]-E[0])
     cp=[rot((-6,-44),a,1,*Wr),rot((24,-42),a,1,*Wr),rot((24,42),a,1,*Wr),rot((-6,44),a,1,*Wr)]
+    cap=[(S[0]+56*math.cos(t_),S[1]+56*math.sin(t_)) for t_ in np.linspace(0,2*math.pi,12,endpoint=False)]
+    sd=1 if S[0]>0 else -1
+    s=s+fillp(cap,sleeve,n=8)+ink([(S[0]+sd*52,S[1]+60),(S[0]+sd*56,S[1]-10),(S[0]+sd*28,S[1]-48)],5.5,seed+11,False)
     return s+shape(cp,lt(sleeve,.22),5,seed+9),E,Wr,a
 def hand2(x,y,ang,sc,curls,seed,fill=SALMON,thumb=0.3,flip=1):
     def T(p): return rot((p[0],p[1]*flip),ang,sc,x,y)
@@ -131,8 +134,8 @@ def head2(E,who):
     return s,jd
 
 def torso_svg(who,sleeve_col=TURTLE):
-    s=shape([(-440,470),(-340,380),(-150,350),(0,380),(150,350),(340,380),(440,470),(470,1200),(-470,1200)],who.get('outfit',TURTLE),5,700)
-    s+=f'<clipPath id="tq{who.get("id","a")}"><path d="{dpath(cr([(-440,470),(-340,380),(-150,350),(0,380),(150,350),(340,380),(440,470),(470,1200),(-470,1200)],True,8))}"/></clipPath><g clip-path="url(#tq{who.get("id","a")})"><path d="M-480,300 L-60,300 L-120,1200 L-480,1200Z" fill="{who.get("outfit_l",TURTLE_L)}" opacity=".85"/></g>'
+    s=shape([(-330,480),(-290,390),(-150,350),(0,380),(150,350),(290,390),(330,480),(340,1200),(-340,1200)],who.get('outfit',TURTLE),5,700)
+    s+=f'<clipPath id="tq{who.get("id","a")}"><path d="{dpath(cr([(-330,480),(-290,390),(-150,350),(0,380),(150,350),(290,390),(330,480),(340,1200),(-340,1200)],True,8))}"/></clipPath><g clip-path="url(#tq{who.get("id","a")})"><path d="M-480,300 L-60,300 L-120,1200 L-480,1200Z" fill="{who.get("outfit_l",TURTLE_L)}" opacity=".85"/></g>'
     if who.get('turtle',True): s+=shape([(-122,230),(122,230),(150,430),(-150,430)],who.get('outfit',TURTLE),4.4,701)+ink([(-110,300),(0,320),(110,300)],3,702)
     else: s+=ink([(-150,380),(0,470),(150,380)],4,703)+shape([(-100,380),(100,380),(0,470)],CREAM,3,704)
     return s
@@ -143,8 +146,8 @@ def person(x,y,sc,who,E,armsT,rotd=0.0,t=0.0,handpose=None,sleeve=None):
     armsT=tuple((p[0],p[1]+300) if p[1]>=980 else p for p in armsT)
     s=torso_svg(who)
     hs,jd=head2(E,who)
-    sh_=who.get('outfit_l',TURTLE_L); sh_=dk(sleeve,.78); a1,E1,W1,ang1=arm30((-330,470),armsT[0],-1,810,sleeve,sh_)
-    a2,E2,W2,ang2=arm30((330,470),armsT[1],+1,820,sleeve,sh_)
+    sh_=who.get('outfit_l',TURTLE_L); sh_=dk(sleeve,.78); a1,E1,W1,ang1=arm30((-345,440),armsT[0],-1,810,sleeve,sh_)
+    a2,E2,W2,ang2=arm30((345,440),armsT[1],+1,820,sleeve,sh_)
     s+=hs+a1+a2
     hp=handpose or {}
     s+=hand2(W1[0]+4,W1[1]-6,hp.get('la',ang1),1.15,hp.get('lc',[1.7]*4),830,who.get('skin',SALMON),0.4,1)
