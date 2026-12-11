@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Day the Phone Was Reinvented – 30s History Cartoon</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#wrap{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#stage{position:absolute;inset:0;overflow:hidden;background:#efe3c8}
+svg{display:block}
+#ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:5;background:rgba(0,0,0,.35)}
+#play{font:900 70px Impact,'Arial Black',sans-serif;padding:40px 120px;background:#f4c543;border:8px solid #000;border-radius:26px;cursor:pointer;color:#14110f}
+#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:6;font:900 520px Impact,'Arial Black',sans-serif;color:#f4c543;-webkit-text-stroke:14px #000;paint-order:stroke fill}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="tb" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .18  0 0 0 0 .1  0 0 0 .9 -.25"/></filter>
+<radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".45"/></radialGradient>
+</defs>
+<g id="world" filter="url(#rough)"></g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+<rect width="1080" height="1920" fill="#000" filter="url(#grain)" opacity=".55" style="mix-blend-mode:multiply"/>
+<g id="sub"></g>
+<rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+</svg></div>
+<div id="count"></div>
+<div id="ui"><div id="play">▶ PLAY</div></div>
+</div>
+<script>
+const W=1080,H=1920,FPS=12,DUR=30;
+const C={ink:'#14110f',paper:'#efe3c8',navy:'#1d2a44',gold:'#f4c543',red:'#d9432f',teal:'#2fa7a0',skin:'#e3ab84',jeans:'#3b4a6b',grey:'#8a8f99',cream:'#f7efd9',black:'#25252b'};
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=x=>x<0?0:x>1?1:x, ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const back=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const rnd=i=>{const s=Math.sin(i*12.9898)*43758.5453;return s-Math.floor(s)};
+const st=(w=8)=>`stroke="${C.ink}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const P=(d,fill,w)=>`<path d="${d}" fill="${fill}" ${st(w)}/>`;
+const poly=(pts,fill,w)=>P('M'+pts.map(p=>p.join(' ')).join('L')+'Z',fill,w);
+const R=(x,y,w,h,fill,r=0,sw=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${sw?st(sw):''}/>`;
+const Ci=(x,y,r,fill,sw=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${sw?st(sw):''}/>`;
+const T=(txt,x,y,size,fill,sw=14,anchor='middle',extra='')=>`<text x="${x}" y="${y}" font-size="${size}" font-family="Impact,'Arial Black',sans-serif" font-weight="900" text-anchor="${anchor}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke" ${extra}>${txt}</text>`;
+const BG=(c)=>R(-200,-200,1480,2320,c,0,0);
+function burst(cx,cy,c1,c2,rot,n=16){let o=BG(c1);for(let i=0;i<n;i++){const a=rot+i*2*Math.PI/n,b=a+Math.PI/n,L=3000;o+=`<polygon points="${cx},${cy} ${cx+Math.cos(a)*L},${cy+Math.sin(a)*L} ${cx+Math.cos(b)*L},${cy+Math.sin(b)*L}" fill="${c2}"/>`}return o}
+
+/* ---------- props ---------- */
+const G=(x,y,s,r,inner)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${inner}</g>`;
+const ipod=(x,y,s=1,r=0)=>G(x,y,s,r,R(-150,-260,300,520,'#f3f3ef',44,10)+R(-120,-225,240,170,'#101828',14,8)+poly([[-30,-180],[-30,-100],[40,-140]],C.gold,6)+Ci(0,115,95,'#cfd2d8',9)+Ci(0,115,34,'#f3f3ef',8));
+const phone=(x,y,s=1,r=0)=>G(x,y,s,r,R(-20,-340,40,110,'#444',10,8)+R(-130,-260,260,520,C.grey,50,10)+R(-95,-225,190,140,C.teal,12,8)+[0,1,2,3].map(a=>[0,1,2].map(b=>Ci(-65+b*65,-30+a*60,22,'#e9e9e4',6)).join('')).join(''));
+const globe=(x,y,s=1,r=0)=>G(x,y,s,r,Ci(0,0,200,'#2f7fc1',12)+P('M-130,-90 q60,-70 130,-30 q40,70 -40,100 q-60,10 -90,-70Z','#4fae5b',7)+P('M40,40 q70,-20 90,40 q-20,70 -80,50Z','#4fae5b',7)+`<ellipse rx="90" ry="200" fill="none" ${st(6)}/><path d="M-200 0H200M-170 -100H170M-170 100H170" fill="none" ${st(5)}/>`);
+const TILE=['#d9432f','#2fa7a0','#f4c543','#5b7be0','#7bbf4a','#e07bb0','#f08a2c','#8a6be0'];
+const iphone=(x,y,s=1,r=0)=>{let t='';for(let a=0;a<5;a++)for(let b=0;b<4;b++)t+=R(-118+b*62,-232+a*78,50,50,TILE[(a*4+b)%8],12,5);
+ for(let b=0;b<4;b++)t+=R(-118+b*62,174,50,50,TILE[(b*3+2)%8],12,5);
+ return G(x,y,s,r,R(-165,-335,330,670,'#15151a',58,12)+R(-138,-292,276,568,'#2c6fb7',22,6)+R(-138,-292,276,36,'#1c4a82',0,0)+t+Ci(0,308,20,'none',6)+`<polygon points="-138,-292 20,-292 -138,-60" fill="#fff" opacity=".16"/>`)};
+
+/* ---------- original cartoon presenter (turtleneck, round glasses) ---------- */
+function presenter(x,y,s,o={}){
+ const arm=(sx,sy,hx,hy)=>{const ex=(sx+hx)/2+(sx>0?35:-35),ey=(sy+hy)/2+30,d=`M${sx} ${sy}Q${ex} ${ey} ${hx} ${hy}`;
+  return `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="80" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${C.black}" stroke-width="60" stroke-linecap="round"/>${Ci(hx,hy,38,C.skin,8)}`};
+ const mouth=o.mouth?`<path d="M-30 -880 Q0 -830 30 -880Z" fill="#6b1d1d" ${st(6)}/>`:`<path d="M-26 -872 Q0 -858 26 -872" fill="none" ${st(6)}/>`;
+ const h2=o.hand2||[-175,-450], h1=o.hand||[185,-560];
+ return `<g transform="translate(${x} ${y}) scale(${s})">`+
+ poly([[-95,-30],[-80,-430],[-5,-430],[-15,-30]],C.jeans,9)+poly([[15,-30],[5,-430],[80,-430],[95,-30]],C.jeans,9)+
+ R(-115,-45,100,45,C.ink,12,0)+R(15,-45,100,45,C.ink,12,0)+
+ poly([[-120,-430],[-135,-720],[-70,-790],[70,-790],[135,-720],[120,-430]],C.black,10)+
+ arm(-130,-740,h2[0],h2[1])+
+ poly([[-58,-790],[-52,-850],[52,-850],[58,-790]],C.black,8)+
+ poly([[-80,-850],[-95,-950],[-70,-1050],[0,-1085],[70,-1050],[95,-950],[80,-850],[40,-815],[-40,-815]],C.skin,9)+
+ poly([[-95,-960],[-70,-1050],[0,-1090],[70,-1050],[95,-960],[60,-1005],[0,-1018],[-60,-1005]],C.grey,9)+
+ poly([[-78,-900],[-60,-835],[0,-818],[60,-835],[78,-900],[40,-870],[0,-868],[-40,-870]],'#555',0).replace('/>',' opacity=".35"/>')+
+ Ci(-38,-952,30,'rgba(255,255,255,.45)',7)+Ci(38,-952,30,'rgba(255,255,255,.45)',7)+`<path d="M-8 -952H8" ${st(6)} fill="none"/>`+Ci(-38,-950,7,C.ink,0)+Ci(38,-950,7,C.ink,0)+
+ mouth+arm(130,-740,h1[0],h1[1])+`</g>`}
+
+/* ---------- backgrounds ---------- */
+function stageBack(){return BG(C.navy)+`<polygon points="380,-100 720,-100 1100,1650 0,1650" fill="${C.gold}" opacity=".16"/>`+
+ R(120,260,840,600,'#0c1222',14,14)+T('SAN FRANCISCO',540,340,62,C.teal,10)+T('JAN 9',330,520,150,C.gold,14)+T('2007',330,670,150,C.gold,14)+
+ poly([[-100,1500],[1180,1500],[1180,2100],[-100,2100]],'#101828',0)+`<path d="M-100 1500H1180" ${st(10)}/>`}
+
+/* ---------- shots ---------- */
+function s1(u,f){const blink=(f%14===9)||(f%14===10)?1:0,look=Math.sin(u*7)*32;
+ let o=BG(C.navy)+`<polygon points="440,-100 640,-100 1100,1100 -20,1100" fill="${C.gold}" opacity=".22"/>`;
+ o+=poly([[60,560],[130,420],[300,360],[540,330],[780,360],[950,420],[1020,560],[1000,1280],[880,1460],[540,1560],[200,1460],[80,1280]],C.skin,12);
+ o+=poly([[60,560],[130,420],[300,300],[540,270],[780,300],[950,420],[1020,560],[900,500],[540,470],[180,500]],C.grey,12);
+ o+=poly([[150,780],[420,700],[430,745],[165,800]],'#5b5b60',8)+poly([[930,780],[660,700],[650,745],[915,800]],'#5b5b60',8);
+ o+=poly([[500,1020],[540,1190],[600,1190],[585,1020]],'#c98f68',8)+poly([[200,1300],[540,1480],[880,1300],[880,1420],[540,1560],[200,1420]],'#555',0).replace('/>',' opacity=".3"/>');
+ for(const cx of [330,750]){o+=Ci(cx,960,178,'rgba(255,255,255,.3)',16)+`<ellipse cx="${cx}" cy="960" rx="115" ry="${blink?8:85}" fill="#fff" ${st(8)}/>`;
+  if(!blink)o+=Ci(cx+look,960,52,C.ink,0)+Ci(cx+look-14,942,14,'#fff',0)}
+ o+=`<path d="M508 940H572" ${st(14)}/>`;
+ return o}
+function s2(u,f){const x=lerp(-160,780,ease(u*1.5)),walk=u<.65,bob=walk?Math.abs(Math.sin(f*1.0))*16:0;
+ return stageBack()+`<ellipse cx="${x+50}" cy="1612" rx="230" ry="28" fill="#000" opacity=".35"/>`+
+ presenter(x,1600-bob,1.05,{mouth:!walk&&f%3===0,hand:[200,-540],hand2:[-175,-450]})}
+function head(x,y,s,col,i,f){const hc=['#2b2b2f','#6b4a2a','#c9b27a','#3a2a24','#8a8f99'][Math.floor(rnd(i)*5)],cl=Math.sin(f*1.7+i)>0?40:75;
+ return `<g>`+P(`M${x-120*s} ${y+260*s}Q${x-110*s} ${y+80*s} ${x} ${y+70*s}Q${x+110*s} ${y+80*s} ${x+120*s} ${y+260*s}Z`,col,8)+Ci(x,y,62*s,C.skin,8)+
+ P(`M${x-62*s} ${y-8*s}Q${x} ${y-95*s} ${x+62*s} ${y-8*s}Q${x} ${y-40*s} ${x-62*s} ${y-8*s}Z`,hc,6)+
+ Ci(x-cl*s,y+110*s,22*s,C.skin,6)+Ci(x+cl*s,y+110*s,22*s,C.skin,6)+`</g>`}
+function s3(u,f){let o=BG('#0d1426')+`<ellipse cx="540" cy="760" rx="800" ry="520" fill="${C.red}" opacity=".4"/>`+`<polygon points="200,-100 330,-100 520,900 60,900" fill="${C.gold}" opacity=".2"/><polygon points="750,-100 880,-100 1050,900 600,900" fill="${C.gold}" opacity=".2"/>`;
+ for(let r=0;r<4;r++){const y=720+r*250,sc=.7+r*.22,col=['#2f3a5c','#252d4c','#1b2240','#12172b'][r];
+  for(let i=-1;i<8;i++)o+=head(i*185+(r%2)*92,y+Math.sin(f*.9+i*1.7+r)*8*(r+1)/2,sc,col,i+r*9+3,f)}
+ for(let k=0;k<5;k++){if(rnd(f*5+k)>.55){const fx=100+rnd(f+k*3)*900,fy=700+rnd(f*2+k)*800;o+=`<polygon points="${fx},${fy-45} ${fx+14},${fy-14} ${fx+45},${fy} ${fx+14},${fy+14} ${fx},${fy+45} ${fx-14},${fy+14} ${fx-45},${fy} ${fx-14},${fy-14}" fill="${C.gold}" ${st(5)}/>`}}
+ return o}
+function s4(u,f){let o=burst(540,1000,C.gold,'#f0b830',f*.02);
+ const k3=[0,1,2].map(k=>ease((u-.12-k*.22)/.18));
+ for(let k=0;k<3;k++){const h=lerp(0,400,k3[k]);o+=R(395+k*98,1090-h,90,h+30,C.skin,45,9)}
+ o+=R(668,1040,70,120,C.skin,34,9)+R(320,1190,150,120,C.skin,52,9)+R(380,1090,350,280,C.skin,64,10)+R(395,1120,320,6,'#c98f68',0,0)+
+ poly([[340,1390],[760,1390],[840,2000],[260,2000]],C.black,10);
+ for(let k=0;k<3;k++)if(k3[k]>.95)o+=T(k+1,440+k*98,1090-420,100,C.red,12);
+ return o}
+function icon(u,f,col1,col2,fn,n,extra=''){const s=2.3*back(u*3.5);let o=burst(540,900,col1,col2,f*.025,18);
+ o+=`<ellipse cx="540" cy="1380" rx="260" ry="40" fill="#000" opacity=".3"/>`+fn(540,880,s,Math.sin(f*.9)*4)+extra;
+ o+=Ci(150,190,90,C.cream,12)+T(n,150,250,140,C.red,12);return o}
+const s5=(u,f)=>icon(u,f,C.red,'#c43a28',ipod,'1');
+const s6=(u,f)=>{let ex='';for(let k=0;k<6;k++){const a=k*Math.PI/3+.3,ph=(f*.6+k)%3;ex+=`<path d="M${540+Math.cos(a)*(390+ph*18)} ${880+Math.sin(a)*(390+ph*18)}l${Math.cos(a)*50} ${Math.sin(a)*50}" ${st(14)} fill="none"/>`}
+ return icon(u,f,C.teal,'#238a84',phone,'2',ex)};
+const s7=(u,f)=>{const a=f*.35;return icon(u,f,C.gold,'#f0b830',globe,'3',T('@',540+Math.cos(a)*330,900+Math.sin(a)*330,140,C.red,12))};
+function s8(u,f){let o=burst(540,900,C.navy,'#243558',-f*.03,14);const rad=330,ang=u*u*14,fs=[ipod,phone,globe];
+ for(let k=0;k<3;k++){const a=ang+k*2*Math.PI/3;o+=fs[k](540+Math.cos(a)*rad,900+Math.sin(a)*rad*.8,.8,Math.sin(a)*12)}
+ for(let k=0;k<4;k++){const yy=1500-((f*18+k*210)%900);o+=T('?',160+k*250,yy,150,C.gold,12)}
+ return o}
+function s9(u,f){let o=burst(540,900,C.gold,'#f0b830',f*.03,20);const fs=[ipod,phone,globe];
+ if(u<.5){const e=ease(u/.5),rad=330*(1-e),ang=u*u*40;
+  for(let k=0;k<3;k++){const a=ang+k*2*Math.PI/3;o+=fs[k](540+Math.cos(a)*rad,900+Math.sin(a)*rad*.8,.8*(1-e*.5),Math.sin(a)*12)}}
+ else{const v=(u-.5)/.5;o+=`<ellipse cx="540" cy="1360" rx="250" ry="38" fill="#000" opacity=".3"/>`+iphone(540,900,2.0*back(v*3),Math.sin(f*.7)*3);
+  if(v>.25)o+=R(170,1440,740,190,C.red,26,12)+T('iPhone',540,1590,170,'#fff',14)}
+ return o}
+function s10(u,f){let o=burst(540,1000,C.navy,'#243558',f*.01,14);
+ const cy=lerp(-500,300,back(u*3.5));
+ o+=R(240,cy,600,520,C.cream,30,12)+R(240,cy,600,140,C.red,30,12)+T('JUNE',540,cy+110,110,'#fff',10)+T('29',540,cy+390,290,C.ink,0)+T('2007',540,cy+490,100,C.ink,0)+
+ `<ellipse cx="540" cy="1530" rx="230" ry="34" fill="#000" opacity=".3"/>`+iphone(540,1180,1.05,Math.sin(f*.5)*2);
+ return o}
+const SH=[
+ {a:0,b:3,d:s1,z:[1,1.3],c:[[540,960],[540,960]]},
+ {a:3,b:6,d:s2,z:[1,1.08],c:[[540,960],[640,1000]]},
+ {a:6,b:9,d:s3,z:[1.2,1.2],c:[[700,1050],[420,1050]]},
+ {a:9,b:12,d:s4,z:[1,1.12],c:[[540,1100],[540,1100]]},
+ {a:12,b:15,d:s5,z:[1,1.1],c:[[540,960],[540,900]]},
+ {a:15,b:18,d:s6,z:[1,1.1],c:[[540,960],[540,900]]},
+ {a:18,b:21,d:s7,z:[1,1.1],c:[[540,960],[540,900]]},
+ {a:21,b:24,d:s8,z:[1,1.1],c:[[540,960],[540,900]]},
+ {a:24,b:27,d:s9,z:[1,1.08],c:[[540,960],[540,1000]]},
+ {a:27,b:30,d:s10,z:[1,1.1],c:[[540,960],[540,1040]]}];
+const SUB=[[0,1.5,'JANUARY 9, 2007'],[1.5,3,'SAN FRANCISCO'],[3,6,'A TURTLENECK WALKS ON'],[6,9,'THE CROWD CHEERS'],[9,10,'HE PROMISES'],[10,12,'THREE PRODUCTS'],
+ [12,15,'A WIDESCREEN IPOD'],[15,18,'A REVOLUTIONARY PHONE'],[18,19.5,'AN INTERNET'],[19.5,21,'COMMUNICATOR'],[21,22,'ARE YOU'],[22,24,'GETTING IT?'],
+ [24,25.5,'ONE DEVICE.'],[25.5,27,'THE IPHONE.'],[27,28.5,'SHIPPED JUNE 2007'],[28.5,30,'PHONES CHANGED']];
+const world=document.getElementById('world'),sub=document.getElementById('sub'),tb=document.getElementById('tb'),flash=document.getElementById('flash');
+let lastF=-1;
+function renderAt(t){t=Math.max(0,Math.min(t,DUR-.0001));const f=Math.floor(t*FPS);if(f===lastF)return;lastF=f;const tt=f/FPS;
+ const sh=SH.find(s=>tt>=s.a&&tt<s.b),u=(tt-sh.a)/(sh.b-sh.a);
+ tb.setAttribute('seed',f%5+1);
+ const z=lerp(sh.z[0],sh.z[1],u),cx=lerp(sh.c[0][0],sh.c[1][0],u),cy=lerp(sh.c[0][1],sh.c[1][1],u);
+ world.innerHTML=`<g transform="translate(540 960) scale(${z}) translate(${-cx} ${-cy})">${sh.d(u,f,tt)}</g>`;
+ const s=SUB.find(x=>tt>=x[0]&&tt<x[1]);
+ sub.innerHTML=s?T(s[2],540,1740,112,C.gold,18,'middle','id="subt"'):'';
+ const el=document.getElementById('subt');if(el){const w=el.getBBox().width;if(w>1000)el.setAttribute('font-size',112*1000/w)}
+ flash.setAttribute('opacity',(tt>=25.4&&tt<25.8)?Math.max(0,1-(tt-25.4)*2.5):0)}
+window.renderAt=renderAt;window.__reset=()=>{lastF=-1};
+/* ---------- sound, made only in code ---------- */
+function playSound(ac,t0){const g=ac.createGain();g.gain.value=.9;g.connect(ac.destination);
+ const kick=at=>{const o=ac.createOscillator(),e=ac.createGain();o.frequency.setValueAtTime(170,at);o.frequency.exponentialRampToValueAtTime(42,at+.2);e.gain.setValueAtTime(.95,at);e.gain.exponentialRampToValueAtTime(.001,at+.32);o.connect(e);e.connect(g);o.start(at);o.stop(at+.35)};
+ const tone=(at,fr,d,v)=>{const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=fr;e.gain.setValueAtTime(v,at);e.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(e);e.connect(g);o.start(at);o.stop(at+d+.05)};
+ for(let c=0;c<30;c+=3)kick(t0+c);
+ [9.45,10.11,10.77].forEach((c,i)=>tone(t0+c,600+i*220,.18,.35));
+ tone(t0+25.5,1320,1.2,.4);tone(t0+25.5,1980,1.0,.25);
+ const n=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(0.5+0.5*Math.sin(i/ac.sampleRate*34)**2);
+ const s=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();s.buffer=n;bp.type='bandpass';bp.frequency.value=1800;ng.gain.value=.16;s.connect(bp);bp.connect(ng);ng.connect(g);s.start(t0+6);}
+/* ---------- stage scaling + play ---------- */
+const wrap=document.getElementById('wrap');
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);wrap.style.transform=`scale(${s})`;wrap.style.left=(innerWidth-W*s)/2+'px';wrap.style.top=(innerHeight-H*s)/2+'px'}
+addEventListener('resize',fit);fit();renderAt(0);
+document.getElementById('play').onclick=()=>{
+ const ac=new (window.AudioContext||window.webkitAudioContext)();document.getElementById('ui').style.display='none';
+ const cnt=document.getElementById('count');cnt.style.display='flex';let n=3;cnt.textContent=n;
+ const iv=setInterval(()=>{n--;if(n>0)cnt.textContent=n;else{clearInterval(iv);cnt.style.display='none';start()}},1000);
+ function start(){playSound(ac,ac.currentTime+.05);const t0=performance.now();
+  (function loop(){const t=(performance.now()-t0)/1000;renderAt(t);if(t<DUR)requestAnimationFrame(loop);else renderAt(DUR)})()}}
+</script>
+</body></html>
