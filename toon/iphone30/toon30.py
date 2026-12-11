@@ -8,6 +8,8 @@ FPS=30; DUR=30.0; NF=int(FPS*DUR)
 TURTLE='#241C3F'; TURTLE_L='#3A2F63'; DARK='#0B1030'; SKY='#111A4A'
 HAIR_G='#B9B1CC'; HAIR_B='#5A2418'
 
+def lt(c,f=.2):
+    c=c.lstrip('#'); return '#%02X%02X%02X'%tuple(int(int(c[i:i+2],16)*(1-f)+255*f) for i in (0,2,4))
 def dk(c,f=.8):
     c=c.lstrip('#'); return '#%02X%02X%02X'%tuple(int(int(c[i:i+2],16)*f) for i in (0,2,4))
 def rrect(x0,y0,x1,y1,r=26):
@@ -15,10 +17,11 @@ def rrect(x0,y0,x1,y1,r=26):
     return [(x0+r,y0),(xm,y0),(x1-r,y0),(x1,y0+r),(x1,ym),(x1,y1-r),(x1-r,y1),(xm,y1),(x0+r,y1),(x0,y1-r),(x0,ym),(x0,y0+r)]
 def arm30(S,Tg,bend,seed,sleeve,shadow):
     E,Wr=ik(S,Tg,250,240,bend)
-    s=limb([S,E,Wr],96,74,sleeve,seed,4.2)+limb([(S[0]+8,S[1]+14),(E[0]+6,E[1]+12),(Wr[0],Wr[1]+8)],30,22,shadow,seed+3,0,False)
+    sl=sleeve
+    s=limb([S,E,Wr],92,72,sl,seed,6.0)+ticks(E[0],E[1],5,(40,20),14,seed+5,1.0,2.4,shadow)
     a=math.atan2(Wr[1]-E[1],Wr[0]-E[0])
-    cp=[rot((-4,-40),a,1,*Wr),rot((20,-38),a,1,*Wr),rot((20,38),a,1,*Wr),rot((-4,40),a,1,*Wr)]
-    return s+shape(cp,sleeve,4,seed+9),E,Wr,a
+    cp=[rot((-6,-44),a,1,*Wr),rot((24,-42),a,1,*Wr),rot((24,42),a,1,*Wr),rot((-6,44),a,1,*Wr)]
+    return s+shape(cp,lt(sleeve,.22),5,seed+9),E,Wr,a
 def hand2(x,y,ang,sc,curls,seed,fill=SALMON,thumb=0.3,flip=1):
     def T(p): return rot((p[0],p[1]*flip),ang,sc,x,y)
     s=''; bases=[(40,-27),(42,-9),(42,9),(38,26)]; lens=[30,35,33,26]
@@ -30,7 +33,7 @@ def hand2(x,y,ang,sc,curls,seed,fill=SALMON,thumb=0.3,flip=1):
         s+=limb(pts,29,22,fill,seed+i*13,3.4)
         tip=pts[-1]; s+=f'<ellipse cx="{tip[0]:.1f}" cy="{tip[1]:.1f}" rx="{6*sc:.1f}" ry="{4.5*sc:.1f}" fill="{CREAM}" transform="rotate({math.degrees(ang+a):.1f} {tip[0]:.1f} {tip[1]:.1f})"/>'
         k1=pts[1]; s+=ink([(k1[0]-3*sc,k1[1]-5*sc),(k1[0]+3*sc,k1[1]+5*sc)],2.4,seed+60+i,False)
-    palm=[(-46,0),(-38,-30),(-4,-40),(32,-34),(46,-6),(42,28),(8,40),(-34,30)]
+    palm=[(-50,0),(-44,-34),(-6,-46),(34,-40),(52,-8),(48,32),(8,46),(-40,34)]
     s+=shape([T(p) for p in palm],fill,4.2,seed+99)
     s+=ink([T((10,-6)),T((28,4)),T((38,2))],2.6,seed+120,False)+ink([T((-6,10)),T((14,18))],2.4,seed+121,False)
     tp=[(-8,-34),(10,-56-10*thumb),(30,-70-30*thumb)]
@@ -137,14 +140,15 @@ def torso_svg(who,sleeve_col=TURTLE):
 def person(x,y,sc,who,E,armsT,rotd=0.0,t=0.0,handpose=None,sleeve=None):
     """bust: head centre at local (0,0). armsT: ((lx,ly),(rx,ry)) hand targets in local units."""
     sleeve=sleeve or who.get('outfit',TURTLE)
+    armsT=tuple((p[0],p[1]+300) if p[1]>=980 else p for p in armsT)
     s=torso_svg(who)
     hs,jd=head2(E,who)
     sh_=who.get('outfit_l',TURTLE_L); sh_=dk(sleeve,.78); a1,E1,W1,ang1=arm30((-330,470),armsT[0],-1,810,sleeve,sh_)
     a2,E2,W2,ang2=arm30((330,470),armsT[1],+1,820,sleeve,sh_)
     s+=hs+a1+a2
     hp=handpose or {}
-    s+=hand2(W1[0]+4,W1[1]-6,hp.get('la',ang1),1.15,hp.get('lc',[0.4]*4),830,who.get('skin',SALMON),0.4,1)
-    s+=hand2(W2[0]-2,W2[1],hp.get('ra',ang2),1.15,hp.get('rc',[0.4]*4),840,who.get('skin',SALMON),0.4,-1)
+    s+=hand2(W1[0]+4,W1[1]-6,hp.get('la',ang1),1.15,hp.get('lc',[1.7]*4),830,who.get('skin',SALMON),0.4,1)
+    s+=hand2(W2[0]-2,W2[1],hp.get('ra',ang2),1.15,hp.get('rc',[1.7]*4),840,who.get('skin',SALMON),0.4,-1)
     return f'<g transform="translate({x:.1f},{y:.1f}) rotate({rotd:.2f}) scale({sc:.3f})">{s}</g>'
 
 PRES=dict(id='p',stubble=True,skin=SALMON,skin_d=SALMON_D,hair='short',hair_c=HAIR_G,beard=True,glasses=True,glass_w=3.4,turtle=True,neck=False,outfit=TURTLE,outfit_l=TURTLE_L)
