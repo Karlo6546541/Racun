@@ -8,6 +8,8 @@ FPS=30; DUR=30.0; NF=int(FPS*DUR)
 TURTLE='#241C3F'; TURTLE_L='#3A2F63'; DARK='#0B1030'; SKY='#111A4A'
 HAIR_G='#B9B1CC'; HAIR_B='#5A2418'
 
+def dk(c,f=.8):
+    c=c.lstrip('#'); return '#%02X%02X%02X'%tuple(int(int(c[i:i+2],16)*f) for i in (0,2,4))
 def rrect(x0,y0,x1,y1,r=26):
     xm,ym=(x0+x1)/2,(y0+y1)/2
     return [(x0+r,y0),(xm,y0),(x1-r,y0),(x1,y0+r),(x1,ym),(x1,y1-r),(x1-r,y1),(xm,y1),(x0+r,y1),(x0,y1-r),(x0,ym),(x0,y0+r)]
@@ -19,20 +21,20 @@ def arm30(S,Tg,bend,seed,sleeve,shadow):
     return s+shape(cp,sleeve,4,seed+9),E,Wr,a
 def hand2(x,y,ang,sc,curls,seed,fill=SALMON,thumb=0.3,flip=1):
     def T(p): return rot((p[0],p[1]*flip),ang,sc,x,y)
-    s=''; bases=[(40,-27),(42,-9),(42,9),(38,26)]; lens=[34,39,37,29]
+    s=''; bases=[(40,-27),(42,-9),(42,9),(38,26)]; lens=[30,35,33,26]
     for i,(bx,by) in enumerate(bases):
         pts=[];px,py=bx,by;a=(i-1.5)*0.05; pts.append(T((px,py)))
         for j,k in enumerate((1,1.25,1.4)):
             a+=curls[i]*k*0.6; L=lens[i]*(0.55 if j==0 else 0.42 if j==1 else 0.35)*1.25
             px+=L*math.cos(a); py+=L*math.sin(a); pts.append(T((px,py)))
-        s+=limb(pts,19,14,fill,seed+i*13,3.0)
+        s+=limb(pts,29,22,fill,seed+i*13,3.4)
         tip=pts[-1]; s+=f'<ellipse cx="{tip[0]:.1f}" cy="{tip[1]:.1f}" rx="{6*sc:.1f}" ry="{4.5*sc:.1f}" fill="{CREAM}" transform="rotate({math.degrees(ang+a):.1f} {tip[0]:.1f} {tip[1]:.1f})"/>'
         k1=pts[1]; s+=ink([(k1[0]-3*sc,k1[1]-5*sc),(k1[0]+3*sc,k1[1]+5*sc)],2.4,seed+60+i,False)
     palm=[(-46,0),(-38,-30),(-4,-40),(32,-34),(46,-6),(42,28),(8,40),(-34,30)]
     s+=shape([T(p) for p in palm],fill,4.2,seed+99)
     s+=ink([T((10,-6)),T((28,4)),T((38,2))],2.6,seed+120,False)+ink([T((-6,10)),T((14,18))],2.4,seed+121,False)
     tp=[(-8,-34),(10,-56-10*thumb),(30,-70-30*thumb)]
-    s+=limb([T(p) for p in tp],24,16,fill,seed+140,3.2)
+    s+=limb([T(p) for p in tp],34,24,fill,seed+140,3.4)
     return s
 
 def head2(E,who):
@@ -44,9 +46,19 @@ def head2(E,who):
     for sd in (-1,1):
         s+=shape([(sd*226,-70),(sd*268,-62),(sd*276,10),(sd*250,58),(sd*226,40)],sk,4,20+sd)+ink([(sd*246,-40),(sd*258,-6),(sd*244,20)],2.8,30+sd)
         if who.get('earring') and sd==1: s+=shape([(250,40),(262,70),(246,96),(236,70)],GOLD,3.4,35)
+    hh=who.get('hair'); hcc=who.get('hair_c',HAIR_G)
+    if hh=='bob':
+        s+=shape([(-250,-120),(-262,40),(-250,200),(-200,300),(-120,300),(-170,100),(0,-300),(170,100),(120,300),(200,300),(250,200),(262,40),(250,-120),(180,-250),(0,-310),(-180,-250)],hcc,4.4,340)
     s+=fillp(face,sk,n=8)
     s+=f'<clipPath id="fc{uid}"><path d="{dpath(cr(face,True,8))}"/></clipPath><g clip-path="url(#fc{uid})"><path d="M-300,-300 L-40,-300 L-80,-40 L-130,340 L-300,340Z" fill="{skd}"/><path d="M150,-280 L300,-280 L300,330 L200,330 L220,40Z" fill="#F7B491" opacity=".6"/>'
     if who.get('beard'): s+=f'<path d="M-260,60 Q-120,120 0,128 Q120,120 260,60 L260,400 L-260,400Z" fill="#7C4A44" opacity=".42"/>'
+    s+='<ellipse cx="-142" cy="78" rx="52" ry="34" fill="#F0604F" opacity=".30"/><ellipse cx="142" cy="78" rx="52" ry="34" fill="#F0604F" opacity=".30"/>'
+    if who.get('stubble'):
+        rg=np.random.RandomState(7)
+        for _ in range(520):
+            px_=rg.uniform(-190,190); py_=rg.uniform(110,300)
+            if abs(px_)<70 and py_<190: continue
+            s+=f'<circle cx="{px_:.0f}" cy="{py_+jd*.6:.0f}" r="{rg.uniform(1.6,3.2):.1f}" fill="#3A1C1C" opacity=".55"/>'
     s+='</g>'+ink(face,5.0,1,True,n=8)
     s+=ticks(-150,70,9,(60,80),9,200,0.9)+ticks(150,70,9,(60,80),9,210,2.2)
     if who.get('beard'): s+=ticks(0,200+jd*.5,46,(300,150),7,221,0.3,2.2)+ticks(-130,150,18,(80,120),7,222,0.6,2.2)+ticks(130,150,18,(80,120),7,223,2.5,2.2)
@@ -65,6 +77,15 @@ def head2(E,who):
             ring=[(cx+96*math.cos(b),cy+96*math.sin(b)) for b in np.linspace(0,2*math.pi,10,endpoint=False)]
             s+=shape(ring,hc,4,320+i)
         s+=shape([(-232,-120),(-200,-250),(0,-290),(200,-250),(232,-120),(190,-170),(100,-220),(0,-210),(-100,-220),(-190,-170)],hc,4,330)+ticks(0,-230,16,(320,60),16,331,0.2,2.4,INK2)
+    if h=='bob':
+        fr=[(-236,-110),(-210,-236),(-110,-296),(30,-310),(150,-270),(222,-190),(236,-110),(214,-40),(150,-120),(60,-176),(-30,-186),(-110,-150),(-180,-60),(-216,-20)]
+        s+=shape(fr,hc,4.4,350)+ticks(-20,-290,12,(260,40),20,351,0.1,2.4,INK2)
+        s+=ink([(-190,-230),(-80,-282),(60,-290),(150,-262)],7,352,False,(.2,.3),'#B5502F')
+        s+=shape([(120,-296),(176,-330),(226,-300),(190,-262)],'#E6B33F',3.6,353)
+    if h=='pomp':
+        pp=[(-224,-110),(-210,-230),(-130,-330),(10,-400),(170,-370),(250,-280),(222,-150),(214,-110),(170,-170),(90,-230),(-10,-240),(-100,-216),(-176,-160)]
+        s+=shape(pp,hc,4.4,360)+ticks(20,-360,16,(300,60),24,361,0.1,2.6,'#0E0604')
+        s+=ink([(-150,-290),(-20,-370),(120,-350)],7,362,False,(.2,.3),'#6B4A3E')
     # nose
     nose=[(-8,-72),(22,-58),(40,6),(66,56),(52,100),(12,112),(-34,96),(-40,66),(-14,24)]
     if who.get('nose_small'): nose=[(-6,-60),(16,-48),(30,0),(46,40),(34,74),(8,84),(-26,72),(-30,50),(-10,18)]
@@ -118,7 +139,7 @@ def person(x,y,sc,who,E,armsT,rotd=0.0,t=0.0,handpose=None,sleeve=None):
     sleeve=sleeve or who.get('outfit',TURTLE)
     s=torso_svg(who)
     hs,jd=head2(E,who)
-    sh_=who.get('outfit_l',TURTLE_L); a1,E1,W1,ang1=arm30((-330,470),armsT[0],-1,810,sleeve,sh_)
+    sh_=who.get('outfit_l',TURTLE_L); sh_=dk(sleeve,.78); a1,E1,W1,ang1=arm30((-330,470),armsT[0],-1,810,sleeve,sh_)
     a2,E2,W2,ang2=arm30((330,470),armsT[1],+1,820,sleeve,sh_)
     s+=hs+a1+a2
     hp=handpose or {}
@@ -126,9 +147,9 @@ def person(x,y,sc,who,E,armsT,rotd=0.0,t=0.0,handpose=None,sleeve=None):
     s+=hand2(W2[0]-2,W2[1],hp.get('ra',ang2),1.15,hp.get('rc',[0.4]*4),840,who.get('skin',SALMON),0.4,-1)
     return f'<g transform="translate({x:.1f},{y:.1f}) rotate({rotd:.2f}) scale({sc:.3f})">{s}</g>'
 
-PRES=dict(id='p',skin=SALMON,skin_d=SALMON_D,hair='short',hair_c=HAIR_G,beard=True,glasses=True,glass_w=3.4,turtle=True,neck=False,outfit=TURTLE,outfit_l=TURTLE_L)
-WOMAN=dict(id='w',skin='#EDA17F',skin_d='#CF7557',hair='curly',hair_c=HAIR_B,lashes=True,earring=True,nose_small=True,turtle=False,outfit=COBALT,outfit_l=COBALT_D,brow_c='#3A1810')
-MAN=dict(id='m',skin='#E3946E',skin_d='#C46A4B',hair='short',hair_c='#2D1A14',mouche=True,glasses=True,glass_w=5.0,turtle=False,outfit=RED,outfit_l='#8F2A22',brow_c='#2D1A14')
+PRES=dict(id='p',stubble=True,skin=SALMON,skin_d=SALMON_D,hair='short',hair_c=HAIR_G,beard=True,glasses=True,glass_w=3.4,turtle=True,neck=False,outfit=TURTLE,outfit_l=TURTLE_L)
+WOMAN=dict(id='w',skin='#EDA17F',skin_d='#CF7557',hair='bob',hair_c='#A8301F',lashes=True,earring=True,nose_small=True,turtle=False,outfit=COBALT,outfit_l=COBALT_D,brow_c='#3A1810')
+MAN=dict(id='m',skin='#E3946E',skin_d='#C46A4B',hair='pomp',hair_c='#2A1812',mouche=True,glasses=True,glass_w=5.0,turtle=False,outfit=RED,outfit_l='#8F2A22',brow_c='#2D1A14')
 
 # ---------- shared set pieces ----------
 def defs():
