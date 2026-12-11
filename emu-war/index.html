@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emu War design sheet</title>
+<meta name="claude:search" content="Design sheet for a 60-second vertical ink-style history cartoon about the 1932 Emu War. Shows four characters from the front and side, three backgrounds, one locked eight-colour palette and the style rules. Hand-drawn flat-colour look with thick uneven black outlines and paper grain, drawn entirely in SVG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark studio wall, paper-coloured model sheets pinned on it, one column of sections. */
+:root{
+  --ink:#16120E; --paper:#EEDFBF; --wheat:#D9A55A; --earth:#8F3B26;
+  --khaki:#6F7340; --emu:#7A5A44; --yellow:#F4C543; --red:#E8412B;
+  --wall:#221B15;
+  --display:'Alfa Slab One', Georgia, serif;
+  --body:'Work Sans', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--wall);color:var(--paper);font-family:var(--body);line-height:1.5;color-scheme:dark}
+main{max-width:980px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;color:var(--yellow)}
+h2{font-size:1.5rem;color:var(--paper);border-bottom:3px solid var(--red);padding-bottom:6px;display:inline-block}
+h3{font-size:1.15rem;color:var(--ink)}
+p{margin:0;max-width:65ch}
+header{display:flex;flex-direction:column;gap:12px}
+.sub{color:var(--wheat);max-width:60ch}
+section{display:flex;flex-direction:column;gap:16px}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.card{background:var(--paper);color:var(--ink);padding:14px;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:10px}
+.card p{font-size:.92rem}
+.views{display:flex;gap:6px}
+.views figure{margin:0;flex:1;min-width:0}
+.views svg{width:100%;height:auto;display:block;background:var(--wheat);border:3px solid var(--ink)}
+.views figcaption{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;font-weight:600}
+.bgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.bgs svg{width:100%;height:auto;display:block;border:3px solid var(--ink)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.sw{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font-size:.8rem}
+.sw i{display:block;height:64px;border-bottom:3px solid var(--ink)}
+.sw b{display:block;padding:6px 8px 0;font-weight:600}
+.sw span{display:block;padding:0 8px 6px;font-variant-numeric:tabular-nums}
+.rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--yellow);padding:2px 8px;align-self:flex-start}
+.foot{color:var(--wheat);border-top:1px dashed var(--emu);padding-top:16px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+</style>
+</head>
+<body>
+<!-- shared filters and the emu silhouette used by the background plates -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="emuS"></g>
+  </defs>
+</svg>
+
+<main>
+  <header>
+    <span class="tag">Step 2 · Design sheet</span>
+    <h1>The Great Emu War</h1>
+    <p class="sub">Model sheet for the 60-second vertical cartoon. Four characters, three backgrounds and one locked palette. Everything is drawn in code. Say "yes" in chat to lock it and move to the storyboard.</p>
+  </header>
+
+  <section>
+    <h2>Cast</h2>
+    <div class="cast" id="cast"></div>
+  </section>
+
+  <section>
+    <h2>Backgrounds</h2>
+    <div class="bgs" id="bgs"></div>
+  </section>
+
+  <section>
+    <h2>Locked palette</h2>
+    <div class="swatches" id="sw"></div>
+    <p>Yellow is for subtitles, the sun and gun hardware. Red is for danger: the rising sun, hat bands, muzzle flashes. Nothing else may use them.</p>
+  </section>
+
+  <section>
+    <h2>Style rules</h2>
+    <ol class="rules">
+      <li>Thick black ink outline, uneven width. A turbulence filter wobbles every line a little.</li>
+      <li>Flat fills only. No gradients, no soft shading.</li>
+      <li>Sharp, angular faces. Hard shapes for jaws, noses and brows.</li>
+      <li>Long cast shadows, one flat dark shape at 22% opacity, always falling to the right.</li>
+      <li>Paper grain over every frame from an SVG noise filter.</li>
+      <li>Big simple shapes. Every character must read at thumbnail size on a phone.</li>
+    </ol>
+  </section>
+
+  <p class="foot">Real figure: Major G. P. W. Meredith of the Royal Australian Artillery, drawn as a cartoon. Gunner Tubb and Farmer Dunn are invented. The emu flock is all one design.</p>
+</main>
+
+<script>
+const C={ink:'#16120E',paper:'#EEDFBF',wheat:'#D9A55A',earth:'#8F3B26',khaki:'#6F7340',emu:'#7A5A44',yellow:'#F4C543',red:'#E8412B'};
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+const P=(a,fill,sw=4)=>`<polygon points="${pts(a)}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+const E=(cx,cy,rx,ry,fill,sw=3)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}"/>`;
+const Ci=(cx,cy,r,fill,sw=3)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}"/>`;
+const L=(x1,y1,x2,y2,sw=4,col=C.ink)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`;
+const grain=(w,h)=>`<rect width="${w}" height="${h}" filter="url(#grain)" opacity=".16" style="mix-blend-mode:multiply"/>`;
+const svg=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><g filter="url(#ink)">${inner}</g>${grain(w,h)}</svg>`;
+
+function shaggy(cx,cy,rx,ry,n,fill,sw=4){
+  const a=[];
+  for(let i=0;i<n*2;i++){
+    const t=i*Math.PI/n, r=(i%2?0.88:1.06)*(1+0.04*Math.sin(i*2.3));
+    a.push([+(cx+Math.cos(t)*rx*r).toFixed(1),+(cy+Math.sin(t)*ry*r).toFixed(1)]);
+  }
+  return P(a,fill,sw);
+}
+
+/* ---------- people ---------- */
+function hat(cx,o,side){
+  const crown=o.hatCol, s=[];
+  if(o.hat==='slouch'){
+    if(side){
+      s.push(P([[cx-32,56],[cx+44,52],[cx+38,63],[cx-28,64]],crown));
+      s.push(P([[cx-26,56],[cx-22,28],[cx+18,28],[cx+22,54]],crown));
+      s.push(P([[cx-26,48],[cx+22,46],[cx+22,54],[cx-26,56]],o.band,3));
+    }else{
+      s.push(P([[cx-52,54],[cx-30,50],[cx+30,50],[cx+52,54],[cx+46,64],[cx-40,64]],crown));
+      s.push(P([[cx-52,54],[cx-50,32],[cx-30,38],[cx-30,50]],crown));
+      s.push(Ci(cx-42,42,4,C.yellow,2));
+      s.push(P([[cx-29,50],[cx-26,26],[cx+26,26],[cx+29,50]],crown));
+      s.push(P([[cx-29,44],[cx+29,44],[cx+29,50],[cx-29,50]],o.band,3));
+    }
+  }else{
+    if(side){
+      s.push(P([[cx-40,58],[cx+48,55],[cx+40,66],[cx-34,67]],crown));
+      s.push(P([[cx-24,58],[cx-20,30],[cx+16,30],[cx+20,56]],crown));
+    }else{
+      s.push(P([[cx-62,56],[cx-30,50],[cx+30,50],[cx+62,56],[cx+50,68],[cx-50,68]],crown));
+      s.push(P([[cx-26,52],[cx-22,28],[cx+22,28],[cx+26,52]],crown));
+      s.push(P([[cx-26,46],[cx+26,46],[cx+26,52],[cx-26,52]],o.band,3));
+    }
+  }
+  return s.join('');
+}
+function brows(cx,o){
+  const a=o.brow; // 1 angry, -1 worried
+  const hi=a>0?66:73, lo=a>0?73:66;
+  return L(cx-21,hi,cx-6,lo,4.5)+L(cx+21,hi,cx+6,lo,4.5);
+}
+function front(o){
+  const cx=110, tw=o.tw, lw=tw*0.85, g=[];
+  g.push(`<polygon points="${cx-40},340 ${cx+150},354 ${cx+160},342 ${cx+40},334" fill="${C.ink}" opacity=".22"/>`);
+  g.push(P([[cx-lw,200],[cx-3,200],[cx-6,322],[cx-lw+5,322]],o.pants));
+  g.push(P([[cx+3,200],[cx+lw,200],[cx+lw-5,322],[cx+6,322]],o.pants));
+  g.push(P([[cx-lw+5,322],[cx-6,322],[cx-3,340],[cx-lw-8,340]],C.ink));
+  g.push(P([[cx+6,322],[cx+lw-5,322],[cx+lw+8,340],[cx+3,340]],C.ink));
+  g.push(P([[cx-tw-18,114],[cx-tw,110],[cx-tw-6,200],[cx-tw-24,196]],o.shirt));
+  g.push(P([[cx+tw+18,114],[cx+tw,110],[cx+tw+6,200],[cx+tw+24,196]],o.shirt));
+  g.push(Ci(cx-tw-16,208,9,C.wheat)); g.push(Ci(cx+tw+16,208,9,C.wheat));
+  g.push(P([[cx-tw,110],[cx+tw,110],[cx+tw-6,208],[cx-tw+6,208]],o.shirt));
+  if(o.braces){g.push(L(cx-tw*0.55,110,cx-tw*0.45,196,5));g.push(L(cx+tw*0.55,110,cx+tw*0.45,196,5));}
+  g.push(P([[cx-tw+4,192],[cx+tw-4,192],[cx+tw-5,202],[cx-tw+5,202]],C.ink,3));
+  g.push(`<rect x="${cx-5}" y="193" width="10" height="8" fill="${C.yellow}" stroke="${C.ink}" stroke-width="2"/>`);
+  g.push(P([[cx-12,106],[cx,124],[cx+12,106]],C.wheat,3));
+  g.push(P([[cx-10,98],[cx+10,98],[cx+10,114],[cx-10,114]],C.wheat,3));
+  g.push(P([[cx-30,52],[cx-12,40],[cx+12,40],[cx+30,52],[cx+28,82],[cx+14,104],[cx-14,104],[cx-28,82]],C.wheat));
+  if(o.ears){g.push(P([[cx-30,64],[cx-46,60],[cx-44,82],[cx-28,80]],C.wheat,3));g.push(P([[cx+30,64],[cx+46,60],[cx+44,82],[cx+28,80]],C.wheat,3));}
+  else{g.push(P([[cx-30,66],[cx-36,66],[cx-35,80],[cx-29,78]],C.wheat,3));g.push(P([[cx+30,66],[cx+36,66],[cx+35,80],[cx+29,78]],C.wheat,3));}
+  if(o.beard) g.push(`<polygon points="${pts([[cx-28,82],[cx+28,82],[cx+14,104],[cx-14,104]])}" fill="${C.ink}" opacity=".35"/>`);
+  g.push(E(cx-12,74,6,4.5,C.paper,3)+Ci(cx-11,74.5,2.4,C.ink,0)+E(cx+12,74,6,4.5,C.paper,3)+Ci(cx+13,74.5,2.4,C.ink,0));
+  g.push(brows(cx,o));
+  g.push(P([[cx,72],[cx-6,88],[cx+5,89]],C.wheat,3));
+  if(o.stache) g.push(P([[cx-20,92],[cx,87],[cx+20,92],[cx+15,100],[cx,94],[cx-15,100]],C.ink,2));
+  g.push(L(cx-7,101,cx+7,101,3));
+  g.push(hat(cx,o,false));
+  return g.join('');
+}
+function side(o){
+  const cx=110, g=[];
+  g.push(`<polygon points="${cx-50},340 ${cx+150},354 ${cx+160},342 ${cx+30},334" fill="${C.ink}" opacity=".22"/>`);
+  g.push(P([[cx-22,200],[cx+4,200],[cx-8,322],[cx-26,322]],o.pants));
+  g.push(P([[cx-26,322],[cx-8,322],[cx+10,340],[cx-34,340]],C.ink));
+  g.push(P([[cx-6,200],[cx+22,200],[cx+30,320],[cx+12,322]],o.pants));
+  g.push(P([[cx+12,322],[cx+30,320],[cx+52,338],[cx+8,340]],C.ink));
+  g.push(P([[cx-24-o.sx,112],[cx+18+o.sx,110],[cx+20+o.sx,206],[cx-24-o.sx,206]],o.shirt));
+  g.push(P([[cx-24-o.sx,192],[cx+20+o.sx,192],[cx+20+o.sx,202],[cx-24-o.sx,202]],C.ink,3));
+  g.push(P([[cx-10,98],[cx+8,98],[cx+6,114],[cx-10,114]],C.wheat,3));
+  g.push(P([[cx-22,54],[cx-4,42],[cx+16,46],[cx+22,64],[cx+36,78],[cx+22,82],[cx+24,92],[cx+18,106],[cx-10,106],[cx-24,82]],C.wheat));
+  if(o.beard) g.push(`<polygon points="${pts([[cx-18,84],[cx+22,86],[cx+18,106],[cx-10,106]])}" fill="${C.ink}" opacity=".35"/>`);
+  g.push(P([[cx-8,68],[cx-2,66],[cx-2,82],[cx-9,80]],C.wheat,3));
+  if(o.ears) g.push(P([[cx-10,66],[cx-24,64],[cx-20,84],[cx-6,80]],C.wheat,3));
+  g.push(E(cx+12,70,5,4,C.paper,3)+Ci(cx+14,70.5,2.2,C.ink,0));
+  g.push(L(cx+6,64+(o.brow>0?0:5),cx+20,64+(o.brow>0?6:0),4.5));
+  if(o.stache) g.push(P([[cx+26,86],[cx+8,88],[cx+10,95],[cx+27,93]],C.ink,2));
+  g.push(L(cx+12,101,cx+20,100,3));
+  g.push(hat(cx,o,true));
+  // arm and prop
+  g.push(P([[cx-6,116],[cx+14,120],[cx+36,186],[cx+20,194]],o.shirt));
+  if(o.prop==='gun'){
+    g.push(P([[cx-8,176],[cx+14,174],[cx+14,186],[cx-14,196]],C.emu));
+    g.push(P([[cx+10,176],[cx+112,172],[cx+112,180],[cx+10,185]],C.ink));
+    g.push(P([[cx+24,170],[cx+80,168],[cx+80,186],[cx+24,188]],C.emu));
+    g.push(Ci(cx+44,154,17,C.emu)+Ci(cx+44,154,6,C.yellow,2));
+    g.push(P([[cx+112,170],[cx+122,168],[cx+122,182],[cx+112,182]],C.ink,3));
+    g.push(P([[cx+122,172],[cx+138,168],[cx+134,176],[cx+142,182],[cx+122,180]],C.red,2));
+  }
+  if(o.prop==='stick'){g.push(L(cx+34,196,cx+74,140,5));g.push(Ci(cx+75,138,5,C.yellow,2));}
+  if(o.prop==='fork'){
+    g.push(L(cx+38,100,cx+38,336,6));
+    g.push(L(cx+26,100,cx+50,100,5));
+    g.push(L(cx+26,100,cx+26,78,4));g.push(L(cx+38,100,cx+38,74,4));g.push(L(cx+50,100,cx+50,78,4));
+  }
+  g.push(Ci(cx+32,192,9,C.wheat));
+  return g.join('');
+}
+
+/* ---------- emu ---------- */
+function emuSide(){
+  const g=[];
+  g.push(`<polygon points="40,344 190,356 200,344 90,336" fill="${C.ink}" opacity=".22"/>`);
+  g.push(P([[96,226],[108,226],[106,322],[98,322]],C.wheat,3.5));
+  g.push(P([[86,322],[110,322],[122,338],[84,338]],C.ink,3));
+  g.push(P([[118,230],[132,230],[132,322],[122,322]],C.wheat,3.5));
+  g.push(P([[110,322],[136,322],[152,338],[108,338]],C.ink,3));
+  g.push(shaggy(56,192,20,28,7,C.emu,3.5));
+  g.push(shaggy(108,200,62,46,13,C.emu));
+  g.push(P([[92,200],[112,182],[130,196],[120,216],[98,218]],C.emu,3.5));
+  g.push(P([[134,176],[150,166],[166,78],[148,74],[142,140],[126,180]],C.paper));
+  g.push(E(158,62,17,13,C.paper));
+  g.push(P([[172,56],[200,62],[172,70]],C.earth,3.5));
+  g.push(E(158,57,6.5,5.5,C.yellow,3)+Ci(160,58,2.4,C.ink,0));
+  g.push(P([[150,50],[168,50],[168,55],[150,57]],C.ink,2));
+  return g.join('');
+}
+function emuFront(){
+  const g=[];
+  g.push(`<polygon points="60,344 190,356 200,344 100,338" fill="${C.ink}" opacity=".22"/>`);
+  g.push(P([[90,236],[100,236],[100,322],[93,322]],C.wheat,3.5));
+  g.push(P([[120,236],[130,236],[127,322],[120,322]],C.wheat,3.5));
+  g.push(P([[80,338],[93,322],[108,338]],C.ink,3));
+  g.push(P([[114,338],[123,322],[142,338]],C.ink,3));
+  g.push(shaggy(110,200,48,60,12,C.emu));
+  g.push(P([[96,160],[124,160],[118,70],[102,70]],C.paper));
+  g.push(E(110,58,19,21,C.paper));
+  g.push(E(96,54,6,5.5,C.yellow,3)+Ci(95,55,2.4,C.ink,0)+E(124,54,6,5.5,C.yellow,3)+Ci(125,55,2.4,C.ink,0));
+  g.push(P([[88,46],[102,46],[102,50],[88,52]],C.ink,2)+P([[118,46],[132,46],[132,52],[118,50]],C.ink,2));
+  g.push(P([[103,64],[117,64],[110,90]],C.earth,3.5));
+  return g.join('');
+}
+
+/* ---------- cast ---------- */
+const cast=[
+ {name:'Major Meredith',note:'Real officer, Royal Australian Artillery. Tall, tidy, stern, a swagger stick and a moustache that never moves. Plays it deadly serious while everything goes wrong.',
+  o:{tw:40,pants:C.emu,shirt:C.khaki,hat:'slouch',hatCol:C.khaki,band:C.red,brow:1,stache:true,prop:'stick'}},
+ {name:'Gunner Tubb',note:'Invented. Short, wide-eyed, huge ears. He carries the Lewis gun and knows before anyone else that the plan is not working.',
+  o:{tw:48,sx:6,pants:C.khaki,shirt:C.khaki,hat:'slouch',hatCol:C.emu,band:C.ink,brow:-1,ears:true,prop:'gun'}},
+ {name:'Farmer Dunn',note:'Invented. Veteran turned wheat farmer. Stubble, braces, a pitchfork he has been waving at emus for weeks. He is the one who asked for the army.',
+  o:{tw:44,sx:2,pants:C.emu,shirt:C.earth,hat:'wide',hatCol:C.emu,band:C.ink,brow:1,beard:true,braces:true,prop:'fork'}}
+];
+const castEl=document.getElementById('cast');
+cast.forEach(c=>{
+  const o=c.o; o.sx=o.sx||0;
+  castEl.insertAdjacentHTML('beforeend',`<article class="card"><h3>${c.name}</h3><div class="views"><figure>${svg(220,360,front(o),c.name+' front view')}<figcaption>Front</figcaption></figure><figure>${svg(220,360,side(o),c.name+' side view')}<figcaption>Side</figcaption></figure></div><p>${c.note}</p></article>`);
+});
+castEl.insertAdjacentHTML('beforeend',`<article class="card"><h3>The Emu Chief</h3><div class="views"><figure>${svg(220,360,emuFront(),'Emu front view')}<figcaption>Front</figcaption></figure><figure>${svg(220,360,emuSide(),'Emu side view')}<figcaption>Side</figcaption></figure></div><p>Invented lead bird. Shaggy brown body, pale neck, a yellow eye with a half-closed lid. He looks bored by the army. The rest of the flock is the same design, redrawn smaller.</p></article>`);
+document.getElementById('emuS').innerHTML=emuSide();
+
+/* ---------- backgrounds ---------- */
+let seed=7; const rnd=()=> (seed=(seed*16807)%2147483647)/2147483647;
+function bgWheat(){
+  const g=[];
+  g.push(`<rect width="270" height="480" fill="${C.paper}"/>`);
+  g.push(Ci(190,170,78,C.red,0)+Ci(190,170,50,C.yellow,0));
+  g.push(P([[0,260],[60,232],[130,252],[200,226],[270,248],[270,300],[0,300]],C.khaki,4));
+  g.push(P([[0,296],[270,296],[270,480],[0,480]],C.wheat,4));
+  for(let i=-7;i<=7;i++){
+    const x2=135+i*70; g.push(L(135+i*5,296,x2,480,2.5));
+    for(let k=1;k<=9;k++){
+      const t=k/9, x=135+i*5+(x2-135-i*5)*t, y=296+184*t, h=5+t*24;
+      g.push(L(x,y,x+t*3,y-h,2+t*1.5)); g.push(Ci(x+t*3,y-h,1.2+t*2.2,C.ink,0));
+    }
+  }
+  [[40,300],[110,304],[170,299]].forEach(([x,y])=>g.push(`<use href="#emuS" transform="translate(${x} ${y-44}) scale(.13)"/>`));
+  g.push(`<polygon points="14,480 26,380 34,380 30,480" fill="${C.ink}" opacity=".25" transform="translate(-60 0) skewX(-30)"/>`);
+  g.push(P([[16,310],[26,310],[26,480],[16,480]],C.emu,4)+L(26,360,270,352,3)+L(26,400,270,396,3));
+  return svg(270,480,g.join(''),'Wheat field at dawn background');
+}
+function bgRoad(){
+  const g=[];
+  g.push(`<rect width="270" height="480" fill="${C.wheat}"/>`);
+  g.push(`<rect y="200" width="270" height="70" fill="${C.paper}"/>`);
+  g.push(P([[0,260],[70,244],[150,258],[230,240],[270,252],[270,300],[0,300]],C.khaki,4));
+  g.push(P([[0,296],[270,296],[270,480],[0,480]],C.earth,4));
+  g.push(P([[112,296],[160,296],[270,480],[0,480]],C.wheat,4));
+  g.push(L(136,300,136,330,4,C.paper)+L(136,350,136,400,5,C.paper)+L(136,425,136,480,6,C.paper));
+  // truck
+  g.push(`<polygon points="26,420 250,440 260,424 90,412" fill="${C.ink}" opacity=".22"/>`);
+  g.push(P([[24,330],[150,330],[150,372],[24,372]],C.khaki,5));
+  g.push(P([[150,344],[184,344],[206,368],[206,376],[150,376]],C.emu,5));
+  g.push(P([[158,350],[182,350],[196,366],[158,366]],C.paper,3));
+  g.push(P([[24,372],[206,372],[206,392],[24,392]],C.ink,4));
+  g.push(L(60,326,110,306,6));g.push(Ci(78,314,12,C.emu)+Ci(78,314,4,C.yellow,2));
+  g.push(L(110,306,140,300,8));
+  g.push(Ci(62,398,22,C.ink)+Ci(62,398,8,C.paper,2)+Ci(172,398,22,C.ink)+Ci(172,398,8,C.paper,2));
+  // dust
+  [[10,380,26],[-6,402,22],[16,418,18],[-12,360,16]].forEach(([x,y,r])=>g.push(shaggy(x,y,r*1.4,r,6,C.paper,3.5)));
+  // bushes
+  [[220,300],[245,310],[30,303]].forEach(([x,y])=>g.push(shaggy(x,y,16,11,6,C.khaki,3.5)));
+  return svg(270,480,g.join(''),'Dusty road with army truck background');
+}
+function bgDam(){
+  const g=[];
+  g.push(`<rect width="270" height="480" fill="${C.red}"/>`);
+  g.push(`<rect y="140" width="270" height="130" fill="${C.wheat}"/>`);
+  g.push(Ci(70,170,34,C.yellow,0));
+  g.push(P([[0,262],[270,262],[270,480],[0,480]],C.earth,4));
+  g.push(P([[40,300],[230,296],[262,340],[210,372],[60,376],[12,336]],C.paper,4));
+  for(let i=0;i<7;i++){const y=310+i*9; g.push(L(60+i*8,y,100+i*8,y,2));g.push(L(150-i*4,y+4,190-i*4,y+4,2));}
+  // dead tree
+  g.push(P([[236,100],[248,100],[250,270],[232,270]],C.ink,3));
+  g.push(L(240,150,206,118,6));g.push(L(244,180,274,146,6));g.push(L(240,120,226,90,5));
+  // emus drinking
+  const pos=[[20,300,.2],[78,318,.24],[128,300,.2],[178,322,.26],[226,306,.2],[40,372,.34],[120,388,.38],[200,380,.34],[10,430,.42],[160,440,.44]];
+  pos.forEach(([x,y,s])=>g.push(`<use href="#emuS" transform="translate(${x} ${y-352*s}) scale(${s})"/>`));
+  return svg(270,480,g.join(''),'Watering hole crowded with emus background');
+}
+const bgEl=document.getElementById('bgs');
+[['Wheat field at dawn',bgWheat],['Dusty road and truck',bgRoad],['The dam',bgDam]].forEach(([n,f])=>{
+  bgEl.insertAdjacentHTML('beforeend',`<article class="card"><h3>${n}</h3>${f()}</article>`);
+});
+
+/* ---------- palette ---------- */
+const pal=[['Ink','ink','Outlines, boots, shadows'],['Paper','paper','Sky, highlights, grain base'],['Wheat','wheat','Skin, crops, dust'],['Red earth','earth','Soil, farmer shirt, beaks'],['Khaki','khaki','Uniforms, hills'],['Emu brown','emu','Feathers, leather, wood'],['Signal yellow','yellow','Subtitles, sun, gun parts'],['Danger red','red','Sun halo, hat bands, flashes']];
+const sw=document.getElementById('sw');
+pal.forEach(([n,k,u])=>sw.insertAdjacentHTML('beforeend',`<div class="sw"><i style="background:${C[k]}"></i><b>${n}</b><span>${C[k]}</span><span>${u}</span></div>`));
+</script>
+</body>
+</html>
