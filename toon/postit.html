@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Glue That Failed</title>
+<style>
+html,body{margin:0;background:#0b0b14;height:100%;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:#14142a;overflow:hidden;font-family:"Arial Black",Impact,Arial,sans-serif}
+#bar{position:absolute;left:0;top:0;height:18px;width:0;background:#ffe14d;z-index:5}
+#barbg{position:absolute;left:0;top:0;height:18px;width:1080px;background:#2a2a48;z-index:4}
+#cap{position:absolute;left:40px;right:40px;top:60px;height:340px;display:flex;align-items:center;justify-content:center;text-align:center;
+ font-size:88px;line-height:1.08;color:#ffe14d;-webkit-text-stroke:12px #1b1b2f;paint-order:stroke fill;z-index:5;opacity:0;letter-spacing:1px}
+#scene{position:absolute;left:0;top:420px;width:1080px;height:1500px;overflow:hidden}
+svg{display:block}
+</style></head><body>
+<div id="stage"><div id="barbg"></div><div id="bar"></div><div id="cap"></div>
+<div id="scene"><svg id="svg" width="1080" height="1500" viewBox="0 0 1080 1500"></svg></div></div>
+<script>
+const O='#1b1b2f';
+const ST=(w=8)=>`stroke="${O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const pop=x=>{x=clamp(x);return x<1?1+Math.sin(x*Math.PI)*0.0+(1-Math.pow(1-x,3))*0 + (Math.sin(x*Math.PI*1.2)*0.25*(1-x)) + (ease(x)-1)*0 : 1}; // overshoot-ish
+const popS=x=>x<=0?0:x>=1?1:(1-Math.pow(1-x,3))*(1+0.18*Math.sin(x*Math.PI));
+const R=(x,y,w,h,f,r=0,sw=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${ST(sw)}/>`;
+const C=(x,y,r,f,sw=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ST(sw)}/>`;
+const E=(x,y,rx,ry,f,sw=8)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${ST(sw)}/>`;
+const P=(d,f,sw=8)=>`<path d="${d}" fill="${f}" ${ST(sw)}/>`;
+const L=(x1,y1,x2,y2,w=8,c=O)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const T=(x,y,s,txt,f='#fff',sw=0,anchor='middle')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${anchor}" font-family="Arial Black,Impact,Arial,sans-serif" fill="${f}" ${sw?`stroke="${O}" stroke-width="${sw}" paint-order="stroke"`:''}>${txt}</text>`;
+const G=(tf,inner,op=1)=>`<g transform="${tf}" opacity="${op}">${inner}</g>`;
+
+// ---------- characters (flat cartoon, same look every shot)
+const SKIN={spencer:'#f0c9a0',art:'#e8b98a',w1:'#d9a679',w2:'#f3d2b0',w3:'#b98258',w4:'#f0c9a0'};
+function person(x,y,s,o={}){
+ const skin=o.skin||'#f0c9a0',shirt=o.shirt||'#4a7fd1',pants=o.pants||'#33384f';
+ const mouth=o.mouth||'smile',aL=o.armL||[-110,-170],aR=o.armR||[110,-170],flip=o.flip?-1:1;
+ const bob=o.bob||0,rot=o.rot||0,look=o.look||0,blink=o.blink;
+ let g='';
+ // legs + shoes
+ g+=R(-78,-140,64,140,pants,18)+R(14,-140,64,140,pants,18)+E(-52,2,52,22,'#222235')+E(52,2,52,22,'#222235');
+ // torso
+ const torso=o.coat?'#ffffff':(o.robe?'#b8323c':shirt);
+ g+=R(-100,-360+bob,200,240,torso,46);
+ if(o.coat){g+=L(0,-355+bob,0,-125+bob,6)+P(`M -40,-358 L 0,-300 L 40,-358`,'#e9edf5',6)}
+ if(o.robe){g+=P(`M -60,-358 L 0,-290 L 60,-358 Z`,'#f4efe2',6)}
+ if(o.tie)g+=P(`M -14,-340 L 14,-340 L 22,-230 L 0,-205 L -22,-230 Z`,o.tie,6);
+ // arms
+ const sleeve=o.coat?'#ffffff':(o.robe?'#b8323c':shirt);
+ const arm=(sx,sy,hx,hy)=>{const mx=(sx+hx)/2+(sx<0?-24:24),my=(sy+hy)/2+20;
+  return `<path d="M ${sx},${sy+bob} Q ${mx},${my+bob} ${hx},${hy+bob}" fill="none" stroke="${O}" stroke-width="50" stroke-linecap="round"/>`+
+   `<path d="M ${sx},${sy+bob} Q ${mx},${my+bob} ${hx},${hy+bob}" fill="none" stroke="${sleeve}" stroke-width="34" stroke-linecap="round"/>`+C(hx,hy+bob,24,skin,7)};
+ g+=arm(-92,-320,aL[0],aL[1])+arm(92,-320,aR[0],aR[1]);
+ // head
+ let h='';
+ h+=R(-26,-392+bob,52,50,skin,10);
+ h+=E(0,-440+bob,98,104,skin,9);
+ // hair
+ if(o.hair==='gray')h+=C(-98,-430+bob,30,'#cfd3dc',8)+C(98,-430+bob,30,'#cfd3dc',8)+P(`M -70,-505 Q 0,-540 70,-505`,'none',8);
+ if(o.hair==='brown')h+=P(`M -98,-440 Q -100,-545 0,-548 Q 100,-545 98,-440 Q 60,-490 -10,-478 Q -60,-470 -98,-440 Z`,'#5b3a24',9);
+ if(o.hair==='black')h+=P(`M -98,-440 Q -100,-545 0,-548 Q 100,-545 98,-440 Q 50,-500 0,-495 Q -50,-500 -98,-440 Z`,'#262633',9);
+ if(o.hair==='red')h+=P(`M -98,-440 Q -104,-550 0,-552 Q 104,-550 98,-440 Q 60,-492 -10,-480 Q -60,-470 -98,-440 Z`,'#c9552b',9);
+ // eyes
+ const ex=look*8;
+ if(blink)h+=L(-48,-452+bob,-18,-452+bob,7)+L(18,-452+bob,48,-452+bob,7);
+ else h+=C(-33+ex,-452+bob,10,O,0)+C(33+ex,-452+bob,10,O,0);
+ if(o.glasses)h+=`<circle cx="-33" cy="${-452+bob}" r="30" fill="#ffffff55" ${ST(6)}/><circle cx="33" cy="${-452+bob}" r="30" fill="#ffffff55" ${ST(6)}/>`+L(-4,-452+bob,4,-452+bob,6);
+ if(o.brows==='sad')h+=L(-56,-492+bob,-18,-480+bob,8)+L(56,-492+bob,18,-480+bob,8);
+ if(o.brows==='up')h+=L(-52,-490+bob,-18,-496+bob,8)+L(52,-490+bob,18,-496+bob,8);
+ if(o.brows==='angry')h+=L(-56,-482+bob,-16,-494+bob,8)+L(56,-482+bob,16,-494+bob,8);
+ if(o.brows==='gray')h+=L(-56,-488+bob,-14,-486+bob,12,'#9aa0ac')+L(56,-488+bob,14,-486+bob,12,'#9aa0ac');
+ // cheeks
+ h+=E(-62,-410+bob,16,10,'#ff9aa2',0)+E(62,-410+bob,16,10,'#ff9aa2',0);
+ // mouth
+ const mb=bob;
+ if(mouth==='smile')h+=`<path d="M -34,${-405+mb} Q 0,${-370+mb} 34,${-405+mb}" fill="none" ${ST(8)}/>`;
+ if(mouth==='big')h+=`<path d="M -42,${-410+mb} Q 0,${-350+mb} 42,${-410+mb} Z" fill="#7a1f2b" ${ST(8)}/>`;
+ if(mouth==='sad')h+=`<path d="M -30,${-380+mb} Q 0,${-408+mb} 30,${-380+mb}" fill="none" ${ST(8)}/>`;
+ if(mouth==='o')h+=E(0,-388+mb,17,22,'#7a1f2b',7);
+ if(mouth==='flat')h+=L(-26,-388+mb,26,-388+mb,8);
+ if(mouth==='sing')h+=E(0,-388+mb,24,17,'#7a1f2b',7);
+ g+=G(`rotate(${rot} 0 -380)`,h);
+ return `<g transform="translate(${x},${y}) scale(${flip*s},${s})">${g}</g>`;
+}
+function note(x,y,rot,sz,col='#ffe14d',lines=true){const h=sz/2;
+ return `<g transform="translate(${x},${y}) rotate(${rot})"><rect x="${-h}" y="${-h}" width="${sz}" height="${sz}" rx="4" fill="${col}" ${ST(6)}/>`+
+ (lines?L(-h*.6,-h*.35,h*.6,-h*.35,5,'#00000044')+L(-h*.6,0,h*.45,0,5,'#00000044')+L(-h*.6,h*.35,h*.1,h*.35,5,'#00000044'):'')+`</g>`}
+function bulb(x,y,s,on=1){let r='';for(let i=0;i<10;i++){const a=i*36*Math.PI/180;r+=L(x+Math.cos(a)*110*s,y+Math.sin(a)*110*s,x+Math.cos(a)*150*s,y+Math.sin(a)*150*s,10,'#ffd233')}
+ return G(`translate(0,0)`,r+C(x,y,70*s,'#fff2a8',9)+R(x-28*s,y+62*s,56*s,40*s,'#9aa0b0',10)+L(x-14*s,y+80*s,x+14*s,y+80*s,6),on)}
+function floor(y,col){return `<rect x="-50" y="${y}" width="1180" height="${1500-y+50}" fill="${col}"/><line x1="-50" y1="${y}" x2="1130" y2="${y}" stroke="${O}" stroke-width="8"/>`}
+function confetti(t,n=40){let s='';for(let i=0;i<n;i++){const sx=(i*137)%1080,sp=160+(i*53)%140,y=((t*sp+(i*97)%1500)%1700)-100,x=sx+Math.sin(t*2+i)*30;const cols=['#ffe14d','#ff5d73','#5dd6a2','#6ab0ff'];s+=`<rect x="${x}" y="${y}" width="16" height="26" fill="${cols[i%4]}" transform="rotate(${t*200+i*40} ${x} ${y})"/>`}return s}
+
+// ---------- scenes ----------
+function sc1(t,p){ // hook: a desk buried in sticky notes
+ let s=`<rect x="0" y="0" width="1080" height="1500" fill="#f4e4c6"/>`;
+ s+=R(90,260,330,380,'#9ed8f2',14)+L(255,260,255,640,8)+L(90,450,420,450,8);
+ s+=floor(1180,'#c99f72');
+ const bobw=Math.sin(t*3)*2;
+ s+=person(540,1130,1.05,{skin:'#f0c9a0',shirt:'#3fa57a',hair:'black',mouth:t<2.3?'o':'big',brows:t<2.3?'up':null,bob:bobw,look:Math.sin(t)*1,armL:[-150,-200],armR:[150,-200]});
+ s+=R(120,1020,840,70,'#8a5a36',14)+R(150,1090,60,160,'#6e4527',8)+R(870,1090,60,160,'#6e4527',8);
+ s+=R(390,700,300,230,'#2b2d45',22)+R(412,722,256,186,'#9fe3ff',10)+R(520,930,40,90,'#555',8)+R(450,1005,180,22,'#555',10);
+ // notes cover monitor frame and wall
+ const pos=[[330,760],[750,760],[330,880],[750,880],[250,640],[830,640],[420,640],[660,640],[540,590],[200,800],[880,800],[160,930],[920,930],[300,540],[780,540],[540,500],[620,1060],[470,1060],[210,1030],[880,1040],[100,700],[980,700],[100,560],[980,560],[650,420],[430,420],[820,430],[260,430]];
+ pos.forEach(([x,y],i)=>{const k=popS((t-1.0-i*0.17)/0.35);if(k>0){const col=i%7==3?'#ff9ec1':i%7==5?'#9fd6ff':'#ffe14d';s+=G(`translate(${x},${y}) scale(${k}) rotate(${(i*37)%24-12})`,note(0,0,0,92,col))}});
+ return s}
+
+function sc2(t,p){ // 1968 lab
+ let s=`<rect x="0" y="0" width="1080" height="1500" fill="#84cdc6"/>`;
+ s+=R(60,330,960,26,'#8a5a36',6)+R(60,600,960,26,'#8a5a36',6);
+ const cols=['#ff7b8e','#ffd966','#7ec4ff','#a0e58a','#c9a2ff'];
+ for(let i=0;i<7;i++){s+=R(100+i*130,250,56,80,cols[i%5],10)+R(116+i*130,226,24,26,'#ddd',6);s+=R(120+i*130,520,60,80,cols[(i+2)%5],10)}
+ s+=floor(1170,'#d8c7a6');
+ // sign
+ const sg=popS((t-0.5)/0.5);
+ s+=G(`translate(540,420) scale(${sg})`,R(-250,-90,500,180,'#fff2a8',24)+T(0,-12,54,'SUPER STRONG','#1b1b2f')+T(0,52,54,'GLUE!','#d93a52'));
+ // bench
+ s+=R(540,930,460,60,'#8a5a36',12)+R(560,990,40,180,'#6e4527',8)+R(940,990,40,180,'#6e4527',8);
+ // beaker
+ const lvl=0.0;
+ s+=P(`M 640,730 L 660,900 L 880,900 L 900,730 Z`,'#e8f7ff',9)+P(`M 650,800 L 660,900 L 880,900 L 890,800 Q 770,830 650,800 Z`,'#5bd16f',0);
+ s+=P(`M 640,730 L 660,900 L 880,900 L 900,730`,'none',9);
+ for(let i=0;i<6;i++){const by=(870-((t*80+i*55)%130)),bx=690+i*34+Math.sin(t*3+i)*6;s+=C(bx,by,8+i%3*3,'#b8f5c0',4)}
+ // Spencer stirring
+ const sx=Math.cos(t*4)*26,sy=Math.sin(t*4)*10;
+ s+=person(420,1160,1.0,{skin:SKIN.spencer,hair:'gray',coat:true,tie:'#d93a52',glasses:true,brows:'gray',mouth:p<.5?'smile':'flat',bob:Math.sin(t*3)*3,armR:[300+sx,-310+sy],armL:[-110,-170],look:1});
+ s+=L(668,700,740+sx*0.5,820+sy,12,'#8a5a36'); // spoon
+ // year tag
+ const yk=popS((t-1.2)/0.5);
+ s+=G(`translate(160,120) scale(${yk})`,R(-110,-55,220,110,'#1b1b2f',24,0)+T(0,26,70,'1968','#ffe14d'));
+ return s}
+
+function sc3(t,p){ // weak glue, nobody wants it
+ let s=`<rect x="0" y="0" width="1080" height="1500" fill="#84cdc6"/>`+floor(1170,'#d8c7a6');
+ s+=R(560,560,420,330,'#b98a55',20)+R(580,580,380,290,'#d9b277',10);
+ const peel=ease((t-1.2)/1.6);
+ // paper strip stuck then peels and falls
+ if(t<2.8){s+=G(`translate(770,700) rotate(${peel*40}) translate(0,${peel*10})`,R(-60,-70,120,140,'#ffffff',6)+P(`M -60,-70 L 60,-70`,'none',6))}
+ else{const f=clamp((t-2.8)/1.0);const y=700+f*f*430,x=770+Math.sin(f*8)*40+f*40;s+=G(`translate(${x},${y}) rotate(${40+f*200})`,R(-60,-70,120,140,'#ffffff',6))}
+ const sad=t>2.6;
+ s+=person(300,1160,1.0,{skin:SKIN.spencer,hair:'gray',coat:true,tie:'#d93a52',glasses:true,brows:sad?'sad':'gray',mouth:sad?'sad':'smile',armR:[260,-300],armL:[-110,-170],bob:Math.sin(t*3)*2,look:1,rot:sad?-6:0});
+ // colleagues come in
+ const cols=[['#d9a679','#e0734f'],['#f3d2b0','#6a5acd'],['#b98258','#3f8f6b']];
+ [0,1,2].forEach(i=>{const k=ease((t-5.2-i*0.5)/0.6);if(k<=0)return;const x=1250-k*(1250-(640+i*190));
+  s+=person(x,1170+i*0,0.62,{skin:cols[i][0],shirt:cols[i][1],hair:i==1?'black':'brown',mouth:'flat',brows:'angry',rot:Math.sin(t*9+i)*10*k,flip:true,armL:[-100,-160],armR:[100,-160]});
+  const bk=popS((t-5.9-i*0.5)/0.35);if(bk>0)s+=G(`translate(${x},${700+i*0}) scale(${bk})`,E(0,0,60,52,'#fff',8)+L(-22,-22,22,22,12,'#e0334c')+L(22,-22,-22,22,12,'#e0334c'))});
+ return s}
+
+function sc4(t,p){ // 1974 choir
+ let s=`<rect x="0" y="0" width="1080" height="1500" fill="#e2cfaa"/>`;
+ s+=P(`M 330,700 L 330,360 Q 540,120 750,360 L 750,700 Z`,'#5b4aa8',10);
+ s+=P(`M 355,690 L 355,370 Q 540,160 725,370 L 725,690 Z`,'#ffd966',0);
+ [['#ff7b8e',420,420],['#7ec4ff',540,330],['#7ec4ff',540,520],['#a0e58a',640,420],['#c9a2ff',540,640]].forEach(([c,x,y])=>s+=E(x,y,60,60,c,6));
+ s+=L(540,180,540,690,10)+L(335,520,745,520,10);
+ s+=floor(1060,'#9b6b45');
+ s+=R(40,960,1000,200,'#7a4a2b',16)+R(40,930,1000,40,'#8a5a36',10);
+ const sing=Math.sin(t*6)>0;
+ const open=0.0;
+ s+=person(540,1250,1.05,{skin:SKIN.art,hair:'brown',robe:true,mouth:p<.8?(sing?'sing':'smile'):'sad',brows:p<.8?null:'angry',bob:Math.sin(t*3)*3,look:0,armL:[-70,-150],armR:[70,-150],rot:Math.sin(t*3)*3});
+ // hymnal
+ s+=G(`translate(540,1040)`,P(`M -150,-50 L 0,-20 L 0,70 L -150,40 Z`,'#fff7e6',7)+P(`M 150,-50 L 0,-20 L 0,70 L 150,40 Z`,'#fff7e6',7)+P(`M -158,-56 L 0,-24 L 0,78 L -158,46`,'none',8)+P(`M 158,-56 L 0,-24 L 0,78 L 158,46`,'none',8));
+ // falling bookmarks
+ [0.25,0.45,0.65,0.85].forEach((q,i)=>{const f=clamp((p-q)/0.14);if(f<=0)return;const x=470+i*45+Math.sin(f*7+i)*35,y=1020+f*f*200+f*60;
+  s+=G(`translate(${x},${y}) rotate(${Math.sin(f*6+i)*50})`,R(-14,-44,28,88,'#ffffff',4,5)+R(-14,-44,28,18,'#ff7b8e',4,5))});
+ // notes
+ for(let i=0;i<4;i++){const y=900-((t*70+i*130)%520),x=300+i*160+Math.sin(t*2+i)*30,op=clamp(1-((t*70+i*130)%520)/520);s+=G('',T(x,y,64,['♪','♫','♪','♫'][i],'#7a4a9b',0),op)}
+ const yk=popS((t-0.8)/0.5);
+ s+=G(`translate(160,130) scale(${yk})`,R(-110,-55,220,110,'#1b1b2f',24,0)+T(0,26,70,'1974','#ffe14d'));
+ return s}
+
+function sc5(t,p){ // the idea
+ let s=`<rect x="0" y="0" width="1080" height="1500" fill="#9fc8ee"/>`+floor(1170,'#d8c7a6');
+ s+=R(60,330,960,26,'#8a5a36',6);
+ // Spencer's beaker on shelf
+ s+=P(`M 820,230 L 835,330 L 975,330 L 990,230 Z`,'#e8f7ff',8)+P(`M 826,270 L 835,330 L 975,330 L 984,270 Z`,'#5bd16f',0)+P(`M 820,230 L 835,330 L 975,330 L 990,230`,'none',8);
+ const sp=Math.sin(t*5)>.3?1:0.7;s+=G('',[1,2,3].map(i=>T(740+i*45,200+Math.sin(t*4+i)*10,46,'✦','#fff2a8',0)).join(''),sp);
+ const bk=popS((t-1.0)/0.45);
+ s+=person(400,1180,1.05,{skin:SKIN.art,hair:'brown',shirt:'#3fa57a',mouth:t<1.2?'flat':'big',brows:t<1.2?null:'up',bob:Math.sin(t*3)*3,armL:[-110,-170],armR:[220,-330],look:1});
+ s+=G(`translate(400,640) scale(${bk})`,'<g transform="translate(-0,0)">'+bulb(0,0,1)+'</g>');
+ // book + strip sticks 3 times
+ s+=G(`translate(700,980)`,P(`M -150,-50 L 0,-20 L 0,70 L -150,40 Z`,'#fff7e6',7)+P(`M 150,-50 L 0,-20 L 0,70 L 150,40 Z`,'#fff7e6',7)+P(`M -158,-56 L 0,-24 L 0,78 L -158,46`,'none',8)+P(`M 158,-56 L 0,-24 L 0,78 L 158,46`,'none',8));
+ const cyc=((t-3.5)%1.8)/1.8;if(t>3.5){
+  const posX=[640,740,690][Math.floor((t-3.5)/1.8)%3];const lift=Math.sin(cyc*Math.PI)*70*(cyc<0.5?1:0.4);
+  s+=G(`translate(${posX},${950-lift}) rotate(${Math.sin(cyc*Math.PI)*-18})`,note(0,0,0,90,'#ffe14d',false));
+  if(cyc>0.55)s+=G(`translate(${posX+30},${850}) scale(${popS((cyc-0.55)/0.25)})`,C(0,0,46,'#5dd6a2',8)+P(`M -20,0 L -6,16 L 22,-14`,'none',10))}
+ return s}
+
+function sc6(t,p){ // free samples -> 1980
+ let s=`<rect x="0" y="0" width="1080" height="1500" fill="#ffe0a8"/>`+floor(1170,'#c99f72');
+ s+=R(120,1010,840,70,'#8a5a36',14)+R(160,1080,60,120,'#6e4527',8)+R(860,1080,60,120,'#6e4527',8);
+ s+=R(250,880,580,110,'#ff7b8e',16)+T(540,960,70,'FREE SAMPLES','#fff',0);
+ for(let i=0;i<5;i++)s+=note(260+i*95,990-0,(i%2?4:-4),60,'#ffe14d',false);
+ const people=[[200,'#d9a679','#e0734f','brown'],[400,'#f3d2b0','#6a5acd','black'],[680,'#b98258','#3f8f6b','black'],[880,'#f0c9a0','#d9a23f','red']];
+ people.forEach(([x,sk,sh,h],i)=>{const k=ease((t-0.4-i*0.9)/0.8);const got=k>0.95;
+  s+=person(x,1190,0.78,{skin:sk,shirt:sh,hair:h,mouth:got?'big':'smile',brows:got?'up':null,bob:Math.sin(t*3+i)*3,armR:got?[130,-300]:[110,-170],armL:[-100,-170]});
+  if(got)s+=G(`translate(${x+110},${700}) rotate(${Math.sin(t*4+i)*6})`,note(0,0,0,80,'#ffe14d',false));
+  const hk=popS((t-1.2-i*0.9)/0.5);if(hk>0)s+=G(`translate(${x},${620}) scale(${hk})`,P(`M 0,40 C -70,-10 -40,-60 0,-20 C 40,-60 70,-10 0,40 Z`,'#ff4d6d',8))});
+ // calendar 1980
+ const ck=popS((t-5.4)/0.7);if(ck>0){s+=G(`translate(540,520) scale(${ck*1.35})`,R(-190,-170,380,340,'#fffdf5',24,10)+P(`M -190,-80 L -190,-146 Q -190,-170 -166,-170 L 166,-170 Q 190,-170 190,-146 L 190,-80 Z`,'#e0334c',10)+T(0,80,140,'1980','#1b1b2f')+C(-110,-170,14,'#ddd',6)+C(110,-170,14,'#ddd',6))}
+ if(t>5.6)s+=confetti(t-5.6);
+ return s}
+
+function sc7(t,p){ // payoff
+ let s=`<rect x="0" y="0" width="1080" height="1500" fill="#24396b"/>`;
+ for(let i=0;i<40;i++){s+=C((i*173)%1080,(i*97)%700+20,3+i%3,'#fff7c2',0)}
+ s+=floor(1180,'#3a4f86');
+ // bulb made of notes
+ const pts=[];for(let i=0;i<22;i++){const a=(-210+i*(240/21))*Math.PI/180;pts.push([540+Math.cos(a)*270,640+Math.sin(a)*270])}
+ for(let i=0;i<4;i++)pts.push([495+i*30,950+i*0]);
+ for(let i=0;i<6;i++)pts.push([540+(i%3-1)*70,640+(Math.floor(i/3)-0.5)*110]);
+ pts.forEach(([x,y],i)=>{const k=popS((t-0.6-i*0.14)/0.35);if(k>0)s+=G(`translate(${x},${y}) scale(${k}) rotate(${(i*29)%20-10})`,note(0,0,0,84,i>=22&&i<26?'#9aa0b0':'#ffe14d',false))});
+ const glow=ease((t-4.8)/1.5);s+=`<circle cx="540" cy="640" r="${330*glow}" fill="#fff2a855"/>`;
+ s+=person(220,1220,1.05,{skin:SKIN.spencer,hair:'gray',coat:true,tie:'#d93a52',glasses:true,brows:'gray',mouth:'big',bob:Math.sin(t*3)*3,armR:[170,-440],armL:[-110,-170],look:1});
+ s+=person(860,1220,1.05,{skin:SKIN.art,hair:'brown',shirt:'#3fa57a',mouth:'big',bob:Math.sin(t*3+1)*3,armL:[-170,-440],armR:[110,-170],flip:true});
+ if(t>4.8)s+=confetti(t-4.8,30);
+ return s}
+
+const SHOTS=[
+ {d:8, f:sc1,cap:'A failed glue now sits on every desk.',zoom:[1.12,1.0],pan:[[0,30],[0,0]]},
+ {d:9, f:sc2,cap:'1968: Spencer Silver tried to make super-strong glue.',zoom:[1.0,1.14],pan:[[0,0],[-60,-40]]},
+ {d:10,f:sc3,cap:'He made weak glue. Nobody wanted it.',zoom:[1.05,1.0],pan:[[40,0],[-40,0]]},
+ {d:9, f:sc4,cap:'1974: Art Fry sang in a church choir.',zoom:[1.0,1.15],pan:[[0,0],[0,-70]]},
+ {d:9, f:sc5,cap:'Then he remembered Spencer’s weak glue.',zoom:[1.1,1.0],pan:[[-40,0],[30,0]]},
+ {d:9, f:sc6,cap:'Free samples won people over. 1980: Post-it Notes!',zoom:[1.0,1.12],pan:[[0,0],[0,-40]]},
+ {d:9, f:sc7,cap:'A failure is an idea waiting for work.',zoom:[1.18,1.0],pan:[[0,-60],[0,0]]}
+];
+const TOTAL=SHOTS.reduce((a,s)=>a+s.d,0);
+const starts=[];let acc=0;SHOTS.forEach(s=>{starts.push(acc);acc+=s.d});
+const svg=document.getElementById('svg'),capEl=document.getElementById('cap'),bar=document.getElementById('bar');
+let lastIdx=-1;
+function render(t){
+ t=clamp(t,0,TOTAL-0.001);let i=SHOTS.length-1;while(starts[i]>t)i--;
+ const sh=SHOTS[i],lt=t-starts[i],p=lt/sh.d,e=ease(p);
+ const z=sh.zoom[0]+(sh.zoom[1]-sh.zoom[0])*e,px=sh.pan[0][0]+(sh.pan[1][0]-sh.pan[0][0])*e,py=sh.pan[0][1]+(sh.pan[1][1]-sh.pan[0][1])*e;
+ const fade=Math.min(clamp(lt/0.4),clamp((sh.d-lt)/0.4));
+ svg.innerHTML=`<g transform="translate(${540+px},${750+py}) scale(${z}) translate(-540,-750)" opacity="${0.25+0.75*clamp(lt/0.35)}">${sh.f(lt,p)}</g>`;
+ if(i!==lastIdx){capEl.textContent=sh.cap;lastIdx=i}
+ capEl.style.opacity=Math.min(clamp(lt/0.5),clamp((sh.d-lt)/0.35));
+ bar.style.width=(t/TOTAL*1080)+'px';
+}
+window.render=render;window.TOTAL=TOTAL;
+function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920);const st=document.getElementById('stage');st.style.transform=`scale(${k})`;st.style.left=((innerWidth-1080*k)/2)+'px';st.style.top=((innerHeight-1920*k)/2)+'px'}
+addEventListener('resize',fit);fit();
+const q=new URLSearchParams(location.search);
+if(q.has('t')){render(+q.get('t'))}
+else{const t0=performance.now();(function loop(now){const t=((now-t0)/1000);if(t<TOTAL){render(t);requestAnimationFrame(loop)}else render(TOTAL-0.01)})(t0)}
+</script></body></html>
