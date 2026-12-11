@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emu War cartoon</title>
+<meta name="claude:search" content="A 30-second vertical animated history cartoon about the 1932 Emu War in Western Australia, drawn entirely in code. Press Play, wait for a three-second countdown, and watch twelve shots with yellow subtitles and drum hits. Painterly dusk backgrounds and cel-shaded characters at 12 frames per second.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E1612;--paper:#F3E6CF;--gold:#F6C85F;--coral:#F06B4F;--night:#171F26}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color-scheme:dark}
+#wrap{position:fixed;inset:0;background:#000}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:center center;overflow:hidden;background:var(--night)}
+#scene{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+#sub{position:absolute;left:60px;right:60px;bottom:330px;text-align:center;font-family:'Alfa Slab One',Impact,sans-serif;font-size:104px;line-height:1.12;color:#F4C543;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 6px 0 #000;letter-spacing:1px}
+#ui{position:absolute;inset:0;background:rgba(23,31,38,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;text-align:center;padding:80px}
+#ui h1{margin:0;font-family:'Alfa Slab One',Impact,sans-serif;font-weight:400;font-size:132px;line-height:1.05;color:#F4C543}
+#ui p{margin:0;font:400 44px/1.4 system-ui,sans-serif;color:var(--paper);max-width:800px}
+#play{font-family:'Alfa Slab One',Impact,sans-serif;font-size:80px;padding:34px 100px;background:var(--coral);color:var(--ink);border:10px solid var(--ink);border-radius:0;box-shadow:14px 14px 0 var(--ink);cursor:pointer}
+#play:focus-visible{outline:10px solid #F4C543;outline-offset:10px}
+#cd{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-family:'Alfa Slab One',Impact,sans-serif;font-size:520px;color:#F4C543;-webkit-text-stroke:24px #000;paint-order:stroke fill;background:rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+  <filter id="haze" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  <filter id="bA" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter>
+  <filter id="bB" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter>
+  <filter id="bC" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#1E1612" stop-opacity="0"/><stop offset="1" stop-color="#1E1612" stop-opacity=".55"/></radialGradient>
+  <g id="emuS"></g><g id="emuSil"></g>
+</defs></svg>
+<div id="wrap"><div id="stage">
+  <svg id="scene" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated cartoon of the Great Emu War">
+    <g id="root"></g>
+    <rect width="1080" height="1920" fill="url(#vig)"/>
+    <rect width="1080" height="1920" filter="url(#grain)" opacity=".13" style="mix-blend-mode:multiply"/>
+  </svg>
+  <div id="sub"></div>
+  <div id="ui"><h1>The Great Emu War</h1><p>30 seconds. Press Play, wait for the countdown, and record your screen. Press R to replay.</p><button id="play" type="button">Play</button></div>
+  <div id="cd"></div>
+</div></div>
+<script>
+
+const C={ink:'#1E1612',cream:'#F3E6CF',skin:'#E2A67F',sage:'#8FA58A',rust:'#A8472E',night:'#2C3A44',gold:'#F6C85F',coral:'#F06B4F'};
+let uid=0;
+const bb=(x0,y0,x1,y1)=>{const w=x1-x0,xm=x0+w*.6,xl=x0+w*.2,m=(y0+y1)/2;return{
+  shade:`M${xm} ${y0-6}Q${xm-10} ${m} ${xm} ${y1+6}L${x1+8} ${y1+6}L${x1+8} ${y0-6}Z`,
+  light:`M${x0-8} ${y0-6}L${xl} ${y0-6}Q${xl-8} ${m} ${xl} ${y1+6}L${x0-8} ${y1+6}Z`};};
+const sh=(d,fill,box,sw=2.4)=>{const id='k'+(uid++);let s=`<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/>`;
+  if(box){const b=bb(...box);s+=`<g clip-path="url(#${id})"><path d="${b.shade}" fill="${C.ink}" opacity=".22"/><path d="${b.light}" fill="${C.cream}" opacity=".26"/></g>`;}
+  return s+`<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;};
+const ln=(d,sw=1.6,col=C.ink)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const el=(cx,cy,rx,ry,fill,sw=2,op=1)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${sw?C.ink:'none'}" stroke-width="${sw}" opacity="${op}"/>`;
+const grain=(w,h)=>`<rect width="${w}" height="${h}" filter="url(#grain)" opacity=".15" style="mix-blend-mode:multiply"/>`;
+const svg=(w,h,inner)=>inner;
+
+/* ---------- face parts ---------- */
+function eyeF(cx,s){ // s=-1 left, 1 right
+  const x=(d)=>cx+s*d;
+  return `<path d="M${x(3)} 68Q${x(11)} 60 ${x(19)} 69Q${x(11)} 74 ${x(3)} 68Z" fill="${C.cream}" stroke="${C.ink}" stroke-width="1.3"/>`
+   +`<circle cx="${x(11)}" cy="67.6" r="3.7" fill="${C.ink}"/><circle cx="${x(12.2)}" cy="66.4" r="1.2" fill="${C.cream}"/>`
+   +ln(`M${x(2)} 68.5Q${x(11)} 58.5 ${x(20)} 69`,2.6)+ln(`M${x(19.5)} 68.5L${x(23)} 65.5`,1.8);
+}
+function browsF(cx,k){ // k=1 angry, -1 worried
+  const a=k>0;
+  const L=a?`M${cx-21} 57Q${cx-12} 56 ${cx-3} 63`:`M${cx-21} 63Q${cx-12} 56 ${cx-3} 57`;
+  const R=a?`M${cx+21} 57Q${cx+12} 56 ${cx+3} 63`:`M${cx+21} 63Q${cx+12} 56 ${cx+3} 57`;
+  return ln(L,2.2)+ln(R,2.2);
+}
+function headFront(cx,o){
+  const g=[];
+  g.push(sh(`M${cx-24} 58C${cx-26} 34 ${cx-12} 24 ${cx} 24C${cx+12} 24 ${cx+26} 34 ${cx+24} 58C${cx+24} 80 ${cx+14} 98 ${cx} 104C${cx-14} 98 ${cx-24} 80 ${cx-24} 58Z`,C.skin,[cx-24,24,cx+24,104]));
+  if(o.ears){g.push(sh(`M${cx-24} 64C${cx-42} 58 ${cx-44} 84 ${cx-23} 82Z`,C.skin));g.push(sh(`M${cx+24} 64C${cx+42} 58 ${cx+44} 84 ${cx+23} 82Z`,C.skin));}
+  else{g.push(sh(`M${cx-24} 66C${cx-32} 64 ${cx-33} 80 ${cx-23} 80Z`,C.skin,null,2));g.push(sh(`M${cx+24} 66C${cx+32} 64 ${cx+33} 80 ${cx+23} 80Z`,C.skin,null,2));}
+  g.push(`<path d="M${cx-24} 44C${cx-30} 60 ${cx-28} 70 ${cx-24} 76L${cx-20} 54Z" fill="${C.ink}"/><path d="M${cx+24} 44C${cx+30} 60 ${cx+28} 70 ${cx+24} 76L${cx+20} 54Z" fill="${C.ink}"/>`);
+  if(o.beard) g.push(`<path d="M${cx-23} 78Q${cx} 92 ${cx+23} 78C${cx+22} 92 ${cx+12} 100 ${cx} 104C${cx-12} 100 ${cx-22} 92 ${cx-23} 78Z" fill="${C.ink}" opacity=".32"/>`);
+  g.push(el(cx-14,80,6,3.5,C.coral,0,.28)+el(cx+14,80,6,3.5,C.coral,0,.28));
+  g.push(eyeF(cx,-1)+eyeF(cx,1)+browsF(cx,o.brow));
+  g.push(ln(`M${cx} 70Q${cx-3} 82 ${cx+3} 84`,1.5));
+  if(o.stache) g.push(`<path d="M${cx-16} 90Q${cx-7} 85 ${cx} 88Q${cx+7} 85 ${cx+16} 90Q${cx+8} 94 ${cx} 91Q${cx-8} 94 ${cx-16} 90Z" fill="${C.ink}"/>`);
+  g.push(`<path d="M${cx-6} 95Q${cx} 99 ${cx+6} 95Q${cx} 97 ${cx-6} 95Z" fill="${C.rust}" stroke="${C.ink}" stroke-width="1.2"/>`);
+  return g.join('');
+}
+function hatFront(cx,o){
+  const g=[];
+  if(o.hat==='slouch'){
+    g.push(el(cx-40,58,3.2,3.2,C.gold,1.2));
+    g.push(sh(`M${cx-27} 54C${cx-30} 30 ${cx-20} 16 ${cx} 16C${cx+20} 16 ${cx+30} 30 ${cx+27} 54Q${cx} 46 ${cx-27} 54Z`,o.hatCol,[cx-27,16,cx+27,54]));
+    g.push(`<path d="M${cx-27.5} 47Q${cx} 40 ${cx+27.5} 47L${cx+27} 54Q${cx} 46 ${cx-27} 54Z" fill="${o.band}" stroke="${C.ink}" stroke-width="1.6"/>`);
+    g.push(sh(`M${cx-56} 60Q${cx} 42 ${cx+56} 60Q${cx+48} 70 ${cx} 66Q${cx-48} 70 ${cx-56} 60Z`,o.hatCol,[cx-56,42,cx+56,70]));
+  }else{
+    g.push(sh(`M${cx-26} 58C${cx-28} 34 ${cx-18} 22 ${cx} 22C${cx+18} 22 ${cx+28} 34 ${cx+26} 58Z`,o.hatCol,[cx-26,22,cx+26,58]));
+    g.push(`<path d="M${cx-26.5} 48Q${cx} 42 ${cx+26.5} 48L${cx+26} 56Q${cx} 50 ${cx-26} 56Z" fill="${o.band}" stroke="${C.ink}" stroke-width="1.6"/>`);
+    g.push(sh(`M${cx-68} 52Q${cx} 32 ${cx+68} 52Q${cx+58} 65 ${cx} 59Q${cx-58} 65 ${cx-68} 52Z`,o.hatCol,[cx-68,32,cx+68,65]));
+  }
+  return g.join('');
+}
+function pFront(o){
+  const cx=120,w=o.w||1,g=[];
+  const X=(d,s=1)=>+(cx+s*d*w).toFixed(1);
+  g.push(`<path d="M${cx-30} 456L${cx+160} 468L${cx+170} 456L${cx+20} 450Z" fill="${C.ink}" opacity=".22"/>`);
+  for(const s of [-1,1]){
+    g.push(sh(`M${X(34,s)} 208L${cx+s*2} 212L${cx+s*5} 404L${X(28,s)} 404Z`,o.pants,[Math.min(X(34,s),cx+s*5),208,Math.max(X(34,s),cx+s*5),404]));
+    g.push(sh(`M${X(30,s)} 352L${cx+s*5} 352L${cx+s*5} 404L${X(28,s)} 404Z`,o.puttee,null,1.8));
+    g.push(ln(`M${X(30,s)} 366L${cx+s*5} 362M${X(29,s)} 380L${cx+s*5} 376M${X(28,s)} 392L${cx+s*5} 389`,1.2));
+    g.push(sh(`M${cx+s*5} 404L${X(28,s)} 404L${X(31,s)} 438Q${cx+s*19*w} 452 ${cx+s*2} 446Z`,C.night,[Math.min(cx,X(31,s)),404,Math.max(cx,X(31,s)),448]));
+  }
+  for(const s of [-1,1]){
+    g.push(sh(`M${X(46,s)} 208Q${X(52,s)} 222 ${X(46,s)} 236Q${X(40,s)} 232 ${X(41,s)} 212Z`,C.skin,null,1.8));
+    g.push(sh(`M${X(36,s)} 120C${X(54,s)} 148 ${X(56,s)} 180 ${X(53,s)} 212L${X(39,s)} 214C${X(40,s)} 184 ${X(36,s)} 154 ${X(30,s)} 130Z`,o.shirt,[Math.min(X(30,s),X(56,s)),120,Math.max(X(30,s),X(56,s)),214]));
+  }
+  g.push(sh(`M${cx-9} 92L${cx-9} 112Q${cx} 120 ${cx+9} 112L${cx+9} 92Z`,C.skin,[cx-9,92,cx+9,120]));
+  g.push(sh(`M${X(40,-1)} 126Q${X(42,-1)} 112 ${X(28,-1)} 110L${cx-10} 106Q${cx} 120 ${cx+10} 106L${X(28)} 110Q${X(42)} 112 ${X(40)} 126L${X(36)} 218Q${cx} 228 ${X(36,-1)} 218Z`,o.shirt,[X(40,-1),106,X(40),228]));
+  g.push(`<path d="M${cx-11} 107L${cx} 134L${cx+11} 107Q${cx} 118 ${cx-11} 107Z" fill="${C.skin}" stroke="${C.ink}" stroke-width="1.6"/>`);
+  if(o.braces){g.push(ln(`M${X(18,-1)} 112L${X(14,-1)} 206`,5)+ln(`M${X(18)} 112L${X(14)} 206`,5));}
+  else{g.push(ln(`M${X(30,-1)} 146h20v20h-20z`,1.4)+ln(`M${X(30)} 146h-20v20h20z`,1.4)+el(X(20,-1),152,1.8,1.8,C.gold,1)+el(X(20),152,1.8,1.8,C.gold,1));}
+  g.push(`<path d="M${X(36,-1)} 206L${X(36)} 206L${X(36)} 218L${X(36,-1)} 218Z" fill="${C.night}" stroke="${C.ink}" stroke-width="2"/><rect x="${cx-6}" y="207" width="12" height="9" rx="1.5" fill="${C.gold}" stroke="${C.ink}" stroke-width="1.5"/>`);
+  g.push(headFront(cx,o));
+  g.push(hatFront(cx,o));
+  return g.join('');
+}
+
+/* ---------- side view ---------- */
+function pSide(o){
+  const cx=120,g=[];
+  g.push(`<path d="M${cx-40} 456L${cx+150} 468L${cx+160} 456L${cx+10} 450Z" fill="${C.ink}" opacity=".22"/>`);
+  g.push(sh(`M${cx-18} 212L${cx+8} 216L${cx-4} 404L${cx-24} 402Z`,o.pants,[cx-24,212,cx+8,404]));
+  g.push(sh(`M${cx-22} 354L${cx-2} 358L${cx-4} 404L${cx-24} 402Z`,o.puttee,null,1.8));
+  g.push(sh(`M${cx-24} 402L${cx-4} 404L${cx+4} 432Q${cx+18} 440 ${cx+24} 446L${cx-30} 446Z`,C.night,[cx-30,402,cx+24,446]));
+  g.push(sh(`M${cx-4} 214L${cx+22} 210L${cx+34} 400L${cx+14} 404Z`,o.pants,[cx-4,210,cx+34,404]));
+  g.push(sh(`M${cx+16} 356L${cx+34} 354L${cx+34} 400L${cx+14} 404Z`,o.puttee,null,1.8));
+  g.push(sh(`M${cx+14} 404L${cx+34} 400L${cx+40} 430Q${cx+62} 438 ${cx+68} 446L${cx+10} 446Z`,C.night,[cx+10,400,cx+68,446]));
+  g.push(sh(`M${cx-9} 100L${cx-9} 120L${cx+10} 122L${cx+8} 100Z`,C.skin));
+  g.push(sh(`M${cx-20} 126Q${cx-24} 172 ${cx-20} 220Q${cx+2} 228 ${cx+22} 220Q${cx+26} 172 ${cx+20} 126Q${cx} 112 ${cx-20} 126Z`,o.shirt,[cx-24,112,cx+26,228]));
+  g.push(`<path d="M${cx-21} 208L${cx+23} 210L${cx+23} 220L${cx-21} 219Z" fill="${C.night}" stroke="${C.ink}" stroke-width="2"/><rect x="${cx+6}" y="209" width="9" height="9" rx="1.5" fill="${C.gold}" stroke="${C.ink}" stroke-width="1.4"/>`);
+  // head
+  g.push(sh(`M${cx-20} 52C${cx-16} 32 ${cx+4} 26 ${cx+16} 36C${cx+22} 42 ${cx+22} 54 ${cx+24} 60L${cx+25} 66L${cx+33} 80Q${cx+29} 84 ${cx+24} 84Q${cx+25} 90 ${cx+24} 92Q${cx+26} 96 ${cx+22} 98Q${cx+23} 104 ${cx+16} 108Q${cx+6} 112 ${cx-4} 108C${cx-16} 102 ${cx-22} 84 ${cx-22} 66Z`,C.skin,[cx-22,26,cx+33,112]));
+  g.push(`<path d="M${cx-21} 46C${cx-24} 66 ${cx-20} 86 ${cx-8} 90L${cx-10} 60Z" fill="${C.ink}"/>`);
+  if(o.beard) g.push(`<path d="M${cx-14} 86Q${cx+6} 88 ${cx+24} 84Q${cx+25} 94 ${cx+22} 98Q${cx+23} 104 ${cx+16} 108Q${cx+6} 112 ${cx-4} 108Z" fill="${C.ink}" opacity=".32"/>`);
+  g.push(sh(o.ears?`M${cx-8} 66C${cx-24} 60 ${cx-24} 88 ${cx-6} 82Z`:`M${cx-8} 68C${cx-16} 64 ${cx-16} 84 ${cx-6} 82Z`,C.skin,null,1.8));
+  g.push(el(cx+14,80,5,3,C.coral,0,.28));
+  g.push(`<path d="M${cx+6} 69Q${cx+12} 62 ${cx+20} 67Q${cx+14} 72 ${cx+6} 69Z" fill="${C.cream}" stroke="${C.ink}" stroke-width="1.3"/><circle cx="${cx+15.5}" cy="67.6" r="3.4" fill="${C.ink}"/><circle cx="${cx+16.5}" cy="66.5" r="1.1" fill="${C.cream}"/>`);
+  g.push(ln(`M${cx+5} 68.5Q${cx+12} 61 ${cx+21} 66.5`,2.6)+ln(`M${cx+20} 66.8L${cx+23.5} 64.5`,1.8));
+  g.push(ln(o.brow>0?`M${cx+4} 58Q${cx+13} 56 ${cx+21} 61`:`M${cx+4} 62Q${cx+13} 55 ${cx+21} 57`,2.2));
+  if(o.stache) g.push(`<path d="M${cx+25} 91Q${cx+14} 88 ${cx+7} 93Q${cx+16} 98 ${cx+25} 95Z" fill="${C.ink}"/>`);
+  g.push(ln(`M${cx+16} 99Q${cx+21} 101 ${cx+24} 98`,1.8));
+  // hat
+  if(o.hat==='slouch'){
+    g.push(sh(`M${cx-24} 56C${cx-26} 30 ${cx-12} 18 ${cx+6} 18C${cx+22} 18 ${cx+27} 34 ${cx+24} 56Z`,o.hatCol,[cx-26,18,cx+27,56]));
+    g.push(`<path d="M${cx-25} 46Q${cx} 41 ${cx+25} 46L${cx+24} 56L${cx-24} 56Z" fill="${o.band}" stroke="${C.ink}" stroke-width="1.6"/>`);
+    g.push(sh(`M${cx-32} 58Q${cx+10} 44 ${cx+52} 56Q${cx+14} 66 ${cx-32} 58Z`,o.hatCol,[cx-32,44,cx+52,66]));
+  }else{
+    g.push(sh(`M${cx-24} 60C${cx-26} 34 ${cx-14} 22 ${cx+4} 22C${cx+20} 22 ${cx+26} 36 ${cx+24} 60Z`,o.hatCol,[cx-26,22,cx+26,60]));
+    g.push(`<path d="M${cx-25} 50Q${cx} 44 ${cx+25} 50L${cx+24} 58L${cx-24} 58Z" fill="${o.band}" stroke="${C.ink}" stroke-width="1.6"/>`);
+    g.push(sh(`M${cx-48} 62Q${cx+8} 44 ${cx+60} 60Q${cx+14} 72 ${cx-48} 62Z`,o.hatCol,[cx-48,44,cx+60,72]));
+  }
+  // props
+  if(o.prop==='gun'){
+    g.push(sh(`M${cx-10} 176L${cx+14} 172L${cx+16} 190L${cx-16} 200Z`,C.night,null,2));
+    g.push(sh(`M${cx+14} 176L${cx+124} 172L${cx+124} 181L${cx+14} 186Z`,C.ink,null,1.5));
+    g.push(sh(`M${cx+26} 170L${cx+84} 168L${cx+84} 188L${cx+26} 190Z`,C.night,[cx+26,168,cx+84,190],2));
+    g.push(el(cx+46,154,17,17,C.night,2.2)+el(cx+46,154,6,6,C.gold,1.6));
+    g.push(`<path d="M${cx+124} 174L${cx+142} 166L${cx+136} 176L${cx+148} 184L${cx+124} 180Z" fill="${C.coral}" stroke="${C.ink}" stroke-width="1.5"/>`);
+  }
+  if(o.prop==='stick'){g.push(ln(`M${cx+36} 196L${cx+78} 136`,4.5));g.push(el(cx+79,134,5,5,C.gold,1.6));}
+  if(o.prop==='fork'){
+    g.push(ln(`M${cx+40} 96L${cx+40} 440`,5.5));
+    g.push(ln(`M${cx+28} 100Q${cx+40} 108 ${cx+52} 100`,4.5)+ln(`M${cx+28} 100L${cx+28} 74M${cx+40} 106L${cx+40} 70M${cx+52} 100L${cx+52} 74`,3.6));
+  }
+  g.push(sh(`M${cx-8} 126C${cx+4} 150 ${cx+6} 170 ${cx+10} 186L${cx+34} 192L${cx+34} 178L${cx+24} 170C${cx+22} 150 ${cx+18} 136 ${cx+14} 124Z`,o.shirt,[cx-8,124,cx+34,192]));
+  g.push(sh(`M${cx+30} 176Q${cx+46} 172 ${cx+46} 186Q${cx+42} 196 ${cx+30} 192Z`,C.skin,null,1.8));
+  return g.join('');
+}
+
+/* ---------- emu ---------- */
+function fluff(cx,cy,rx,ry,n,amp){
+  let d='';
+  for(let i=0;i<n;i++){
+    const a0=i*2*Math.PI/n,a1=(i+1)*2*Math.PI/n,am=(a0+a1)/2;
+    const p0=[cx+Math.cos(a0)*rx,cy+Math.sin(a0)*ry],p1=[cx+Math.cos(a1)*rx,cy+Math.sin(a1)*ry],c=[cx+Math.cos(am)*rx*(1+amp),cy+Math.sin(am)*ry*(1+amp)];
+    if(i===0) d+=`M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}`;
+    d+=`Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
+  }
+  return d+'Z';
+}
+function emuEye(x,y,s,flip=1){
+  return `<ellipse cx="${x}" cy="${y}" rx="${7*s}" ry="${6.4*s}" fill="${C.gold}" stroke="${C.ink}" stroke-width="1.6"/><circle cx="${x+1.5*flip*s}" cy="${y+1*s}" r="${3*s}" fill="${C.ink}"/><circle cx="${x+2.4*flip*s}" cy="${y-0.3*s}" r="${1*s}" fill="${C.cream}"/>`
+   +`<path d="M${x-8*s} ${y-0.5*s}Q${x} ${y-8.5*s} ${x+8*s} ${y-0.5*s}L${x+8*s} ${y-2*s}Q${x} ${y-10*s} ${x-8*s} ${y-2*s}Z" fill="${C.ink}" stroke="${C.ink}" stroke-width="1.5"/>`
+   +ln(`M${x+7*s*flip} ${y-3*s}L${x+10.5*s*flip} ${y-6*s}`,1.6);
+}
+function emuSide(sil){
+  const g=[],F=(c)=>sil?C.ink:c,sw=sil?0:2.4;
+  const S=(d,fill,box,w=2.4)=>sil?`<path d="${d}" fill="${C.ink}"/>`:sh(d,fill,box,w);
+  g.push(`<path d="M30 456L190 468L204 456L90 448Z" fill="${C.ink}" opacity="${sil?0:.22}"/>`);
+  g.push(S(`M112 296C120 340 110 384 120 436L130 436C124 384 134 340 126 296Z`,C.skin,[110,296,134,436],2));
+  g.push(S(`M132 296C138 340 128 384 136 436L146 436C140 384 150 340 142 296Z`,C.skin,[128,296,150,436],2));
+  g.push(S(`M104 438L152 438L168 452L100 452Z`,C.night,null,2));
+  g.push(S(`M126 438L164 438L180 452L122 452Z`,C.night,null,2));
+  g.push(S(fluff(50,262,22,30,8,.16),C.rust,[28,232,72,292]));
+  g.push(S(fluff(108,264,72,56,16,.12),C.rust,[36,208,180,320]));
+  if(!sil){
+    g.push(ln(`M70 252Q84 244 96 252M88 280Q104 270 118 282M118 246Q132 238 146 248M64 288Q80 282 92 292M120 308Q136 300 150 310`,1.8,C.ink));
+    g.push(ln(`M64 244Q74 236 84 242`,1.4,C.cream));
+  }
+  g.push(S(`M144 232C170 214 164 170 168 128L192 124C192 172 196 224 164 268Z`,C.sage,[144,124,196,268]));
+  g.push(S(`M164 116C166 100 184 94 198 100C208 104 206 122 192 126C180 130 166 126 164 116Z`,C.sage,[164,94,208,130]));
+  g.push(S(`M200 108L232 118Q214 128 200 124Z`,C.rust,null,2.2));
+  if(!sil) g.push(emuEye(184,108,1.05,1));
+  return g.join('');
+}
+function emuFront(){
+  const g=[];
+  g.push(`<path d="M60 456L190 468L204 456L100 450Z" fill="${C.ink}" opacity=".22"/>`);
+  g.push(sh(`M96 322C100 360 92 400 98 438L108 438C106 400 112 360 108 322Z`,C.skin,[92,322,112,438],2));
+  g.push(sh(`M132 322C128 360 134 400 130 438L140 438C146 400 142 360 144 322Z`,C.skin,[128,322,146,438],2));
+  g.push(sh(`M86 448L98 438L114 448Z`,C.night,null,2));
+  g.push(sh(`M122 448L134 438L152 448Z`,C.night,null,2));
+  g.push(sh(fluff(120,268,56,74,15,.12),C.rust,[64,194,176,342]));
+  g.push(ln(`M92 236Q106 228 118 238M122 262Q136 254 148 264M96 292Q110 284 122 294`,1.8));
+  g.push(sh(`M104 206L136 206C132 160 130 130 130 100L110 100C110 130 108 160 104 206Z`,C.sage,[104,100,136,206]));
+  g.push(sh(`M120 56C140 56 148 76 146 94C144 112 130 120 120 120C110 120 96 112 94 94C92 76 100 56 120 56Z`,C.sage,[92,56,148,120]));
+  g.push(emuEye(104,88,.95,-1)+emuEye(136,88,.95,1));
+  g.push(sh(`M112 100L128 100L120 130Z`,C.rust,null,2));
+  return g.join('');
+}
+
+/* ---------- backgrounds (painted, soft) ---------- */
+let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const grad=(id,stops,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+function hills(y,amp,col,op,blur,seedv){
+  let d=`M0 ${y}`;const n=6;for(let i=0;i<=n;i++){const x=i*270/n,yy=y-amp*(0.5+0.5*Math.sin(i*1.7+seedv));d+=`L${x} ${yy}`;}
+  d+=`L270 ${y+200}L0 ${y+200}Z`;
+  return `<path d="${d}" fill="${col}" opacity="${op}" ${blur?`filter="url(#haze)"`:''} stroke-linejoin="round"/>`;
+}
+function bgWheat(){
+  const g=[`<defs>${grad('w1',[[0,C.night],[.4,C.coral],[.72,C.gold]])}<radialGradient id="w2" cx=".7" cy=".5" r=".5"><stop offset="0" stop-color="${C.gold}"/><stop offset="1" stop-color="${C.gold}" stop-opacity="0"/></radialGradient>${grad('w3',[[0,C.gold],[.6,C.rust],[1,C.ink]])}</defs>`];
+  g.push(`<rect width="270" height="480" fill="url(#w1)"/>`);
+  g.push(`<circle cx="190" cy="250" r="110" fill="url(#w2)"/><circle cx="190" cy="250" r="26" fill="${C.cream}"/>`);
+  [[60,120,50,8],[180,90,60,9],[120,180,70,8],[230,160,40,6]].forEach(([x,y,r,h])=>g.push(`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${C.cream}" opacity=".3" filter="url(#soft)"/>`));
+  g.push(hills(268,26,C.night,.5,true,1)+hills(284,22,C.sage,.7,true,2.5)+hills(298,14,C.night,.55,false,4));
+  g.push(`<rect y="296" width="270" height="184" fill="url(#w3)"/>`);
+  g.push(`<rect y="296" width="270" height="14" fill="${C.cream}" opacity=".18" filter="url(#soft)"/>`);
+  for(let i=-9;i<=9;i++) g.push(ln(`M${135+i*5} 298L${135+i*80} 480`,1.6,C.ink).replace('stroke-width','opacity=".28" stroke-width'));
+  [[40,303,.12],[98,306,.14],[172,302,.1],[214,308,.13]].forEach(([x,y,s])=>g.push(`<use href="#emuSil" transform="translate(${x} ${y-448*s}) scale(${s})" opacity=".55"/>`));
+  for(let k=0;k<70;k++){
+    const t=Math.pow(rnd(),1.4),y=312+t*168,x=rnd()*270,h=10+t*58,lean=(rnd()-.5)*8;
+    g.push(ln(`M${x} ${y}Q${x+lean*.4} ${y-h*.6} ${x+lean} ${y-h}`,1+t*1.8,C.ink));
+    g.push(`<ellipse cx="${x+lean}" cy="${y-h-3-t*4}" rx="${1.6+t*2.6}" ry="${4+t*8}" fill="${C.gold}" stroke="${C.ink}" stroke-width="${.8+t*.8}" transform="rotate(${lean*2} ${x+lean} ${y-h})"/>`);
+  }
+  g.push(`<path d="M14 312L24 312L24 480L12 480Z" fill="${C.night}" stroke="${C.ink}" stroke-width="2.2"/><path d="M24 352Q140 346 270 358M24 396Q140 392 270 402" fill="none" stroke="${C.ink}" stroke-width="1.8"/>`);
+  return svg(270,480,g.join(''),'Wheat field at dawn background',false);
+}
+function bgRoad(){
+  const g=[`<defs>${grad('r1',[[0,C.coral],[.45,C.gold],[.7,C.cream]])}${grad('r2',[[0,C.rust],[1,C.ink]])}</defs>`];
+  g.push(`<rect width="270" height="480" fill="url(#r1)"/>`);
+  g.push(`<circle cx="70" cy="250" r="22" fill="${C.cream}" opacity=".9"/><ellipse cx="70" cy="250" rx="80" ry="40" fill="${C.cream}" opacity=".35" filter="url(#soft)"/>`);
+  g.push(hills(268,20,C.sage,.55,true,3)+hills(290,16,C.night,.45,true,5));
+  g.push(`<rect y="296" width="270" height="184" fill="url(#r2)"/>`);
+  g.push(`<path d="M112 296L160 296L290 480L-20 480Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="2"/><path d="M112 296L160 296L290 480L170 480Z" fill="${C.ink}" opacity=".2"/>`);
+  g.push(ln(`M136 302L136 326M136 346L136 390M136 416L136 480`,4,C.cream));
+  [[210,304],[246,312],[24,308]].forEach(([x,y])=>g.push(`<path d="${fluff(x,y,18,11,7,.2)}" fill="${C.sage}" stroke="${C.ink}" stroke-width="2"/>`));
+  g.push(`<path d="M20 428L250 446L262 430L100 418Z" fill="${C.ink}" opacity=".22"/>`);
+  g.push(sh(`M26 334L148 334L148 376L26 376Z`,C.sage,[26,334,148,376]));
+  g.push(sh(`M148 348L182 348Q200 356 208 372L208 382L148 382Z`,C.rust,[148,348,208,382]));
+  g.push(sh(`M156 354L180 354Q192 360 198 372L156 372Z`,C.cream,null,1.8));
+  g.push(sh(`M26 376L208 376L208 396L26 396Z`,C.night,[26,376,208,396]));
+  g.push(ln(`M60 330L112 308`,6)+el(80,318,12,12,C.night,2)+el(80,318,4,4,C.gold,1.4)+ln(`M112 308L142 302`,8));
+  [[64,402],[174,402]].forEach(([x,y])=>g.push(el(x,y,22,22,C.ink,0)+el(x,y,9,9,C.cream,2)));
+  [[8,392,34,20],[-6,372,40,26],[26,418,36,18],[-16,350,28,22]].forEach(([x,y,rx,ry])=>g.push(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${C.cream}" opacity=".7" filter="url(#soft)"/>`));
+  return svg(270,480,g.join(''),'Dusty road with army truck background',false);
+}
+function bgDam(){
+  const g=[`<defs>${grad('d1',[[0,C.night],[.5,C.coral],[.78,C.gold]])}${grad('d2',[[0,C.gold],[.5,C.coral],[1,C.night]])}</defs>`];
+  g.push(`<rect width="270" height="480" fill="url(#d1)"/>`);
+  g.push(`<circle cx="60" cy="236" r="24" fill="${C.cream}"/><circle cx="60" cy="236" r="90" fill="${C.gold}" opacity=".25" filter="url(#soft)"/>`);
+  [[170,90,60,8],[80,140,50,7]].forEach(([x,y,r,h])=>g.push(`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${C.cream}" opacity=".25" filter="url(#soft)"/>`));
+  g.push(hills(262,22,C.night,.55,true,2)+hills(278,12,C.sage,.5,true,6));
+  g.push(`<rect y="276" width="270" height="204" fill="${C.rust}"/>`);
+  g.push(`<path d="M30 306Q135 292 246 304Q268 340 230 372Q135 392 44 372Q8 340 30 306Z" fill="url(#d2)" stroke="${C.ink}" stroke-width="2.2"/>`);
+  for(let i=0;i<6;i++){g.push(ln(`M${70+i*6} ${318+i*9}L${116+i*6} ${318+i*9}`,1.6,C.cream).replace('stroke-width','opacity=".5" stroke-width'));g.push(ln(`M${150-i*4} ${322+i*9}L${196-i*4} ${322+i*9}`,1.6,C.cream).replace('stroke-width','opacity=".5" stroke-width'));}
+  g.push(`<path d="M232 120L246 120L248 292L228 292Z" fill="${C.ink}"/>${ln('M238 170L204 132M242 200L272 164M238 134L224 100M240 232L212 214',5)}`);
+  const pos=[[18,300,.15],[50,330,.18],[200,318,.16],[236,350,.2],[24,396,.3],[110,408,.34],[196,400,.3],[10,456,.4],[150,462,.42]];
+  pos.forEach(([x,y,s])=>g.push(`<use href="#emuSil" transform="translate(${x} ${y-448*s}) scale(${s})" opacity=".85"/>`));
+  return svg(270,480,g.join(''),'Watering hole crowded with emus background',false);
+}
+
+/* ================= CHARACTERS ================= */
+const TUBB={w:1.08,pants:C.sage,puttee:C.rust,shirt:C.sage,hat:'slouch',hatCol:C.rust,band:C.night,brow:-1,ears:true,prop:'gun'};
+const MER={w:.95,pants:C.rust,puttee:C.sage,shirt:C.sage,hat:'slouch',hatCol:C.sage,band:C.coral,brow:1,stache:true,prop:'stick'};
+const DUNN={w:1,pants:C.night,puttee:C.night,shirt:C.rust,hat:'wide',hatCol:C.gold,band:C.rust,brow:1,beard:true,braces:true};
+const star=(cx,cy,r1,r2,n,fill)=>{let p=[];for(let i=0;i<n*2;i++){const a=i*Math.PI/n,r=i%2?r2:r1;p.push((cx+Math.cos(a)*r).toFixed(1)+','+(cy+Math.sin(a)*r).toFixed(1));}return `<polygon points="${p.join(' ')}" fill="${fill}" stroke="${C.ink}" stroke-width="2"/>`;};
+document.getElementById('emuS').innerHTML=emuSide(false);
+document.getElementById('emuSil').innerHTML=emuSide(true);
+const ART={
+  tubbS:pSide(TUBB)+`<g id="flash" style="display:none">${star(266,176,34,12,9,C.coral)}${star(262,176,18,7,8,C.gold)}</g>`,
+  dunnF:pFront(DUNN),
+  merF:pFront(MER),
+  merW:pFront({...MER,brow:-1}),
+  emuF:emuFront(),
+};
+const BG={wheat:bgWheat(),road:bgRoad(),dam:bgDam()};
+
+/* ================= TIMELINE ================= */
+const FPS=12;
+const SH=[];let TOT=0;
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function kf(arr,t,ez){
+  if(t<=arr[0][0])return arr[0].slice(1);
+  for(let i=0;i<arr.length-1;i++){
+    if(t<=arr[i+1][0]){let u=(t-arr[i][0])/(arr[i+1][0]-arr[i][0]);if(ez)u=ease(u);return arr[i].slice(1).map((v,j)=>v+(arr[i+1][j+1]-v)*u);}
+  }
+  return arr[arr.length-1].slice(1);
+}
+function shot(dur,bg,cam,layers,subs,opt={}){SH.push({dur,start:TOT,bg,cam,layers,subs,...opt});TOT+=dur;}
+const Ly=(id,html,arr,opt={})=>({id,html,arr:arr.map(a=>[a[0],a[1],a[2],a[3]??1,a[4]??0,a[5]??1]),...opt});
+const emuL=(id,x0,y0,x1,y1,s,flip,bob,dur)=>Ly(id,'<use href="#emuS"/>',[[0,x0,y0,s],[dur,x1,y1,s]],{flip,bob});
+
+// 1 close-up on the emu's eye
+shot(2.5,'wheat',[[0,500,430,5],[2.5,490,430,6.4]],
+  [Ly('a',ART.emuF,[[0,540,1750,3.6,-2],[2.5,540,1750,3.6,2]])],
+  ['Western Australia,','1932.']);
+// 2 soldier and emu face off
+shot(2.5,'wheat',[[0,580,1000,1.2],[2.5,560,1000,1.32]],
+  [Ly('t',ART.tubbS,[[0,300,1720,3.4],[2.5,330,1720,3.4]]),
+   emuL('e',860,1640,800,1640,2.8,-1,null,2.5)],
+  ['A soldier.','A machine gun.','One emu.']);
+// 3 the flock
+const flock=[];
+for(let i=0;i<16;i++){const y=1250+((i*97)%470),s=.55+(y-1200)/520*1.1,x0=60+((i*181)%1000),fl=i%5==0?1:-1;
+  flock.push(emuL('f'+i,x0,y,x0-(fl<0?170:-110),y,s,fl,[6,2.5],3));}
+shot(3,'wheat',[[0,520,1180,1.1],[3,560,1180,1.25]],flock,['Around 20,000 emus.','Eating all the wheat.']);
+// 4 the farmer
+shot(2.5,'wheat',[[0,540,540,2.3],[2.5,540,520,2.7]],
+  [Ly('d',ART.dunnF,[[0,540,1750,3.6,-1],[2.5,540,1750,3.6,1]])],
+  ['The farmers','are veterans.','They ask for the army.']);
+// 5 the major
+shot(2.5,'road',[[0,540,540,2.3],[2.5,540,520,2.7]],
+  [Ly('m',ART.merF,[[0,540,1750,3.6,1],[2.5,540,1750,3.6,-1]])],
+  ['Major Meredith','arrives with','two machine guns.']);
+// 6 the truck
+shot(2.5,'road',[[0,420,1470,1.7],[2.5,640,1470,1.7]],
+  [Ly('dust',`<g fill="${C.cream}" opacity=".75" filter="url(#soft)"><ellipse cx="0" cy="0" rx="80" ry="50"/><ellipse cx="70" cy="-30" rx="70" ry="44"/><ellipse cx="-60" cy="30" rx="60" ry="40"/></g>`,[[0,160,1560,1,0,.9],[2.5,-120,1520,2.4,0,0]],{raw:true})],
+  ['Ten thousand rounds.','A simple plan.'],{shake:()=>6});
+// 7 open fire
+const fleeing=[0,1,2,3].map(i=>emuL('r'+i,520+i*110,1230+i*30,1250+i*80,1230+i*30,.55+i*.06,1,[10,3],2.5));
+shot(2.5,'wheat',[[0,560,1000,1.3],[2.5,540,1000,1.4]],
+  [...fleeing,Ly('t',ART.tubbS,[[0,330,1720,3.4]])],
+  ['November 2.','The gunners open fire!'],
+  {shake:(lt)=>lt>.2?14:0,fx:(lt,f,q)=>{q('flash').style.display=(lt>.2&&lt<2.3&&f%2==0)?'block':'none';}});
+// 8 the gun jams
+shot(2,'wheat',[[0,565,720,2.6],[2,560,720,3.0]],
+  [Ly('t',ART.tubbS,[[0,330,1720,3.4]]),
+   Ly('smoke',`<g fill="${C.cream}" stroke="${C.ink}" stroke-width="3" opacity=".9"><circle cx="0" cy="0" r="40"/><circle cx="46" cy="-22" r="30"/><circle cx="-34" cy="-26" r="26"/></g>`,[[0,760,700,.5,0,1],[2,730,520,2.4,0,0]],{raw:true})],
+  ['The gun jams.'],
+  {shake:(lt)=>lt<.5?12:0,fx:(lt,f,q)=>{q('flash').style.display=(lt<.35&&f%2==0)?'block':'none';}});
+// 9 scatter
+const dirs=[[-300,1500],[1400,1400],[-250,1700],[1350,1650],[-200,1300],[1300,1300],[540,1180],[-100,1850],[1200,1850]];
+const run=dirs.map((d,i)=>{const x0=400+i*35,y0=1450+(i%3)*40,fl=d[0]>x0?1:-1;return emuL('s'+i,x0,y0,d[0],d[1],.9+(d[1]-1300)/700,fl,[24,3],3);});
+shot(3,'wheat',[[0,540,1300,1.15],[3,540,1330,1.2]],run,['The emus split up.','Trucks can\'t keep up.'],{shake:()=>5});
+// 10 the major, worried
+shot(2.5,'dam',[[0,540,400,4.0],[2.5,540,400,4.5]],
+  [Ly('m',ART.merW,[[0,540,1750,3.6,-1],[2.5,540,1750,3.6,1]])],
+  ['Days pass.','Newspapers laugh.','The army withdraws.']);
+// 11 the report
+const TXT=(id,y,txt,size,col)=>Ly(id,`<text id="${id}" x="540" y="${y}" text-anchor="middle" font-family="'Alfa Slab One',Impact,sans-serif" font-size="${size}" fill="${col}" stroke="${C.ink}" stroke-width="${size/14}" paint-order="stroke" stroke-linejoin="round">${txt}</text>`,[[0,0,0,1]],{raw:true});
+shot(2.5,'dam',[[0,540,960,1],[2.5,540,960,1.05]],
+  [Ly('dim',`<rect width="1080" height="1920" fill="${C.ink}" opacity=".62"/>`,[[0,0,0,1]],{raw:true}),
+   TXT('n1',780,'0',230,C.gold),TXT('l1',880,'BULLETS FIRED',72,C.cream),
+   TXT('n2',1240,'0',230,C.coral),TXT('l2',1340,'EMUS CLAIMED',72,C.cream)],
+  ['His report:','986 emus.','Ten bullets per bird.'],
+  {fx:(lt,f,q)=>{
+    const c=(v,a,b)=>Math.round(v*Math.max(0,Math.min(1,(lt-a)/b)));
+    q('n1').textContent=c(9860,0,.9).toLocaleString('en-US');
+    q('n2').textContent=c(986,1,.9).toLocaleString('en-US');}});
+// 12 the emus never surrendered
+shot(2,'wheat',[[0,540,560,2.6],[2,540,520,3.0]],
+  [Ly('a',ART.emuF,[[0,540,1750,3.6,3],[2,540,1750,3.6,-3]])],
+  ['The emus','never surrendered.']);
+
+/* ================= RENDERER ================= */
+const root=document.getElementById('root'),subEl=document.getElementById('sub');
+let cur=-1,els=[];
+function mount(i){
+  const s=SH[i];
+  let h=`<g id="cam"><g transform="scale(4)">${BG[s.bg]}</g>`;
+  s.layers.forEach((l,k)=>{h+=`<g id="ly${k}">`+(l.raw?l.html:`<g class="boil"><g transform="translate(-120 -456)">${l.html}</g></g>`)+`</g>`;});
+  root.innerHTML=h+'</g>';
+  els=s.layers.map((l,k)=>document.getElementById('ly'+k));
+  cur=i;
+}
+const q=id=>document.getElementById(id);
+function render(f){
+  f=Math.max(0,Math.min(f,Math.round(TOT*FPS)-1));
+  const t=f/FPS;
+  let idx=SH.findIndex(s=>t<s.start+s.dur-1e-9);if(idx<0)idx=SH.length-1;
+  if(idx!==cur)mount(idx);
+  const s=SH[idx],lt=t-s.start;
+  let [cx,cy,sc]=kf(s.cam,lt,true);
+  const amp=s.shake?s.shake(lt):0;
+  const sx=amp*Math.sin(f*12.9898),sy=amp*Math.cos(f*78.233);
+  q('cam').setAttribute('transform',`translate(${540+sx} ${960+sy}) scale(${sc}) translate(${-cx} ${-cy})`);
+  s.layers.forEach((l,k)=>{
+    let [x,y,sca,r,o]=kf(l.arr,lt,false);
+    if(l.bob)y-=Math.abs(Math.sin(lt*l.bob[1]*Math.PI))*l.bob[0];
+    els[k].setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${(l.flip||1)*sca} ${sca})`);
+    els[k].setAttribute('opacity',o);
+  });
+  const fl=['url(#bA)','url(#bB)','url(#bC)'][f%3];
+  root.querySelectorAll('.boil').forEach(g=>g.setAttribute('filter',fl));
+  if(s.fx)s.fx(lt,f,q);
+  const n=s.subs.length,ci=Math.floor(lt/s.dur*n);
+  subEl.textContent=lt<s.dur-.08?s.subs[Math.min(ci,n-1)]:s.subs[n-1];
+}
+
+/* ================= SOUND (code only) ================= */
+function schedule(ctx,t0){
+  const out=ctx.createGain();out.gain.value=.8;out.connect(ctx.destination);
+  const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),nd=nb.getChannelData(0);
+  let sd=1;for(let i=0;i<nd.length;i++){sd=(sd*16807)%2147483647;nd[i]=sd/2147483647*2-1;}
+  const kick=(t,v=.9)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g);g.connect(out);o.start(t);o.stop(t+.3);};
+  const noise=(t,dur,type,fq,v)=>{const s=ctx.createBufferSource();s.buffer=nb;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=fq;const g=ctx.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+dur+.02);};
+  SH.forEach(s=>kick(t0+s.start,.85));
+  const g0=t0+SH[6].start;
+  for(let k=0;k<20;k++){const t=g0+.25+k*.105;noise(t,.12,'lowpass',2400,.55);kick(t,.35);}
+  const j=t0+SH[7].start;
+  noise(j+.45,.05,'highpass',3500,.5);noise(j+.7,.25,'bandpass',900,.4);kick(j+.45,.5);
+  const r=t0+SH[8].start;
+  for(let k=0;k<17;k++)kick(r+.1+k*.17,.22);
+  const e=t0+SH[10].start;
+  for(let k=0;k<12;k++)noise(e+k*.075+.1,.04,'highpass',2800,.18);
+  const z=t0+SH[11].start;
+  noise(z,1.6,'lowpass',500,.08);
+}
+
+/* ================= PLAYER ================= */
+const wrap=document.getElementById('wrap'),stage=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+render(0);
+const ui=document.getElementById('ui'),cd=document.getElementById('cd');
+let playing=false;
+function play(){
+  if(playing)return;playing=true;
+  ui.style.display='none';
+  const AC=window.AudioContext||window.webkitAudioContext;let ctx=null;
+  try{ctx=new AC();ctx.resume&&ctx.resume();}catch(e){}
+  let n=3;cd.style.display='flex';cd.textContent=n;render(0);
+  const iv=setInterval(()=>{n--;if(n>0){cd.textContent=n;}else{clearInterval(iv);cd.style.display='none';go(ctx);}},1000);
+}
+function go(ctx){
+  const start=performance.now()+120;
+  if(ctx){try{schedule(ctx,ctx.currentTime+.12);}catch(e){}}
+  let last=-1;
+  (function tick(){
+    const f=Math.floor((performance.now()-start)/1000*FPS);
+    if(f!==last&&f>=0){last=f;render(f);}
+    if(f<Math.round(TOT*FPS)-1)requestAnimationFrame(tick);else{render(Math.round(TOT*FPS)-1);playing=false;}
+  })();
+}
+document.getElementById('play').addEventListener('click',play);
+addEventListener('keydown',e=>{if(e.key==='r'&&!playing){ui.style.display='none';play();}});
+window.__render=render;window.__total=Math.round(TOT*FPS);
+window.__audio=async()=>{const sr=44100,ctx=new OfflineAudioContext(1,Math.ceil(sr*(TOT+.5)),sr);schedule(ctx,0);const b=await ctx.startRendering();const d=b.getChannelData(0);const i16=new Int16Array(d.length);for(let i=0;i<d.length;i++)i16[i]=Math.max(-1,Math.min(1,d[i]))*32767;let s='';const u=new Uint8Array(i16.buffer);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s);};
+window.__hideUI=()=>{ui.style.display='none';};
+
+</script>
+</body>
+</html>

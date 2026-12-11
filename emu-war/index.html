@@ -153,7 +153,7 @@ function hatFront(cx,o){
   }else{
     g.push(sh(`M${cx-26} 58C${cx-28} 34 ${cx-18} 22 ${cx} 22C${cx+18} 22 ${cx+28} 34 ${cx+26} 58Z`,o.hatCol,[cx-26,22,cx+26,58]));
     g.push(`<path d="M${cx-26.5} 48Q${cx} 42 ${cx+26.5} 48L${cx+26} 56Q${cx} 50 ${cx-26} 56Z" fill="${o.band}" stroke="${C.ink}" stroke-width="1.6"/>`);
-    g.push(sh(`M${cx-68} 62Q${cx} 42 ${cx+68} 62Q${cx+58} 75 ${cx} 69Q${cx-58} 75 ${cx-68} 62Z`,o.hatCol,[cx-68,42,cx+68,75]));
+    g.push(sh(`M${cx-68} 52Q${cx} 32 ${cx+68} 52Q${cx+58} 65 ${cx} 59Q${cx-58} 65 ${cx-68} 52Z`,o.hatCol,[cx-68,32,cx+68,65]));
   }
   return g.join('');
 }
