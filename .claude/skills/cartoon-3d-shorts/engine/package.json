@@ -1,0 +1,17 @@
+{
+  "name": "cartoon-3d-shorts-engine",
+  "version": "1.0.0",
+  "description": "Three.js renderer for 9:16 cartoon story shorts",
+  "main": "render.mjs",
+  "scripts": {
+    "render": "node render.mjs",
+    "demo": "node render.mjs ../examples/demo-steel-tree.json --out ../examples/demo.mp4"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "three": "^0.170.0"
+  },
+  "type": "module",
+  "private": true
+}

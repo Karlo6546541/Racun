@@ -1,0 +1,5 @@
+engine/sfx_cache/
+*_work/
+*.mp4
+!examples/demo.mp4
+__pycache__/
