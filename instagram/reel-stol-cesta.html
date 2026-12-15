@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="hr"><head><meta charset="utf-8"><style>
+@font-face{font-family:'UnboundedE';src:url('../eculab/fonts/Unbounded-latin-06f2e4.woff2') format('woff2');font-weight:200 900}
+@font-face{font-family:'GroteskE';src:url('../eculab/fonts/SpaceGrotesk-latin-ecea81.woff2') format('woff2');font-weight:300 700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{position:relative;font-family:'GroteskE',system-ui,sans-serif;color:#f5f5f7;-webkit-font-smoothing:antialiased}
+.abs{position:absolute;inset:0}
+#bench{width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+#carBg{width:1080px;height:1920px;object-fit:cover;filter:blur(38px) brightness(.55);transform:scale(1.15)}
+#car{position:absolute;left:0;width:1080px;top:0;height:810px;top:555px;object-fit:contain}
+#scan{left:0;right:0;height:4px;top:0;background:linear-gradient(90deg,transparent,#9ff3ff,transparent);box-shadow:0 0 36px 8px rgba(25,227,255,.6);opacity:0}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.92) 100%)}
+#sweep{left:-600px;width:500px;top:-200px;height:2600px;background:linear-gradient(90deg,transparent,rgba(190,250,255,.35),transparent);transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+.lbl{position:absolute;left:0;right:0;bottom:300px;text-align:center;opacity:0}
+.num{font-family:'UnboundedE',sans-serif;font-size:34px;font-weight:600;color:#19e3ff;letter-spacing:.08em;margin-bottom:26px}
+.h{font-family:'UnboundedE',sans-serif;font-weight:800;font-size:118px;line-height:.95;letter-spacing:-.04em}
+.grad{background:linear-gradient(100deg,#f5f5f7 0%,#9ff3ff 55%,#19e3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:46px;font-weight:500;color:#c7c7cc;margin-top:34px;letter-spacing:-.01em}
+#plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;background:#fff;color:#0b1f3a;font-family:'UnboundedE',sans-serif;font-weight:700;font-size:96px;padding:30px 70px;border-radius:18px;letter-spacing:-.02em;border:6px solid #0b1f3a}
+#cta{position:absolute;left:0;right:0;top:560px;text-align:center;opacity:0}
+#vig{background:radial-gradient(120% 85% at 50% 50%,transparent 55%,rgba(0,0,0,.75))}
+</style></head><body>
+<img id="bench" class="abs" src="img/bench.jpg">
+<img id="carBg" class="abs" src="img/car.jpg" style="opacity:0">
+<img id="car" src="img/car.jpg" style="opacity:0">
+<div id="shade" class="abs"></div>
+<div id="sweep" class="abs"></div>
+<div id="scan" class="abs"></div>
+<div id="vig" class="abs"></div>
+
+<div id="l1" class="lbl"><div class="num">01 / 03</div><div class="h grad">ČITANJE</div></div>
+<div id="l2" class="lbl"><div class="num">02 / 03</div><div class="h grad">ZAPIS</div></div>
+<div id="l3" class="lbl"><div class="num">03 / 03</div><div class="h grad">PROVJERA</div></div>
+
+<div id="l4" class="lbl" style="bottom:auto;top:250px"><div class="h grad" style="font-size:112px">Od stola<br>do ceste.</div></div>
+<div id="l5" class="lbl"><div class="h grad">Stage 1.</div><div class="sub">Original uvijek spremljen.</div></div>
+
+<div id="cta"><div class="sub" style="margin:0 0 0;font-size:52px;color:#f5f5f7">Provjeri koliko tvoj auto može dobiti.</div></div>
+<div id="plate">eculab.hr</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease=x=>x*x*(3-2*x);
+// fade in over a, hold, fade out over b (times in s)
+function win(t,a,b,c,d){return ease(clamp((t-a)/(b-a)))*(1-ease(clamp((t-c)/(d-c))))}
+function render(t){
+  // scene A: bench 0-6.5
+  const aBench=1-ease(clamp((t-6.2)/0.8));
+  $('bench').style.opacity=aBench;
+  $('bench').style.transform=`scale(${1.1-0.06*clamp(t/6.5)})`;
+  $('shade').style.opacity=aBench;
+  $('scan').style.opacity=aBench*(t>0.3&&t<5.8?0.9:0);
+  $('scan').style.top=(-20+ (1940*((t%2.2)/2.2)))+'px';
+  $('l1').style.opacity=win(t,0.4,0.9,1.9,2.3);
+  $('l2').style.opacity=win(t,2.3,2.8,3.8,4.2);
+  $('l3').style.opacity=win(t,4.2,4.7,6.0,6.5);
+  // scene B: car 6.4-14
+  const bCar=ease(clamp((t-6.4)/0.9))*(1-ease(clamp((t-14.2)/0.8)));
+  $('carBg').style.opacity=bCar;
+  $('car').style.opacity=bCar;
+  $('carBg').style.transform=`scale(${1.15+0.03*clamp((t-6.4)/8)})`;
+  $('car').style.transform=`scale(${1.0+0.05*clamp((t-6.4)/8)})`;
+  $('sweep').style.opacity=bCar*(t>7.6&&t<9.8?1:0);
+  $('sweep').style.left=(-600+ 2000*clamp((t-7.6)/2.2))+'px';
+  $('l4').style.opacity=win(t,7.2,7.8,9.9,10.5);
+  $('l5').style.opacity=win(t,10.4,11.0,13.6,14.2);
+  // scene C: CTA 14.2-18
+  $('cta').style.opacity=ease(clamp((t-14.6)/0.7))*(1-ease(clamp((t-18.5)/0.5)));
+  $('plate').style.opacity=ease(clamp((t-15.6)/0.6));
+  $('shade').style.opacity=Math.max(aBench,0.6);
+}
+render(0);
+</script></body></html>
