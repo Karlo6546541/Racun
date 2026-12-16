@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="hr"><head><meta charset="utf-8"><style>
+@font-face{font-family:'UnboundedE';src:url('../eculab/fonts/Unbounded-latin-06f2e4.woff2') format('woff2');font-weight:200 900}
+@font-face{font-family:'GroteskE';src:url('../eculab/fonts/SpaceGrotesk-latin-ecea81.woff2') format('woff2');font-weight:300 700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#f5f5f7}
+body{position:relative;font-family:'GroteskE',system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1400px}
+#drum{position:absolute;left:540px;top:960px;width:0;height:0;transform-style:preserve-3d}
+.it{position:absolute;left:-430px;top:-112px;width:860px;height:224px;backface-visibility:hidden}
+.cm{width:860px;height:224px;background:#1c1c1e;border-radius:34px;padding:34px 36px;display:flex;gap:26px;border:2px solid #2c2c2e;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.av{flex:0 0 96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#19e3ff,#7a5cff);display:grid;place-items:center;font-family:'UnboundedE',sans-serif;font-weight:700;font-size:40px;color:#000}
+.bd{flex:1;min-width:0}
+.hd{font-weight:700;font-size:38px;color:#f5f5f7;white-space:nowrap}
+.tx{font-size:34px;color:#e5e5ea;margin-top:10px;white-space:nowrap;overflow:hidden}
+.tg{color:#4cc9f0}
+.ft{font-size:27px;color:#86868b;margin-top:22px;display:flex;gap:28px}
+#band{position:absolute;left:40px;right:40px;top:880px;height:160px;border-radius:34px;border:3px solid #19e3ff;box-shadow:0 0 60px rgba(25,227,255,.45)}
+#fade1,#fade2{position:absolute;left:0;right:0;height:560px;pointer-events:none}
+#fade1{top:0;background:linear-gradient(180deg,#000 14%,rgba(0,0,0,0))}
+#fade2{bottom:0;background:linear-gradient(0deg,#000 14%,rgba(0,0,0,0))}
+#top{position:absolute;left:0;right:0;top:150px;text-align:center}
+.kick{font-family:'UnboundedE',sans-serif;font-weight:600;font-size:34px;letter-spacing:.12em;color:#19e3ff}
+.big{font-family:'UnboundedE',sans-serif;font-weight:800;font-size:112px;letter-spacing:-.04em;line-height:1;margin-top:26px}
+.grad{background:linear-gradient(100deg,#f5f5f7 0%,#9ff3ff 55%,#19e3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#win{position:absolute;left:0;right:0;top:1270px;text-align:center;opacity:0}
+#winName{font-family:'UnboundedE',sans-serif;font-weight:800;font-size:84px;letter-spacing:-.03em;color:#fff;margin-top:24px;word-break:break-all;padding:0 40px}
+#winSub{font-size:44px;color:#c7c7cc;margin-top:30px}
+#bot{position:absolute;left:0;right:0;bottom:170px;text-align:center;font-size:38px;color:#86868b}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="stage"><div id="drum"></div></div>
+<div id="fade1"></div><div id="fade2"></div><div id="band"></div>
+<div id="top"><div class="kick">NAGRADNA IGRA · STAGE 1</div><div class="big grad">Izvlačenje</div></div>
+<div id="win"><div class="kick">POBJEDNIK</div><div id="winName"></div><div id="winSub"></div></div>
+<div id="bot">77 unosa · 1 pobjednik · nasumično</div>
+<div id="flash"></div>
+<script>
+const D={"n": 77, "idx": 56, "masked": ["jo•••94", "lu•••05", "zi•••mt", "_k•••z_", "go•••ic", "di•••ar", "da•••07", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "ki•••dj", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "al•••on", "ko•••am", "ko•••am", "ko•••am", "ar•••88", "ar•••88", "mi•••ec", "su•••__", "su•••__", "su•••__", "su•••__", "su•••__", "su•••__", "no•••ic", "ko•••ia", "lo•••aa", "lo•••aa", "lo•••aa", "lo•••aa", "lo•••aa", "lo•••aa", "lo•••aa", "mi•••95", "mi•••95", "mi•••95", "mi•••95", "fi•••nc", "fi•••nc", "fi•••nc", "da•••ic", "da•••ic", "da•••ic", "an•••9_", "em•••73", "ma•••ic", "ma•••ic", "pr•••25", "da•••as", "po•••24", "ne•••ic", "fr•••07", "ca•••09", "bu•••iw", "bo•••.b", "an•••rk", "sv•••sa", "sa•••o_"], "mtag": ["an•••97", "lo•••aj", "ma•••la", "br•••k4", "la•••kk", "ka•••ii", "da•••ic", "da•••ar", "po•••ip", "my•••17", "st•••ic", "gr•••ir", "da•••07", "be•••ka", "st•••an", "be•••87", "14•••gt", "ko•••io", "go•••11", "pi•••ka", "jo•••ic", "ti•••ic", "hr•••59", "da•••ic", "re•••7_", "ss•••ic", "re•••ec", "ma•••93", "ba•••la", "ma•••ic", "mi•••ol", "ka•••ak", "ma•••16", "ve•••ak", "__•••__", "wh•••_0", "ec•••06", "iv•••32", "qu•••98", "mo•••ek", "aa•••aa", "mo•••28", "kc•••bi", "er•••s_", "ph•••cc", "ka•••ic", "ka•••ta", "sa•••ic", "le•••ic", "da•••ak", "__•••07", "mi•••95", "ni•••96", "lo•••aa", "le•••ic", "da•••se", "ne•••b3", "m.•••j4", "al•••23", "bo•••na", "ma•••sc", "ka•••ti", "be•••er", "na•••er", "va•••ic", "iv•••ak", "ma•••ka", "vi•••82", "pe•••72", "fi•••k1", "si•••ak", "si•••ak", "sv•••sa", "sa•••us", "i.•••ic", "ja•••23", "li•••07"], "winner": "filip.pavunc", "wtag": "nevenb3"};
+const N=D.n, STEP=360/N, T=10.0, R=2700;
+const drum=document.getElementById('drum');
+const items=D.masked.map((m,i)=>{
+  const d=document.createElement('div');d.className='it';
+  d.innerHTML=`<div class="cm"><div class="av">${m[0].toUpperCase()}</div><div class="bd"><div class="hd">@${m}</div><div class="tx">označio/la <span class="tg">@${D.mtag[i]}</span></div><div class="ft"><span>♡</span><span>Odgovori</span></div></div></div>`;
+  drum.appendChild(d);return d});
+const ease=x=>1-Math.pow(1-x,4);
+const clamp=v=>Math.max(0,Math.min(1,v));
+const base=(((-D.idx*STEP)%360)+360)%360;
+const Rtot=360*6+base;
+function render(t){
+  const off=Rtot*ease(clamp(t/T));
+  items.forEach((el,i)=>{
+    let a=i*STEP+off; a=((a%360)+540)%360-180;
+    const r=a*Math.PI/180, c=Math.cos(r);
+    const front=Math.max(0,1-Math.abs(a)/(STEP*1.5));
+    el.style.opacity=c<=0?0:Math.pow(c,2.5);
+    el.style.transform=`translateY(${-R*Math.sin(r)}px) translateZ(${R*c-R}px) rotateX(${-a}deg) scale(${0.86+0.14*front})`;
+  });
+  document.getElementById('win').style.opacity=clamp((t-T-0.1)/0.5);
+  document.getElementById('stage').style.opacity=1-0.9*clamp((t-T)/0.4);
+  document.getElementById('fade1').style.opacity=1-0.5*clamp((t-T)/0.4);
+  document.getElementById('top').style.opacity=1-clamp((t-T)/0.4);
+  document.getElementById('band').style.opacity=1-0.7*clamp((t-T)/0.4);
+  document.getElementById('winName').textContent='@'+D.winner;
+  document.getElementById('winSub').textContent='označio/la @'+D.wtag;
+  document.getElementById('flash').style.opacity=t>=T?Math.max(0,0.45*(1-(t-T)/0.25)):0;
+}
+render(0);
+</script></body></html>
