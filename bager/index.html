@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bager 220 – three.js</title>
+<meta name="claude:search" content="Interactive 3D hydraulic excavator built procedurally in three.js. Orbit the camera, run the automatic dig-and-dump cycle, drive the tracks, or move the swing, boom, arm and bucket with sliders. Realistic yellow digger with tracks, cab, hydraulic cylinders and soil piles; also called a bager, digger or backhoe.">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#dde4e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#15181b}
+  #app{position:fixed;inset:0}
+  .panel{position:fixed;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.08);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);padding:12px 14px}
+  #title{left:16px;top:16px}
+  #title h1{margin:0;font-size:18px;letter-spacing:.02em}
+  #title p{margin:2px 0 0;font-size:12px;opacity:.65}
+  #ctl{left:16px;bottom:16px;display:grid;grid-template-columns:auto 150px;gap:6px 10px;align-items:center;font-size:12px}
+  #ctl input[type=range]{width:150px;accent-color:#e0a000}
+  #bar{right:16px;top:16px;display:flex;gap:6px;flex-wrap:wrap;max-width:360px;justify-content:flex-end}
+  button{font:inherit;font-size:12px;border:1px solid rgba(0,0,0,.15);background:#fff;border-radius:9px;padding:7px 11px;cursor:pointer}
+  button:hover{background:#fff6d6} button.on{background:#ffb400;border-color:#c98f00;font-weight:600}
+  #hint{right:16px;bottom:16px;font-size:11px;opacity:.7;max-width:260px;text-align:right}
+  .hideui .panel{display:none}
+  @media(max-width:700px){#ctl{grid-template-columns:auto 110px}#ctl input[type=range]{width:110px}#hint{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="panel" id="title"><h1>Bager 220</h1><p>Hidraulični bager, 22 t · proceduralni three.js model</p></div>
+<div class="panel" id="bar">
+  <button id="btnAuto" class="on">Auto kopanje</button><button id="btnDrive">Vožnja</button><button id="btnLight">Svjetla</button>
+  <button data-view="iso">3/4</button><button data-view="side">Bok</button><button data-view="front">Naprijed</button><button data-view="cab">Kabina</button><button data-view="top">Odozgo</button>
+</div>
+<div class="panel" id="ctl">
+  <label>Zakret</label><input id="sw" type="range">
+  <label>Dizalica</label><input id="tb" type="range">
+  <label>Ruka</label><input id="ta" type="range">
+  <label>Žlica</label><input id="tk" type="range">
+</div>
+<div class="panel" id="hint">Povuci za rotaciju · kotačić za zoom · razmaknica: auto · H: sakrij sučelje</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
