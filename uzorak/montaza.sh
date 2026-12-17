@@ -8,11 +8,11 @@ FONT=${FONT:-/usr/share/fonts/opentype/inter/Inter-Medium.otf}
 dt() { # tekst, od, do, y
   echo "drawtext=fontfile='$FONT':text='$1':fontsize=48:fontcolor=white:shadowcolor=black@0.55:shadowx=2:shadowy=2:x=(w-text_w)/2:y=h*$4:enable='between(t,$2,$3)'"
 }
-VF="$(dt 'If you dig a hole' 0.1 1.3 0.74),$(dt 'in your driveway,' 1.3 2.5 0.74),$(dt 'the water pours in' 2.7 4.0 0.80),$(dt 'and your car' 4.0 5.3 0.80),$(dt 'lifts off.' 5.3 6.5 0.80),$(dt 'Next flood,' 6.6 7.8 0.80),$(dt 'your car stays dry.' 7.8 9.9 0.80)"
-# zvuk: rumor stroja (0-2.4), voda (2.6-10), zamah (whoosh) na prijelazima
-AF="anoisesrc=d=10:c=brown:a=0.5:r=44100,lowpass=f=220,volume='if(lt(t,2.4),1.0,0.0)':eval=frame[a1];\
-anoisesrc=d=10:c=pink:a=0.25:r=44100,highpass=f=300,lowpass=f=3500,volume='if(gt(t,2.6),0.5+0.3*sin(t*1.7),0)':eval=frame[a2];\
-anoisesrc=d=10:c=white:a=0.6:r=44100,highpass=f=600,lowpass=f=6000,volume='(between(t,2.2,2.7)+between(t,5.4,5.9)+between(t,7.7,8.2))*abs(sin((t-2.2)*3.14159/0.5))':eval=frame[a3];\
+VF="$(dt 'If you dig a hole' 0.1 1.4 0.74),$(dt 'in your driveway,' 1.85 3.1 0.80),$(dt 'the water pours in' 3.55 4.8 0.80),$(dt 'and your car lifts off.' 5.2 6.7 0.80),$(dt 'Next flood,' 7.15 8.5 0.80),$(dt 'your car stays dry.' 8.95 9.95 0.80)"
+WH="between(t,1.46,1.83)+between(t,3.2,3.54)+between(t,4.88,5.2)+between(t,6.8,7.13)+between(t,8.63,8.96)"
+AF="anoisesrc=d=10:c=brown:a=0.5:r=44100,lowpass=f=220,volume='if(lt(t,1.6),1.0,0.0)':eval=frame[a1];\
+anoisesrc=d=10:c=pink:a=0.25:r=44100,highpass=f=300,lowpass=f=3500,volume='if(gt(t,2.0),0.5+0.3*sin(t*1.7),0)':eval=frame[a2];\
+anoisesrc=d=10:c=white:a=0.6:r=44100,highpass=f=600,lowpass=f=6000,volume='($WH)*abs(sin(t*8.5))':eval=frame[a3];\
 [a1][a2][a3]amix=inputs=3:normalize=0,afade=t=in:d=0.2,afade=t=out:st=9.6:d=0.4,volume=0.8"
 ffmpeg -y -v error -framerate 24 -i "$FR/f%04d.png" -f lavfi -i "color=c=black:s=16x16:d=10" \
   -filter_complex "[0:v]${VF},format=yuv420p[v];${AF}[a]" -map "[v]" -map "[a]" -t 10 \

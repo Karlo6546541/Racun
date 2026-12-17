@@ -69,6 +69,7 @@ for o in list(bpy.data.objects):  # trava izvan prilaza
         if o.name[0] == 'L': o.scale.x = o.scale.x * 0.8; o.location.x = -9 + (o.scale.x)  # prije -9..-2.6
 box('travaL', -9, -3.4, -1.5, 14, -0.15, 0.02, M['grass']); box('travaR', 3.4, 9, -1.5, 14, -0.15, 0.02, M['grass'])
 # beton jama
+box('podloga', -120, 120, -120, 120, -5.6, -5.0, mat('stol', (0.55, 0.52, 0.47), 0.95))
 box('jamaDno', -2.6, 2.6, -1.5, 1.5, -1.95, -1.8, M['conc'])
 for n, a in (('zL', (-2.6, -2.5, -1.5, 1.5)), ('zR', (2.5, 2.6, -1.5, 1.5)), ('zB', (-2.6, 2.6, 1.4, 1.5))): box(n, a[0], a[1], a[2], a[3], -1.8, 0, M['conc'])
 # ---------- voda u jami
@@ -134,8 +135,8 @@ lip = (Kk[0] + rot((-.09, -.99), fk)[0], Kk[1] + rot((-.09, -.99), fk)[1])
 X = lip[0] * math.cos(sw) + .36 * math.sin(sw); Z = -lip[0] * math.sin(sw) + .36 * math.cos(sw)
 LIPW = Vector((X, -Z, lip[1]))
 bag.location = (-0.3 - LIPW.x, 0 - LIPW.y, 0.0); LIP = LIPW + bag.location
-bag.keyframe_insert('location', frame=1); bag.keyframe_insert('location', frame=57)
-bag.location = (bag.location.x + 300, bag.location.y, 0); bag.keyframe_insert('location', frame=58)
+bag.keyframe_insert('location', frame=1); bag.keyframe_insert('location', frame=43)
+bag.location = (bag.location.x + 300, bag.location.y, 0); bag.keyframe_insert('location', frame=44)
 for fc in bag.animation_data.action.layers[0].strips[0].channelbags[0].fcurves if hasattr(bag.animation_data.action, 'layers') else bag.animation_data.action.fcurves:
     for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 for o in sc.objects:
@@ -151,7 +152,7 @@ def anim(o, attr, idx, pts):
             vec = list(getattr(o, attr)); vec[idx] = v; setattr(o, attr, vec)
         o.keyframe_insert(attr, index=-1 if idx is None else idx, frame=f)
 def water_top(f):  # razina vode u jami
-    pts = [(1, -1.75), (55, -1.75), (95, -0.2), (170, 0.45), (240, 0.55)]
+    pts = [(1, -1.75), (46, -1.75), (95, -0.2), (170, 0.45), (240, 0.55)]
     for (f0, v0), (f1, v1) in zip(pts, pts[1:]):
         if f0 <= f <= f1: t = (f - f0) / (f1 - f0); t = t * t * (3 - 2 * t); return v0 + (v1 - v0) * t
     return pts[-1][1]
@@ -159,8 +160,8 @@ for f in range(1, 241, 4):
     lvl = water_top(f); h = max(lvl + 1.75, 0.01)
     pw.scale.z = h / 2; pw.location.z = -1.75 + h / 2; pw.keyframe_insert('scale', index=2, frame=f); pw.keyframe_insert('location', index=2, frame=f)
     deckg.location.z = max(0.0, lvl + 0.2); deckg.keyframe_insert('location', index=2, frame=f)
-    deckg.scale = (1, 1, 1) if f >= 57 else (0.001, 0.001, 0.001); deckg.keyframe_insert('scale', frame=f)
-    ft = 0.0 if f < 100 else (0.42 * min(1, (f - 100) / 110.0)); h2 = max(ft + 0.15, 0.001)
+    deckg.scale = (1, 1, 1) if f >= 45 else (0.001, 0.001, 0.001); deckg.keyframe_insert('scale', frame=f)
+    ft = 0.0 if f < 110 else (0.45 * min(1, (f - 110) / 100.0)); h2 = max(ft + 0.15, 0.001)
     fl.scale.z = h2 / 2; fl.location.z = -0.15 + h2 / 2; fl.keyframe_insert('scale', index=2, frame=f); fl.keyframe_insert('location', index=2, frame=f)
 
 for fc in deckg.animation_data.action.layers[0].strips[0].channelbags[0].fcurves if hasattr(deckg.animation_data.action, 'layers') else deckg.animation_data.action.fcurves:
@@ -178,27 +179,51 @@ sun.rotation_euler = (math.radians(48), math.radians(-12), math.radians(-25))
 cd = bpy.data.cameras.new('Kam'); cd.lens = 32; cam = bpy.data.objects.new('Kam', cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.dof.use_dof = True; cd.dof.aperture_fstop = 8
 tg = bpy.data.objects.new('Meta', None); sc.collection.objects.link(tg); cd.dof.focus_object = tg
+random.seed(7)
 c = cam.constraints.new('TRACK_TO'); c.target = tg; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
 L = LIP
-shots = [  # (frame, cam pos, target)
- (1,  (L.x - 3.6, L.y - 3.0, 0.9), (L.x, L.y, L.z + 0.3)),
- (54, (L.x + 0.2, L.y - 2.4, 1.5), (L.x - 0.3, L.y + 0.3, L.z)),
- (66, (-5.5, -9.0, 0.5), (-0.5, 0, -0.5)),
- (124, (3.0, -9.0, 0.7), (0.5, 0, -0.4)),
- (134, (6.5, -7.2, 1.6), (0, 0, 1.3)),
- (186, (4.2, -6.0, 1.9), (0, 0, 1.2)),
- (196, (0.5, -3.2, 7.0), (0, 0.2, 0.3)),
- (240, (-0.5, -1.8, 8.2), (0.1, 0.4, 0.4)),
-]
-def kf(f, p, t):
+import math as _m
+def V(*a): return tuple(a)
+def fcs(o):
+    act = o.animation_data.action
+    return act.layers[0].strips[0].channelbags[0].fcurves if hasattr(act, 'layers') else act.fcurves
+def kf(f, p, t, lens=None, fstop=None):
     cam.location = p; tg.location = t; cam.keyframe_insert('location', frame=f); tg.keyframe_insert('location', frame=f)
-for i, (f, p, t) in enumerate(shots): kf(f, p, t)
-# srednji ključevi zamaha (bočno, brzo)
-for (fa_, pa, ta_), (fb_, pb, tb_) in ((shots[1], shots[2]), (shots[3], shots[4]), (shots[5], shots[6])):
-    fm = (fa_ + fb_) // 2; mid = lambda a, b, k: tuple((a[j] + b[j]) / 2 + (k if j == 0 else 0) for j in range(3))
-    kf(fm, mid(pa, pb, -5), mid(ta_, tb_, 9))
-# žarišna točka prati metu
-for fc in (cam.animation_data.action.layers[0].strips[0].channelbags[0].fcurves if hasattr(cam.animation_data.action, 'layers') else cam.animation_data.action.fcurves): pass
+    if lens: cd.lens = lens; cd.keyframe_insert('lens', frame=f)
+    if fstop: cd.dof.aperture_fstop = fstop; cd.dof.keyframe_insert('aperture_fstop', frame=f)
+def whip(f0, f1, pa, ta, pb, tb, la, lb, swing):
+    """brz zamah: kamera i meta se tijekom prijelaza naglo ljuljaju u stranu (motion blur), meta brže od kamere"""
+    fm = (f0 + f1) // 2
+    mp = tuple((pa[i] + pb[i]) / 2 + swing[0][i] for i in range(3)); mt = tuple((ta[i] + tb[i]) / 2 + swing[1][i] for i in range(3))
+    kf(fm, mp, mt, lens=(la + lb) / 2 * 0.8)
+# kadrovi: (f0, f1, poz0, meta0, poz1, meta1, lens0, lens1, f/stop)
+S1 = (1, 36, V(L.x - 3.4, L.y - 1.8, 0.45), V(L.x, L.y, L.z + 0.25), V(L.x + 1.1, L.y - 2.7, 1.2), V(L.x - 0.2, L.y + 0.2, L.z), 26, 22, 5.6)
+S2 = (44, 78, V(-2.0, -10.0, 6.5), V(0, 0.5, 0.2), V(1.6, -5.2, 2.4), V(0, 0, 0.1), 30, 34, 8)
+S3 = (86, 118, V(3.4, -3.6, 0.55), V(1.5, -0.9, 0.55), V(2.2, -2.9, 0.95), V(1.4, -0.9, 0.6), 42, 50, 3.2)
+S4 = (126, 164, V(-5.5, -9.0, -0.2), V(-1.2, 0, -0.5), V(3.2, -9.0, 0.5), V(1.8, 0, -0.2), 36, 36, 8)
+S5 = (172, 208, V(6.8, -6.2, 1.5), V(0, 0, 1.2), V(-6.7, -4.7, 2.7), V(0, 0, 1.2), 32, 30, 8)
+S6 = (216, 240, V(-0.4, -4.6, 1.2), V(0, 0.2, 1.0), V(0.2, -2.0, 8.8), V(0, 0.3, 0.0), 30, 22, 8)
+for (f0, f1, p0, t0, p1, t1, l0, l1, fs) in (S1, S2, S3, S4, S5, S6):
+    kf(f0, p0, t0, l0, fs); kf(f1, p1, t1, l1, fs)
+# orbita oko auta u 5. kadru (luk kroz 3 srednje točke)
+for f, ang in ((181, 0.30), (190, 0.50), (199, 0.70)):
+    u = (f - 172) / 36.0; r = 8.2; th = _m.radians(40 - 95 * u)
+    kf(f, V(r * _m.sin(th) + 0.0, -r * _m.cos(th), 1.7 + 1.0 * u), V(0, 0, 1.2))
+# zamasi (whip pans) – naizmjenično lijevo/desno, gore/dolje
+whip(36, 44, S1[4], S1[5], S2[2], S2[3], 22, 30, (V(-6, 0, 1), V(8, 0, -2)))
+whip(78, 86, S2[4], S2[5], S3[2], S3[3], 34, 52, (V(5, 0, -1), V(-9, 0, 1)))
+whip(118, 126, S3[4], S3[5], S4[2], S4[3], 62, 36, (V(-5, 0, 2), V(8, 0, 0)))
+whip(164, 172, S4[4], S4[5], S5[2], S5[3], 36, 32, (V(6, 0, 0), V(-8, 0, 1.5)))
+whip(208, 216, S5[4], S5[5], S6[2], S6[3], 30, 30, (V(-4, 0, -2), V(6, 0, -1)))
+# kamera iz ruke: sitni šum na poziciji i meti
+for o, st in ((cam, 0.035), (tg, 0.05)):
+    for fc in fcs(o):
+        if fc.data_path == 'location':
+            m = fc.modifiers.new('NOISE'); m.scale = 7.0; m.strength = st; m.phase = random.random() * 10
+# lagani ulaz/izlaz tijekom zamaha (brzi sredina)
+for o in (cam, tg):
+    for fc in fcs(o):
+        for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'
 
 # ---------- render
 sc.render.engine = 'CYCLES'; sc.cycles.samples = SAMP; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
