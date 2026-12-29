@@ -75,6 +75,7 @@ void eye(inout Sf s,vec3 d,float side,vec3 skin){
  else if(b>0.){s.b=skin*vec3(.97,.90,.90);s.id+=.17;s.cr=0.;}
  else{vec3 gz=normalize(vec3(g.x*1.05,g.y*1.05,1.));float ps=ext(4).w,a=length(d.xy-gz.xy);
   s.b=vec3(.97,.97,.955);s.b*=1.-.22*smoothstep(.20,.0,-t);s.b=mix(s.b,vec3(.016,.012,.02),1.-aa(.185*ps,a));s.e+=s.b*.06;s.gl=0.;s.id+=.05;s.cr=0.;}
+ float cl=smoothstep(-.38,-.50,top+.0*tl);if(cl>0.&&d.z>0.){float yy=-.26+.36*x*x;s.b=mix(s.b,vec3(.11,.045,.055),cl*(1.-aa(.052,abs(d.y-yy)))*(1.-aa(.74,abs(x))));}
 }
 // mouth on the head: p = head coordinates, front only
 void mouth(inout Sf s,vec3 p,vec3 n){
