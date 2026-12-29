@@ -133,7 +133,7 @@ S = [
 # night 7
 ('l1',"Night seven. Everybody who's left comes at once.",.6),
 ('l2',"Through the roof. Through the floor. Through the window. One of them made an appointment.",.8),
-('l3',"Barry hears a noise. For the first time in seven nights, he opens one eye.",1.0),
+('l3',"Barry hears a noise. So he opens one eye. Only one.",1.0),
 ('l4',"The light's on, he says. And he claps.",.9),
 ('l5',"Now it's dark. And everybody thinks that everybody else is the guard.",.6),
 ('l6',"It goes on for a while.",3.0),
@@ -164,7 +164,7 @@ S = [
 ('n2',"The whole world wants to thank him. He can have anything. A house. A boat. A million dollars.",.6),
 ('n3',"Barry thinks about it. For a long time.",1.2),
 ('n4',"He'd like a new chair.",1.3),
-('n5',"But who sent the money back?",.9),
+('n5',"So who sent the money back?",.9),
 ('n6',"Well. Somebody was there every night. With a sandwich. Go back and look.",.9),
 ('n7',"On night six, she saw what was under the chair. She only had to guess the pin.",.6),
 ('n8',"One, two, three, four. It's always one, two, three, four.",.9),
