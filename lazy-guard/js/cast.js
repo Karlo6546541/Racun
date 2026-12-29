@@ -16,9 +16,9 @@ const topS = (g, s, col, f = 1.12, k = .9, lo = 0) => { const T = s.ells(s.torso
 const pants = (g, s, col, f = 1.1, k = .92) => { const t = s.torso[0]; g.set(col, 10).sdf((x, y, z) => sm(.04, s.caps(s.legs(f, k), .02)(x, y, z), E(x, y, z, [0, s.hipY + .02, .01], [t[1][0] * .93, .12, t[1][2] * .93])), [-.42, s.ank - .035, -.32], [.42, s.hipY + .2, .34], .020 * (s.q || 1), { sk: weights([...s.loB, s.upB[1]], .025) }) };
 const cap1 = (g, HM, S, col, k = .14, c = .05) => strands(g, HM, S, col, c, 4, k, [1.7, 2.2, 1.8]);
 // ---------------------------------------------------------------- DORIS: tiny, round, cannot be bothered
-const doris = () => ({
+const doris = (HR = '#f6f3fb', RL = 1, BR = '#b9b2c4') => ({
   hipY: .40, hipW: .078, spY: .50, chY: .63, shY: .79, shX: .118, nkY: .83, hdC: 1.055, hdZ: .045, nkZ: .02, hr: .225, ua: .155, fa: .145, rA: [.062, .057, .048], rL: [.07, .056, .05], ank: .06, hand: .80, neck: .06, gir: .2, hunch: .12, skin: '#f7cfae', bareLegs: '#d9a98a', armOut: .22, footX: 1,
-  head: { eye: { x: .345, y: .03, r: .34 }, brow: { col: '#b9b2c4', w: .17, t: .040, y: .60, z: .78 }, mouth: [0, -.50, .28, .25], blush: 1.3, lid: [.95, .80, .80] },
+  head: { eye: { x: .345, y: .03, r: .34 }, brow: { col: BR, w: .17, t: .040, y: .60, z: .78 }, mouth: [0, -.50, .28, .25], blush: 1.3, lid: [.95, .80, .80] },
   dress(g, s, R) {
     const pu = '#6b5bc9';
     top(g, s, pu, 7, 13, (x, y, z) => sm(.07, E(x, y, z, [0, .49, .012], [.205, .17, .180]), E(x, y, z, [0, .67, .0], [.150, .16, .125]), smax(C(x, y, z, [0, .44, .01], [0, .20, .01], .185, .215), .175 - y, .02)), [.32, .12, .3, .92], { sk: [...s.loB.filter(b => ![33, 36].includes(b[0])), ...s.upB.slice(0, 3)], k: .07, loc: p => [Math.atan2(p[0], p[2] + .001) * .22, p[1], 13] });
@@ -28,8 +28,8 @@ const doris = () => ({
   },
   look(g, s, HM) {
     const L = []; for (let i = 0; i < 15; i++) { const a = -2.55 + i * .3643; L.push([[Math.sin(a) * .88, .34 + .10 * Math.cos(a), -.10 - Math.cos(a) * -.62], .36]) } for (let i = 0; i < 9; i++) { const a = i * .698; L.push([[Math.sin(a) * .52, .84, -.08 + Math.cos(a) * .50], .38]) } for (const x of [-.75, -.35, .35, .75, 0]) L.push([[x, -.14, -.70 + .3 * Math.abs(x)], .36]); L.push([[0, 1.0, -.05], .42]); const Z = L.filter(([c]) => !(c[2] > .35 && c[1] < .55)); for (const x of [-.56, -.19, .19, .56]) Z.push([[x, .76 - .12 * Math.abs(x), .60 - .22 * Math.abs(x)], .24]);
-    g.set('#f6f3fb', 5).on(4).at(HM, q => q.sdf((x, y, z) => { let d = 9; for (const [c, r] of Z) d = smin(d, Math.hypot(x - c[0], y - c[1], z - c[2]) - r, .07); return d }, [-1.6, -.9, -1.6], [1.6, 1.75, 1.4], .05, { loc: () => [0, 0, 0] }));
-    const roll = (x, y, z, rz, ry, c) => g.at(HM.clone().multiply(mk(x, y, z, ry, 0, rz)), q => q.on(4).set(c, 12, 9).push(mk(0, -.30, 0)).lathe([[.0, 0], [.17, 0], [.185, .02], [.185, .58], [.17, .60], [0, .60]], 22).pop()); roll(0, 1.27, .22, Math.PI / 2, 0, '#ff5f9e'); roll(0, 1.40, -.22, Math.PI / 2, 0, '#ff5f9e'); roll(0, 1.18, -.64, Math.PI / 2, 0, '#ff5f9e');
+    g.set(HR, 5).on(4).at(HM, q => q.sdf((x, y, z) => { let d = 9; for (const [c, r] of Z) d = smin(d, Math.hypot(x - c[0], y - c[1], z - c[2]) - r, .07); return d }, [-1.6, -.9, -1.6], [1.6, 1.75, 1.4], .05, { loc: () => [0, 0, 0] }));
+    const roll = (x, y, z, rz, ry, c) => RL && g.at(HM.clone().multiply(mk(x, y, z, ry, 0, rz)), q => q.on(4).set(c, 12, 9).push(mk(0, -.30, 0)).lathe([[.0, 0], [.17, 0], [.185, .02], [.185, .58], [.17, .60], [0, .60]], 22).pop()); roll(0, 1.27, .22, Math.PI / 2, 0, '#ff5f9e'); roll(0, 1.40, -.22, Math.PI / 2, 0, '#ff5f9e'); roll(0, 1.18, -.64, Math.PI / 2, 0, '#ff5f9e');
     const fr = '#2b2140'; g.on(4); for (const o of [1, -1]) { round(g, HM, .405, .030, fr, 31, o * .40, .02, 1.0, o * .20, 1, 1); g.set(fr, 31).at(HM, q => q.tube([[o * .80, .06, .92], [o * 1.0, .04, .5], [o * 1.02, .0, .05]], .024, 8)) } g.set(fr, 31).at(HM, q => q.tube([[-.03, .06, 1.08], [0, .08, 1.09], [.03, .06, 1.08]], .026, 8)); g.on(0)
   }
 });
@@ -144,7 +144,7 @@ const farmer = () => ({ ...BB, q: 1.05, skin: '#eaa47c', torso: pear(1.05, 1.14)
 
 export const CAST = {
   barry: new Model('barry', barry, 12), tA: new Model('tA', thief(0), 40), tB: new Model('tB', thief(1), 30), tC: new Model('tC', thief(2), 40), tD: new Model('tD', thief(3), 30), ghost: new Model('ghost', ghost, 2), copA: new Model('copA', cop(0), 14), copB: new Model('copB', cop(1), 14), long: new Model('long', () => ({ ...thief(2)(), ua: .62, fa: .58 }), 1), hack: new Model('hack', hacker, 40), crook: new Model('crook', crook, 1), farmer: new Model('farmer', farmer, 1),
-  doris: new Model('doris', doris, 2), gerald: new Model('gerald', gerald, 3), chad: new Model('chad', chad, 2), bang: new Model('bang', bang, 2), bone: new Model('bone', bone, 2), flag: new Model('flag', flagman, 2), teen: new Model('teen', teen, 1), gran: new Model('gran', granny2, 1), shark: new Model('shark', shark, 2),
+  doris: new Model('doris', doris, 2), dorisY: new Model('dorisY', () => doris('#8a4520', 0, '#5a2a14'), 1), gerald: new Model('gerald', gerald, 3), chad: new Model('chad', chad, 2), bang: new Model('bang', bang, 2), bone: new Model('bone', bone, 2), flag: new Model('flag', flagman, 2), teen: new Model('teen', teen, 1), gran: new Model('gran', granny2, 1), shark: new Model('shark', shark, 2),
   dA: new Model('dA', wrap(driver({ look: (g, s, HM) => helmet(g, HM, [1, 1, 1], '#ffffff') })), 48),
   dB: new Model('dB', wrap(driver({ body: { torso: pear(1.18, 1.25), shX: .15 }, suit: { bw: .222 }, head: { brow: { col: '#4a2c18', w: .22, t: .06 } }, look: (g, s, HM) => { const S = []; for (let i = 0; i < 9; i++) { const a = -1.5 + i * .375, c = Math.cos(a); S.push([[Math.sin(a) * .86, -.46 - .12 * c, .10 + c * .70], [Math.sin(a) * .66, -.74 - .18 * c, .2 + c * .62], .22, .16]) } cap1(g, HM, S, '#6b4024', .12, .06); helmet(g, HM, [1, 1, 1], null) } })), 32),
   dC: new Model('dC', wrap(driver({ head: { blush: 1.2, brow: { col: '#5b2a1c' } }, look: (g, s, HM) => { cap1(g, HM, [[[0, .35, -.9], [0, .10, -1.35], .26, .30], [[0, .10, -1.35], [0, -.75, -1.45], .30, .12], [[.82, .3, .36], [.86, -.45, .32], .16, .09], [[-.82, .3, .36], [-.86, -.45, .32], .16, .09]], '#8a3a24', .06, .06); helmet(g, HM, [1, 1, 1], '#2b2b33') } })), 32),
