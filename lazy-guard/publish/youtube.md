@@ -58,7 +58,7 @@ What should Barry guard next? Write it in the comments. But quietly. He's asleep
 
 This is a cartoon, not financial advice. Never share your password, your PIN or your 12 words with anyone. Not even with Barry.
 
-#animation #bitcoin #storytime
+#animation #bitcoin #hackers #cartoon #heist #lootschool #crypto #cybersecurity #tech #finance #money #blockchain #phishing #funny #comedy #storytime #3danimation #animatedstory #learnontube #moneyexplained
 
 ## Pinned comment
 
