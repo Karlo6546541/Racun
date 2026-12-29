@@ -44,5 +44,5 @@ export default (shot, at) => {
   // the real one
   shot('f12', ['hall', { ...DAWN, dir: [-.28, .80, .52] }], C([-.9, 1.5, 5.4], [-.1, 1.22, 2.3], { q: [-.3, 1.5, 5.0], f: 46 }), (t, d) => { hall({ ch: false, dino: false }); line8((a, i) => { const k = ss(.55 + .06 * i, .85 + .06 * i, t); a.face('smile', 'oh', k); a.hand('R', [-.50, a.s.shY + .27 - .4 * k, .14], { f: [-.12, 1, .1], n: [0, 0, 1], cu: .05, w: 1 - k }); a.look(V(4.8, 1.6, -9), k); a.ry += .9 * k }, 2.3); masks() });
   shot('f13', ['hall', { ...DAWN, dir: [-.28, .80, .52] }], (t, d) => { const k = ss(0, d, t); return C([lerp(.6, 3.5, k), lerp(2.1, 1.75, k), lerp(-3.2, -7.1, k)], [4.95, lerp(1.7, 1.55, k), -10.4], { f: lerp(48, 38, k) }) }, (t) => { hall({ ch: false, dino: false, pillow: true }); dinoB(); gran(6.6, -8.6, -2.1, { face: 'soft' }).look(V(4.9, 1.6, -10.3)) });
-  shot('f14', ['hall', { ...DAWN, dir: [-.28, .80, .52] }], C([5.02, 1.72, -8.6], [4.95, 1.62, -10.3], { q: [5.0, 1.70, -8.95], f: 36 }), (t) => { hall({ ch: false, dino: false }); dinoB({ zs: .8 }) });
+  shot('f14', ['hall', { ...DAWN, dir: [-.28, .80, .52] }], C([5.02, 1.73, -8.6], [4.95, 1.65, -10.3], { q: [5.0, 1.72, -8.90], b: [4.95, 1.70, -10.3], f: 36 }), (t) => { hall({ ch: false, dino: false }); dinoB({ zs: .8 }) });
 };
