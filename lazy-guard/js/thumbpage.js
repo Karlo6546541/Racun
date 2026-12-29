@@ -1,0 +1,38 @@
+// thumbnail, second generation: one clear moment. The sleeper, the thief one inch above the stick, the other hackers only as eyes in the dark. frame(n) = variant n
+import { THREE, V, W, H, render, hideAll, GU, POST, clamp } from './engine.js'; import { useSet } from './sets.js'; import * as K from './kit2.js'; import { hang } from './b_a.js';
+const { F, C, M4, mul, put, hall, barry, NIGHT, act, pos, lamp, hash, txt, rope } = K, LG = [.40, .42, .42, .42], PI = Math.PI;
+const LOW = { ...NIGHT, dir: [-.45, .75, .55], sun: ['#7f90ff', .20], sky: ['#3438a0', .42], gnd: ['#2a2372', .40], rim: ['#7fa0ff', 1.0], fog: ['#0f1040', 3.6, .10], vig: .34, glow: .34, sat: 1.26, con: .30 };
+const P2 = p => { const q = p.clone().project(K.cam || F.cam0); return [(q.x * .5 + .5) * W, (.5 - q.y * .5) * H] };
+function scene(t, o) {
+  const bx = o.bx ?? -.57, bz = o.bz ?? 8.0, px = o.px ?? .52, pz = o.pz ?? 7.95, pt = o.pt ?? .62;
+  hall({ ch: false, stick: null, pillow: false, ropes: false, lamps: false });
+  const { a } = barry({ x: bx, y: o.by ?? 0, z: bz, ry: .20, legs: LG, roll: .05, zz: false }); a.face('sleep').mod({ op: .95, w: .66, bot: .32, sm: .5 }); a.noblink = 1; a.head(.12, .10, .20);
+  put('pedestal', M4(px, pt - .955, pz), 1); put('pillow', M4(px, pt, pz, .12, 1.25), 1);
+  const S = V(px, pt + .135, pz + .03); const UM = M4(S.x, S.y + (o.uy ?? .05), S.z, o.ur ?? -.34, o.us ?? 3.8, o.ux ?? .55); put('usb', UM, 1); K.paper('btc', .078, .046, 1200, (x, w, h) => { const G = '#ff9a1f', B = '#ffffff'; x.fillStyle = B; x.beginPath(); x.roundRect(0, 0, w, h, 70); x.fill(); x.fillStyle = G; x.beginPath(); x.roundRect(26, 26, w - 52, h - 52, 48); x.fill(); x.fillStyle = B; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.font = `${h * .74}px Impact`; const m = x.measureText('B'), H2 = m.actualBoundingBoxAscent, W2 = m.width, X = (w - W2) / 2, Y = h / 2 + H2 / 2; x.lineWidth = 16; x.strokeStyle = B; x.lineJoin = 'round'; x.strokeText('B', X, Y); x.fillText('B', X, Y); for (const q of [.24, .52]) for (const y of [Y - H2 - h * .115, Y - 6]) x.fillRect(X + W2 * q, y, W2 * .15, h * .115 + 6) }, mul(UM, M4(-.026, .0283, 0, 0, 1, -PI / 2)));
+
+  const h = hang(V(px + (o.hx ?? .10), pt + (o.hy ?? .80), pz - (o.hz ?? .72)), .0 + (o.hr ?? -.12), { face: 'fear', pitch: o.hp ?? -1.25, tilt: o.ht ?? -.18, arms: false, rope: false });
+  h.noblink = 1; h.tint = { ...h.tint, a: '#7446c8', b: '#17141f', c: '#d8642c', ...(o.tint || {}) }; h.mod({ top: 1.35, bot: -.2, tl: 0, by: o.br ?? -.16, ba: .40, op: .50, w: 1.12, sm: .10, te: 1.02, to: 0, ps: .72, bl: .9 }); h.look(V(bx + .3, 1.35, bz + .6), .55);
+  { const q = h.root ? pos(mul(h.root, M4(0, h.s.hipY + .02, 0))) : V(); rope(V(q.x, q.y + .12, q.z), V(q.x + .05, 8, q.z - .3), '#ffe9bd', 2.6) }
+  h.hand('L', V(S.x + .25, S.y + (o.hh ?? .17), S.z + .10), { world: 1, f: [-.35, -1, .25], n: [-.6, 0, -.6], cu: [.35, .5, .6, .4], st: 1.4 }).hand('R', V(S.x - .30, S.y + (o.hh ?? .17) + .03, S.z + .10), { world: 1, f: [.35, -1, .25], n: [.6, 0, -.6], cu: [.35, .5, .6, .4], st: 1.4 });
+  lamp(0, bx + .5, 1.9, bz + 1.5, 2.9, '#fff0d8', o.k0 ?? 1.95); lamp(1, S.x, S.y + .20, S.z + .35, 1.6, '#ffdc92', o.k1 ?? .42); lamp(2, px + .5, 1.7, pz + 1.3, 2.4, '#ffe8d0', o.k2 ?? .82); lamp(3, 0, 3.4, 4.0, 5.5, '#7f90ff', o.k3 ?? 1.35);
+  let i = 0; for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) { const x = (c - 4.5) * .80 + (r % 2 ? .4 : 0) + .14 * (hash(i + 3) - .5), z = 6.0 - r * .85 - .2 * hash(i + 9), q = K.thief(100 + i); i++; q.at(x, z, Math.atan2(-x, 9 - z) * .5, .16 * r); q.noblink = 1; q.face(['grin', 'fear', 'smug', 'oh', 'grin', 'shock'][i % 6]).look(V(S.x, S.y + .3, S.z)) }
+  return { S, a, h, UM };
+}
+// flat layer: words, Zs, sweat, light around the stick. numbers for 1280 x 720
+const INK = '#0b0814';
+const over = o => (x, w, h) => {
+  const u = h / 720; x.save(); x.scale(u, u); x.lineJoin = x.lineCap = 'round';
+  const T = (s, X, Y, S, c, lw, rot = 0) => { x.save(); x.translate(X, Y); x.rotate(rot); x.font = `${S}px Impact`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = lw; x.strokeStyle = INK; x.strokeText(s, 0, S * .035); if (o.g2 && c === 'g') { const g = x.createLinearGradient(0, -S * .5, 0, S * .5); g.addColorStop(0, '#fff27a'); g.addColorStop(.55, '#ffcf24'); g.addColorStop(1, '#ff9d12'); x.fillStyle = g } else x.fillStyle = c; x.fillText(s, 0, 0); x.restore() };
+  if (o.gl) { const [X, Y, R] = o.gl, g = x.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, 'rgba(255,205,70,.13)'); g.addColorStop(.45, 'rgba(255,180,50,.15)'); g.addColorStop(1, 'rgba(255,160,30,0)'); x.globalCompositeOperation = 'screen'; x.fillStyle = g; x.fillRect(0, 0, 1280, 720); x.globalCompositeOperation = 'source-over' }
+  for (const [X, Y, S, r] of o.z || []) T('Z', X, Y, S, '#ffffff', S * .22, r);
+  for (const [X, Y, s, r] of o.sw || []) { x.save(); x.translate(X, Y); x.rotate(r); x.scale(s, s); x.beginPath(); x.moveTo(0, -22); x.bezierCurveTo(5, -8, 13, 0, 13, 9); x.arc(0, 9, 13, 0, PI); x.bezierCurveTo(-13, 0, -5, -8, 0, -22); x.closePath(); x.lineWidth = 7; x.strokeStyle = INK; x.stroke(); x.fillStyle = '#7fd6ff'; x.fill(); x.beginPath(); x.ellipse(-4, 9, 3.4, 5.5, .3, 0, 7); x.fillStyle = '#fff'; x.fill(); x.restore() }
+  if (o.dr) { const [X, Y, L] = o.dr; x.beginPath(); x.moveTo(X - 4, Y + 4); x.bezierCurveTo(X - 5, Y + L * .5, X - 11, Y + L * .6, X - 11, Y + L * .8); x.arc(X, Y + L * .8, 11, PI, 0, true); x.bezierCurveTo(X + 11, Y + L * .6, X + 5, Y + L * .5, X + 4, Y + 4); x.arc(X, Y + 4, 4, 0, PI, true); x.closePath(); x.lineWidth = 6; x.strokeStyle = INK; x.stroke(); x.fillStyle = '#a9e4ff'; x.fill(); x.beginPath(); x.ellipse(X - 3, Y + L * .8, 3, 5, 0, 0, 7); x.fillStyle = '#fff'; x.fill() }
+  for (const [X, Y, R] of o.st || []) { x.beginPath(); for (let i = 0; i < 8; i++) { const a = i * PI / 4, k = i % 2 ? R * .22 : R; x[i ? 'lineTo' : 'moveTo'](X + Math.sin(a) * k, Y - Math.cos(a) * k) } x.closePath(); x.lineWidth = 8; x.strokeStyle = INK; x.stroke(); x.fillStyle = '#fffbe0'; x.fill() }
+  if (o.ar) for (const [c, W2] of [[INK, 36], ['#ffffff', 17]]) { x.strokeStyle = c; x.lineWidth = W2; const [a, b, d, e, f] = o.ar; x.beginPath(); x.moveTo(...a); x.quadraticCurveTo(...b, ...d); x.stroke(); x.beginPath(); x.moveTo(...e); x.lineTo(...d); x.lineTo(...f); x.stroke() }
+  for (const q of o.tx || []) T(...q); x.restore() };
+const Z3 = [[474, 214, 62, .16], [526, 148, 92, -.08], [602, 88, 120, .12]];
+const ST = [
+  { cam: C([.05, 1.42, 9.98], [.05, 1.13, 6.2], { f: 36 }), fn: t => scene(t, { bz: 7.95, hy: .80, hz: .60, hp: -1.18, ht: -.05, hr: -.22, hh: .22 }), over: over({ g2: 1, gl: [880, 590, 330], z: Z3, sw: [[1092, 250, 1.25, -.5], [1118, 318, .9, -.7], [700, 330, 1.0, .5]], st: [[1104, 516, 42]], dr: [313, 322, 58], tx: [['$1 BILLION', 322, 612, 158, 'g', 30, -.035]] }) },
+  { cam: C([.05, 1.42, 9.98], [.05, 1.13, 6.2], { f: 36 }), fn: t => scene(t, { bz: 7.95, hy: .80, hz: .60, hp: -1.18, ht: -.05, hr: -.12, hh: .22, tint: { a: '#e2392f' } }), over: over({ g2: 1, gl: [880, 590, 330], z: Z3, sw: [[1092, 250, 1.25, -.5], [700, 330, 1.0, .5]], st: [[1100, 520, 40]], tx: [['ASLEEP', 262, 618, 170, '#ffffff', 32, -.035]] }) }
+];
+window.frame = async n => { const s = ST[n % 10], T = 3.1; hideAll(); K.start(T, T); GU.T.value = T; const x = useSet('hall', { ...LOW, ...(s.L || {}) }); POST.white.value = POST.black.value = 0; POST.ex.value = 1; F.h = { x, s, at: () => 0, u: .5 }; K.shoot(s.cam, 0, 1); s.r = s.fn(T); K.end(); const e = F.cp, a = F.ca; render([[V(0, .9, 7.2), 3.2], [V(0, 1, 2), 14]]); K.base2(); n < 10 && s.over && s.over(K.ctx2, W, H, s.r); return K.OUT }; window.ready = 1;
