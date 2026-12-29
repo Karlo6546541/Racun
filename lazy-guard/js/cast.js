@@ -88,7 +88,7 @@ const bone = () => ({
   ...big({ shX: .25, rA: [.125, .108, .085], hand: 1.4, torso: [[[0, .78, .04], [.36, .30, .32]], [[0, 1.05, 0], [.32, .27, .25]]] }), skin: '#e59a70', bareArms: 1, hdC: 1.53, hr: .25,
   head: { brow: { col: '#a33a14', w: .24, t: .075, y: .48, arch: .02 }, mouth: [0, -.52, .30, .25], blush: 1 },
   dress(g, s, R) {
-    const T = s.ells(s.torso, .09), hole = (x, y, z, r) => r - Math.hypot(Math.abs(x) - s.shX - .055, y - s.shY + .01); top(g, s, '#f3efe4', 10, 1, (x, y, z) => smax(smax(T(x, y, z) - .004, .56 - y, .02), hole(x, y, z, .12), .02), [.5, .5, .42, 1.36], { loc: p => p, c: .023 });
+    const T = s.ells(s.torso, .09), hole = (x, y, z, r) => r - Math.hypot(Math.abs(x) - s.shX - .055, y - s.shY + .01); top(g, s, '#f3efe4', 10, 1, (x, y, z) => smax(smax(T(x, y, z) - .004, .56 - y, .02), hole(x, y, z, .12), .02), [.5, .5, .42, 1.36], { loc: p => p, c: .023, sk: s.upB.slice(0, 3) });
     top(g, s, '#2f2a3d', 10, 1, (x, y, z) => smax(smax(smax(T(x, y, z) - .030, .50 - y, .03), hole(x, y, z, .125), .02), z > 0 ? .11 + .04 * clamp((y - .9) * 3) - Math.abs(x) : -1, .015), [.5, .44, .42, 1.38], { loc: p => p, c: .022, sk: s.upB.slice(0, 3) });
     for (const o of [1, -1]) { const b = o > 0 ? 10 : 21; g.on(b).set('#2f2a3d', 9).at(R[b].clone().multiply(mk(0, .13, 0)), q => q.lathe([[.085, 0], [.105, .005], [.098, .085], [.08, .09]], 20)); for (let k = 0; k < 7; k++) g.set('#e3e6ee', 31).at(R[b].clone().multiply(mk(0, .175, 0, k * .9)).multiply(mk(0, 0, .098, 0, Math.PI / 2)), w => w.lathe([[.018, 0], [0, .045]], 8)) } g.on(0); pants(g, s, '#4d6596'); g.set('#ffc531', 31).at(mk(0, .60, .345, 0, .25), q => q.ball(.07, .055, .025, 18)); shoes(g, s, R, '#2a2533', 9, .092, .105, .26, { sole: '#6b6678' })
   },
