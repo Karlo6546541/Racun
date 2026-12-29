@@ -61,8 +61,13 @@ def env(x,at,re,hop=48):                              # rms follower with attack
 def up(e,n,hop=48): return np.interp(np.arange(n),np.arange(len(e))*hop+hop/2,e)
 def comp(x,thr=-22,ratio=2.6,at=4,re=90):
     m=x if x.ndim==1 else x.mean(1);e=20*np.log10(env(m,at,re)+1e-9);g=-np.maximum(0,e-thr)*(1-1/ratio);G=10**(up(g,len(m))/20);return x*(G if x.ndim==1 else G[:,None])
+def tpk(x,c=1<<20,o=64):                                # true peak: 4x oversampled maximum for every sample
+    p=np.zeros(len(x))
+    for a in range(0,len(x),c):
+        b=min(len(x),a+c);i=max(0,a-o);j=min(len(x),b+o);y=abs(resample_poly(x[i:j],4,1,axis=0)).max(1)[:(j-i)*4].reshape(-1,4).max(1);p[a:b]=y[a-i:a-i+b-a]
+    return np.maximum(p,np.r_[p[1:],0])
 def limit(x,thr):                                     # look-ahead limiter, slow part + fast part
-    p=abs(x).max(1);w=N(.004);g=np.minimum(1,thr/np.maximum(p,1e-9));g=minimum_filter1d(g,2*w+1);hop=48;n=len(g)//hop+1;gg=np.pad(g,(0,n*hop-len(g)),constant_values=1).reshape(n,hop).min(1);o=np.empty(n);v=1.;k=1-np.exp(-1/70)
+    p=np.maximum(abs(x).max(1),tpk(x));w=N(.004);g=np.minimum(1,thr/np.maximum(p,1e-9));g=minimum_filter1d(g,2*w+1);hop=48;n=len(g)//hop+1;gg=np.pad(g,(0,n*hop-len(g)),constant_values=1).reshape(n,hop).min(1);o=np.empty(n);v=1.;k=1-np.exp(-1/70)
     for i in range(n): v=gg[i] if gg[i]<v else v+(gg[i]-v)*k;o[i]=v
     s=np.interp(np.arange(len(g)),np.arange(n)*hop+hop/2,np.minimum.reduce([o,np.roll(o,-1),np.roll(o,1)]));g=np.minimum(g,s);g=uniform_filter1d(g,w);return x*g[:,None]
 def main():
@@ -102,8 +107,8 @@ def main():
     B['mu']*=(10**(-5*d/20))[:,None];B['fx']*=(10**(-2.5*d/20))[:,None];B['am']*=(10**(-2*d/20))[:,None]
     V=np.stack([v,v],1).astype('float32');Y=V+B['fx']+B['hero']+B['mu']+B['am']
     g=10**((-14-integ(Y))/20);Z=Y*g
-    for _ in range(3): Z=limit(Y*g,10**(-1.6/20));q=integ(Z);g*=10**((-14-q)/20)
-    Z=limit(Y*g,10**(-1.6/20));f=N(.02);Z[:N(.004)]*=np.linspace(0,1,N(.004))[:,None]
+    for _ in range(3): Z=limit(Y*g,10**(-1.3/20));q=integ(Z);g*=10**((-14-q)/20)
+    Z=limit(Y*g,10**(-1.3/20));f=N(.02);Z[:N(.004)]*=np.linspace(0,1,N(.004))[:,None]
     if T0==0 and T1==END: pass
     sf.write(out,Z,SR,subtype='PCM_16')
     if os.environ.get('STEMS'):
