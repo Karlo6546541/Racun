@@ -62,7 +62,7 @@ PS: Go back and count how many times you can spot his grandmother.
 
 ## Upload settings
 
-- Thumbnail: thumbnail.jpg (1280×720)
+- Thumbnail: thumbnail.jpg (1920×1080)
 - Captions: subtitles_en.srt (English)
 - Audience: "No, it's not made for kids"
 - Category: Film & Animation
