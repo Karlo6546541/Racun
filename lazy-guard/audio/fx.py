@@ -115,3 +115,42 @@ def drumroll(d=1.5): return fade(F.smp('drum_roll')[:N(d)],.05,.02)
 def cymb(): return F.play([(0,1.5,49,.8)],F.GM,0,128,1.5,.5,True)
 def churchb(k=60): return F.play([(0,2.0,k,.9)],F.GM,14,8,2.0)
 def talkgroup(n=6,d=1.5): return walla(d,n)
+_SZ=sf.read(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sneeze.flac'))[0]
+def sneezeA(k=0):                                     # 0 = ah, ah ... 1 = CHOO (burst + a real voice)
+    i=N(1.829)
+    if k==0: return fade(_SZ[:i],.01,.01)
+    b=fade(_SZ[i:],.0005,.03);v=vox('choo1',.8);v=v[np.where(abs(v)>.12*abs(v).max())[0][0]:];return sat(mix((b/abs(b).max(),0),(v/abs(v).max(),0,.5)),1.4)
+def crowdno(): return crowd([f'no{i}' for i in range(10)],.28)
+def clapB(k=0):                                       # one clap of two hands (tuned: heard as "Clapping")
+    p=OP['clap'];d=.22;y=np.zeros(N(d));n=int(p['n']);q=1+.05*((k%3)-1)
+    for i in range(n): L=.16;l=i==n-1;z=(tvf(white(L),(p['f1']*q,p['f1']*p['dr']*q),p['bw'],256)*p['a1']+tvf(white(L),(p['f2']*q,p['f2']*p['dr']*q),p['bw']*.8,256)*p['a2']+hp(white(L),3500)*p['a3'])*ex(L,p['tl'] if l else p['ts'],.0003);y=add(y,z,i*p['g']*(1+.15*((k+i)%3-1)),1 if l else p['pre'])
+    return hp(y,p['hp'])[:N(d+.05)]
+def lasers(d=3.0,off=0):
+    t=T(d);f=gl(d,(0,220),(d,40)) if off else np.full(N(d),220.);y=lp(harm(f,[1,.55,.5,.35,.3,.22,.2,.15,.12]),3200)*(.72+.28*np.sin(PI2*7*t))+.16*np.sin(ph(f*14+60*np.sin(PI2*3.1*t)))*(.5+.5*np.sin(PI2*11*t));return fade(y,.03,.08)
+def vanfan(d=1.4): return fade(bp(pink(d),160,900)+.30*harm(np.full(N(d),118.),[1,.5,.6,.3]),.15,.25)
+def crickN(n=4,g=.46): return mix(*[(st(crick(),(-1)**i*.5),i*g*float(R.uniform(.9,1.1)),R.uniform(.6,1)) for i in range(n)])
+def clothes(): return mix((rustle(.45,9),0),(whoosh(.3,900,2600,1200),.05,.6),(rustle(.35,6),.35,.8))
+def gallopcrowd(d=2.0): return mix((gallop(d),0),(st(patter(int(38*d),d)),0,.5),(st(boom(40,1.2)),0,.4))
+
+# ---------- room tones, 24 s loops ----------
+def _loop(x,f=1.5): n=N(f);u=np.linspace(0,1,n)[:,None];y=x[:-n].copy();y[:n]=y[:n]*np.sqrt(u)+x[-n:]*np.sqrt(1-u);return y
+def _pk2(d): return np.stack([pink(d),pink(d)],1)
+AL=25.5
+def _spr(y,f,n,g=(.3,1),pan=.9):                      # strew small sounds over the loop
+    for a in np.sort(R.uniform(0,AL-2,n)): y=add(y,st(f(),float(R.uniform(-pan,pan))),float(a),float(R.uniform(*g)))
+    return y[:N(AL)]
+def hallair(): y=lp(_pk2(AL),420)*.9+.12*bp(_pk2(AL),900,3000);y+=.18*np.sin(PI2*50*T(AL))[:,None]+.10*np.sin(PI2*100*T(AL))[:,None];return _loop(_spr(y,lambda:mix(*[(bubble(),float(a),.8) for a in np.sort(R.uniform(0,.5,int(R.integers(2,6))))])*.55,13))
+def crickets():
+    y=lp(_pk2(AL),500)*.5+.10*bp(_pk2(AL),1200,5000)
+    for p,g,q in ((-.7,.55,.62),(.6,.40,.71),(.1,.22,.55)):
+        a=float(R.uniform(0,.5));c=crick()*float(R.uniform(.9,1.1))
+        while a<AL-.5: y=add(y,st(c,p),a,g*float(R.uniform(.7,1)));a+=q*float(R.uniform(.92,1.08))*(1 if R.random()>.12 else 2.6)
+    return _loop(y[:N(AL)])
+def birds(): return _loop(_spr(lp(_pk2(AL),600)*.7+.10*bp(_pk2(AL),1200,4000),lambda:birdy()*.5,17,(.15,.9)))
+def officeair(): return _loop(bp(_pk2(AL),120,1500)+.10*np.sin(PI2*100*T(AL))[:,None])
+def vanair(): return _loop(_spr(bp(_pk2(AL),150,1100)+.25*harm(np.full(N(AL),119.),[1,.5,.5,.3])[:,None]*.5,lambda:beep(float(R.choice([660,880,1175,1480])),.05)*.25,40,(.2,.7)))
+def kitchenair(): t=T(AL);return _loop(lp(_pk2(AL),350)*.5+(.35*np.sin(PI2*50*t)+.30*np.sin(PI2*100*t)+.12*np.sin(PI2*150*t))[:,None])
+def beach():
+    a=surf(AL+.2)[:N(AL)];a=a/max(1e-9,a.std());return _loop(a+.10*lp(_pk2(AL),800))
+def spaceair(): return _loop(lp(_pk2(AL),180)+.12*bp(_pk2(AL),300,900))
+def labair(): return _loop(_spr(bp(_pk2(AL),100,900)*.7+.25*harm(np.full(N(AL),60.),[1,.6,.4,.5,.2])[:,None]*.6,lambda:mix(*[(click(2100,.02),i*.05,.6) for i in range(int(R.integers(2,7)))])*.5,20,(.2,.7)))

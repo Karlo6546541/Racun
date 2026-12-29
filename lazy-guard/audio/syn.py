@@ -41,7 +41,7 @@ def add(y, x, at, g=1.0):                                                       
     if y.ndim > 1 and x.ndim == 1: x = np.stack([x, x], 1) * .7071
     y[i:e] += g * x; return y
 def mix(*p):
-    y = np.zeros(1) if p[0][0].ndim == 1 else np.zeros((1, 2))
+    y = np.zeros(1) if all(q[0].ndim == 1 for q in p) else np.zeros((1, 2))
     for q in p: y = add(y, q[0], q[1] if len(q) > 1 else 0, q[2] if len(q) > 2 else 1)
     return y
 def st(x, pan=0.0):
