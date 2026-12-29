@@ -10,23 +10,28 @@ Other options:
 
 ## Description
 
-One stick worth a billion dollars. One guard who can't stay awake. 100 hackers, 7 nights, and a chair that wobbles.
+100 hackers. 7 nights. One stick worth a billion dollars. And the only man guarding it is asleep.
 
-Barry answered the wrong job ad. Now he's the only thing between the world's best hackers and $1,000,000,000 in Bitcoin. He has no idea what he's doing. It works anyway.
+Barry answered the wrong job ad. It said "must be good at sitting", so now he's the night guard at Mr. Bang's bank. On a red pillow in front of him lies a tiny stick with the key to $1,000,000,000 in Bitcoin. Every great thief in the world wants it: the best hacker alive, a master of disguise, forty bikers, and a Ghost that not even his own wife has ever seen.
 
-And somewhere between the shark, the wooden horse and the fish sticks, you'll find out how it all really works:
-• what Bitcoin actually is (it's not a coin)
-• what a bank does with your money
-• cold storage, and why you can't hack what isn't connected
-• phishing, Trojans and two-factor login
-• why nobody can guess a secret key
-• the 12 spare words
-• sunk cost, bubbles and crashes
-• what "not your keys, not your coins" means
+Barry has no training, no plan and a chair that wobbles. Somehow, it keeps working.
 
-One part of this story is true: in 1973, a British spy agency (GCHQ) worked out the math behind digital keys, and kept it secret until 1997. Look it up.
+It's a cartoon heist. But every joke in it hides a real piece of tech or money, explained so anybody can follow.
 
-What should Barry guard next? Write it in the comments. But quietly. He's asleep.
+WHAT YOU'LL LEARN
+
+₿ BITCOIN: It isn't a coin. It's a public list of who owns how much, and thousands of computers keep the same copy.
+🔑 PRIVATE KEYS: A key is just a very long number. Whoever has the number, has the money.
+🏦 BANKS: Your money isn't sitting in a big room. The bank lends it to somebody else.
+🧊 COLD STORAGE: You can't hack what isn't connected.
+🎣 PHISHING: They don't break in. They ask you to open the door.
+🐴 TROJANS: The free game that isn't a game.
+📱 TWO-FACTOR LOGIN: Why a good lock asks for two proofs, not one.
+🔢 GUESSING A KEY: Why every computer on Earth, guessing until the sun burns out, would still be at 0%.
+🪑 SUNK COST: Why it's so hard to stop once you've already paid.
+🎈 BUBBLES AND CRASHES: What happens when everybody climbs and nobody looks at the hook.
+📝 THE 12 WORDS: The spare key, and why you never show it to anybody.
+🤝 "NOT YOUR KEYS, NOT YOUR COINS": If somebody else has the key, you don't have money. You have a promise.
 
 CHAPTERS
 0:00 The laziest guard in the world
@@ -46,6 +51,11 @@ CHAPTERS
 8:37 Barry gets one wish
 8:53 Who sent the money back?
 
+ONE PART OF THIS STORY IS TRUE
+In 1973, a mathematician at the British spy agency GCHQ worked out the math behind digital keys. The agency kept it secret until 1997. His name is Clifford Cocks. Look him up.
+
+What should Barry guard next? Write it in the comments. But quietly. He's asleep.
+
 This is a cartoon, not financial advice. Never share your password, your PIN or your 12 words with anyone. Not even with Barry.
 
 #animation #bitcoin #storytime
@@ -53,12 +63,14 @@ This is a cartoon, not financial advice. Never share your password, your PIN or 
 ## Pinned comment
 
 What should Barry guard next? 😴
+
 🌙 The Moon
 🧊 My fridge
 📚 My homework
-Most liked answer gets a night shift.
 
-PS: Go back and count how many times you can spot his grandmother.
+The most liked answer gets a night shift.
+
+PS: His grandmother is in this video a lot more often than you think. Go back and count. Then write your number below 👇
 
 ## Upload settings
 
