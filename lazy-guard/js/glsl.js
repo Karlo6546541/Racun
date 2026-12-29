@@ -4,8 +4,9 @@ export const NOISE = /*glsl*/`
 uint h3(ivec3 p){uint n=uint(p.x)*0x8da6b343u^uint(p.y)*0xd8163841u^uint(p.z)*0xcb1ab31fu;n=(n^(n>>13))*0x5bd1e995u;n=(n^(n>>15))*0x27d4eb2du;return n^(n>>14);}
 float r3(ivec3 p){return float(h3(p)&65535u)/65535.;}
 vec3 v3(ivec3 p){uint n=h3(p);return vec3(float(n&1023u),float((n>>10)&1023u),float((n>>20)&1023u))/1023.;}
-float vn(vec3 p){vec3 fl=floor(p);ivec3 i=ivec3(fl);vec3 f=p-fl;f=f*f*(3.-2.*f);
- return mix(mix(mix(r3(i),r3(i+ivec3(1,0,0)),f.x),mix(r3(i+ivec3(0,1,0)),r3(i+ivec3(1,1,0)),f.x),f.y),mix(mix(r3(i+ivec3(0,0,1)),r3(i+ivec3(1,0,1)),f.x),mix(r3(i+ivec3(0,1,1)),r3(i+ivec3(1,1,1)),f.x),f.y),f.z);}
+float vn(vec3 p){vec3 fl=floor(p),f=p-fl;f=f*f*(3.-2.*f);const uvec3 K=uvec3(0x8da6b343u,0xd8163841u,0xcb1ab31fu);uvec3 a=uvec3(ivec3(fl))*K,b=a+K;   // 8 corners at once, shared products
+ uvec4 n=uvec4(a.x,b.x,a.x,b.x)^uvec4(a.y,a.y,b.y,b.y),m=n^b.z;n^=a.z;n=(n^(n>>13))*0x5bd1e995u;m=(m^(m>>13))*0x5bd1e995u;n=(n^(n>>15))*0x27d4eb2du;m=(m^(m>>15))*0x27d4eb2du;
+ vec4 q=mix(vec4(ivec4((n^(n>>14))&65535u)),vec4(ivec4((m^(m>>14))&65535u)),f.z);vec2 r=mix(q.xy,q.zw,f.y);return mix(r.x,r.y,f.x)*(1./65535.);}
 float fbm(vec3 p){return vn(p)*.55+vn(p*2.13+7.1)*.29+vn(p*4.31+3.7)*.16;}
 float fb2(vec3 p){return vn(p)*.65+vn(p*2.3+7.1)*.35;}
 vec2 vor2(vec2 p){vec2 fl=floor(p),f=p-fl;ivec2 i=ivec2(fl);float m=9.,m2=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y),q=v3(ivec3(i+ivec2(x,y),5)).xy;float d=length(o+q*.9-f);if(d<m){m2=m;m=d;}else if(d<m2)m2=d;}return vec2(m,m2-m);}

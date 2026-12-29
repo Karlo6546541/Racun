@@ -63,15 +63,25 @@ void main(){vec4 a=iv*vec4((gl_FragCoord.xy/sz)*2.-1.,1.,1.);vec3 d=normalize(a.
  float sa=acos(clamp(dot(d,L),-1.,1.));c+=sd*.55*exp(-sa*4.5)*step(.01,cp.w);c=mix(c,sd*1.9,(1.-smoothstep(.048*cp.w,.052*cp.w+.001,sa)));
  if(stars>0.&&h>0.){vec3 q=d*120.;vec3 r=v3(ivec3(floor(q)));float l=length(fract(q)-.5-(r-.5)*.5);c+=stars*step(.93,r.x)*smoothstep(.16,.05,l)*(.4+.6*r.y);}
  if(h>.015&&cp.x>0.){vec2 p=d.xz/(h+.16)*cp.y;p.x+=T*cp.z;float n=fbm(vec3(p*1.15,1.7)),n2=fbm(vec3(p*3.6+3.,4.)),e=n+.16*(n2-.5),th=1.-cp.x*.62;vec2 ls=normalize(L.xz+1e-4)*.13;float m=fbm(vec3((p+ls)*1.15,1.7))+.16*(fbm(vec3((p+ls)*3.6+3.,4.))-.5);float k=smoothstep(th,th+.018,e)*smoothstep(.015,.11,h);c=mix(c,mix(cl,cs,smoothstep(-.012,.03,m-e+.012)),k);}
- o0=vec4(c,0.);o1=vec4(0.,0.,1.,0.);o2=vec4(5e3,-50.,0.,1.);}`, { ...SKY, L: GU.L, T: GU.T, sz: U(new THREE.Vector2(W, H)) }, { mrt: true });
+ o0=vec4(c,0.);o1=vec4(0.,0.,1.,0.);o2=vec4(5e3,-50.,0.,1.);}`, { ...SKY, L: GU.L, T: GU.T, sz: U(new THREE.Vector2(W, H)) }, { mrt: true, depthTest: true, depthFunc: THREE.LessEqualDepth });   // drawn after the scene, only where nothing stands in front
 export const INKC = U(V(.012, .007, .014)), INKW = U(1);
-const mInk = pass(/*glsl*/`uniform sampler2D t0,t1,t2;uniform float w,kw;uniform vec3 ink;
-void main(){ivec2 p=ivec2(gl_FragCoord.xy),mx=textureSize(t0,0)-1;vec4 c=texelFetch(t0,p,0),n=texelFetch(t1,p,0),a=texelFetch(t2,p,0);float iz=1./a.x,E=0.;
+// which 4x4 tiles can hold a line at all (exact bound: second difference of 1/depth, id step, crease); the rest skips the 36 samples
+const TS = Math.max(4, Math.ceil(3 * KW)), TA = RT(Math.ceil(W / TS), Math.ceil(H / TS), { count: 4, type: FL, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), TB = RT(Math.ceil(W / TS), Math.ceil(H / TS), { type: THREE.UnsignedByteType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+const mTa = pass(`layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;layout(location=2) out vec4 o2;layout(location=3) out vec4 o3;uniform sampler2D t1,t2;
+void main(){ivec2 b=ivec2(gl_FragCoord.xy)*${TS},mx=textureSize(t2,0)-1;vec4 A=vec4(1e9,-1e9,1e9,-1e9);vec3 N0=vec3(9.),N1=vec3(-9.);float z=0.,m=1e9;vec2 I=vec2(1e9,-1e9);
+ for(int y=0;y<${TS};y++)for(int x=0;x<${TS};x++){ivec2 p=min(b+ivec2(x,y),mx);vec4 a=texelFetch(t2,p,0);vec3 n=texelFetch(t1,p,0).xyz;float iz=1./a.x,dx=1./texelFetch(t2,min(p+ivec2(1,0),mx),0).x-iz,dy=1./texelFetch(t2,min(p+ivec2(0,1),mx),0).x-iz;
+  A=vec4(min(A.x,dx),max(A.y,dx),min(A.z,dy),max(A.w,dy));m=min(m,iz);I=vec2(min(I.x,a.y),max(I.y,a.y));z=max(z,a.z);N0=min(N0,n);N1=max(N1,n);}
+ o0=A;o1=vec4(I,m,z);o2=vec4(N0,0.);o3=vec4(N1,0.);}`, { t1: null, t2: null }, { mrt: true });
+const mTb = pass(`uniform sampler2D t0,t1,t2,t3;void main(){ivec2 p=ivec2(gl_FragCoord.xy),mx=textureSize(t0,0)-1;if(p.x==0||p.y==0||p.x>=mx.x-1||p.y>=mx.y-1){o0=vec4(1.);return;}
+ vec4 A=vec4(1e9,-1e9,1e9,-1e9);vec3 N0=vec3(9.),N1=vec3(-9.);vec4 I=vec4(1e9,-1e9,1e9,0.);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ivec2 q=p+ivec2(x,y);vec4 a=texelFetch(t0,q,0),i=texelFetch(t1,q,0);A=vec4(min(A.x,a.x),max(A.y,a.y),min(A.z,a.z),max(A.w,a.w));I=vec4(min(I.x,i.x),max(I.y,i.y),min(I.z,i.z),max(I.w,i.w));N0=min(N0,texelFetch(t2,q,0).xyz);N1=max(N1,texelFetch(t3,q,0).xyz);}
+ vec3 d=N1-N0;bool e=${Math.ceil(3 * KW).toFixed(1)}*(A.y-A.x+A.w-A.z)>.0115*I.z||I.y-I.x>.039||(I.w>0.&&dot(d,d)*.5>.19);o0=vec4(e?1.:0.);}`, { t0: null, t1: null, t2: null, t3: null });
+const mInk = pass(/*glsl*/`uniform sampler2D t0,t1,t2,tm;uniform float w,kw;uniform vec3 ink;
+void main(){ivec2 p=ivec2(gl_FragCoord.xy),mx=textureSize(t0,0)-1;vec4 c=texelFetch(t0,p,0);if(texelFetch(tm,p/${TS},0).x<.5){o0=vec4(c.rgb*w,w);return;}vec4 n=texelFetch(t1,p,0),a=texelFetch(t2,p,0);float iz=1./a.x,E=0.;
  for(int i=0;i<12;i++){float an=float(i)*.52359878+.19;vec2 d=vec2(cos(an),sin(an));for(int j=1;j<=3;j++){float r=float(j)*kw;ivec2 o=ivec2(round(d*r));if(o==ivec2(0))continue;ivec2 q=clamp(p+o,ivec2(0),mx),q2=clamp(p-o,ivec2(0),mx);vec4 b=texelFetch(t2,q,0),m=texelFetch(t1,q,0);float iq=1./b.x,i2=1./texelFetch(t2,q2,0).x;
   float s=(iq+i2-2.*iz)/iz,R=m.w*1.9*kw;float si=smoothstep(.012,.026,s)*step(0.,iq-iz)*clamp(R-r+.5,0.,1.);E=max(E,si);
   float id=step(.04,abs(a.y-b.y))*clamp(min(n.w,m.w)*.95*kw-r+.5,0.,1.);E=max(E,id*step(abs(s),.03));
   float cr=min(a.z,b.z);if(cr>0.){float k=1.-dot(n.xyz,m.xyz);E=max(E,smoothstep(.2,.4,k)*clamp(min(n.w,m.w)*.85*cr*kw-r+.5,0.,1.)*step(abs(s),.03));}}}
- E*=1.-c.a;vec3 I=mix(ink,c.rgb*.55,clamp(a.w*1.5,0.,1.));o0=vec4(mix(c.rgb,I,E)*w,w);}`, { t0: null, t1: null, t2: null, w: 1, kw: KW, ink: INKC }, { transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor });
+ E*=1.-c.a;vec3 I=mix(ink,c.rgb*.55,clamp(a.w*1.5,0.,1.));o0=vec4(mix(c.rgb,I,E)*w,w);}`, { t0: null, t1: null, t2: null, tm: null, w: 1, kw: KW, ink: INKC }, { transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor });
 const mBr = pass('uniform sampler2D t0;void main(){vec2 u=gl_FragCoord.xy/vec2(textureSize(t0,0))*4.;vec3 c=texture(t0,u).rgb;o0=vec4(min(max(c-1.15,0.),6.),1.);}', { t0: null }), mBl = pass('uniform sampler2D t0;uniform vec2 d;void main(){vec2 u=gl_FragCoord.xy/vec2(textureSize(t0,0));vec3 c=vec3(0.);float w=0.;for(int i=-12;i<=12;i++){float k=exp(-.5*float(i*i)/36.);c+=texture(t0,u+d*float(i)).rgb*k;w+=k;}o0=vec4(c/w,1.);}', { t0: null, d: new THREE.Vector2() });
 export const POST = { vig: U(.22), glow: U(.6), sat: U(1.12), con: U(.20), tint: U(V(1, 1, 1)), white: U(0), black: U(0), ex: U(1) };
 const mFin = pass(/*glsl*/`uniform sampler2D t0,b1;uniform float vig,glow,sat,con,white,black,ex,sd;uniform vec3 tint;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -82,7 +92,7 @@ export function render(sh) {      // sh = [[centre, radius, up], [centre, radius
   bTex.needsUpdate = true; cam.clearViewOffset(); cam.updateProjectionMatrix(); GU.uSd.value.set(0, 0); shadows(sh); R.setRenderTarget(AC); R.setClearColor(0, 0); R.clear();
   for (let k = 0; k < NS; k++) {
     cam.setViewOffset(W, H, hal(k + 1, 2) - .5, hal(k + 1, 3) - .5, W, H); cam.updateProjectionMatrix(); GU.uSd.value.set((hal(k + 1, 5) - .5) * 2.4 / SMS, (hal(k + 1, 7) - .5) * 2.4 / SMS); SKY.iv.value.copy(cam.projectionMatrix).multiply(new THREE.Matrix4().extractRotation(cam.matrixWorldInverse)).invert();
-    R.setRenderTarget(GB); R.setClearColor(0, 0); R.clear(); run(mSky, GB); R.setRenderTarget(GB); R.render(scene, cam); run(mInk, AC, { t0: GB.textures[0], t1: GB.textures[1], t2: GB.textures[2], w: 1 / NS })
+    R.setRenderTarget(GB); R.setClearColor(0, 0); R.clear(); R.render(scene, cam); run(mSky, GB); run(mTa, TA, { t1: GB.textures[1], t2: GB.textures[2] }); run(mTb, TB, { t0: TA.textures[0], t1: TA.textures[1], t2: TA.textures[2], t3: TA.textures[3] }); run(mInk, AC, { t0: GB.textures[0], t1: GB.textures[1], t2: GB.textures[2], tm: TB.texture, w: 1 / NS })
   }
   run(mBr, B1[0], { t0: AC.texture }); for (const s of [1, 2.4]) { run(mBl, B1[1], { t0: B1[0].texture, d: new THREE.Vector2(4 * s / W, 0) }); run(mBl, B1[0], { t0: B1[1].texture, d: new THREE.Vector2(0, 4 * s / W * W / H) }) }
   run(mFin, null, { t0: AC.texture, b1: B1[0].texture, sd: GU.T.value % 7 })
