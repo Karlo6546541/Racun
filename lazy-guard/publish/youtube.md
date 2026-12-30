@@ -1,10 +1,13 @@
-# 100 Hackers vs. The World's Laziest Guard
+# Can The Laziest Man Alive Guard $1 BILLION?
 
 ## Title
 
-100 Hackers vs. The World's Laziest Guard
+Can The Laziest Man Alive Guard $1 BILLION?
 
 Other options:
+- What If The Laziest Man Alive Guarded $1 BILLION?
+- 🔥 This Guard Is SLEEPING On $1 BILLION!
+- 100 Hackers vs. The World's Laziest Guard (the first title)
 - He Guards $1 Billion. He's Always Asleep.
 - 100 Hackers Tried to Steal $1 Billion From a Sleeping Guard
 

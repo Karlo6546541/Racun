@@ -15,7 +15,7 @@ Alternatives:
 
 Barry has one job: guard a tiny stick worth ONE BILLION dollars. His chair wobbles. You can guess the rest.
 
-🎬 Full story: 100 Hackers vs. The World's Laziest Guard (tap the related video)
+🎬 Full story: Can The Laziest Man Alive Guard $1 BILLION? (tap the related video)
 
 #shorts #animation #crypto #bitcoin #heist
 
