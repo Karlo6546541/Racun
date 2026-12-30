@@ -10,7 +10,7 @@ const FC = [ // faces of the hacker
   { top: 1.60, bot: -.3, tl: 0, by: .26, ba: .45, w: .95, op: .62, sm: .25, te: 1.02, ps: .75, bl: .9 },
   { top: 1.60, bot: -.3, tl: 0, by: .30, ba: .40, w: .36, op: .34, sm: 0, te: 0, ps: .60, bl: .9 },
   { top: 1.30, bot: -.2, tl: -.25, by: .16, ba: .50, w: 1.05, op: .62, sm: -.6, te: 1.02, ps: .85, bl: .9 },
-  { top: 1.60, bot: -.3, tl: 0, by: .02, ba: .55, w: 1.15, op: .70, sm: -.3, te: 1.02, ps: .68, bl: .9 }
+  { top: 1.60, bot: -.3, tl: 0, by: .02, ba: .55, w: 1.22, op: .92, sm: -.35, te: 2, ps: .68, bl: .9 }
 ];
 function leads(o = {}) {
   const { a } = barry({ x: -.52, y: 0, z: 0, ry: .22, legs: LG, roll: .03, zz: false }); a.face('sleep').mod({ op: .95, w: .72, bot: .32, sm: .5 }); a.noblink = 1; a.head(.06, .10, .16);

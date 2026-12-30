@@ -74,7 +74,7 @@ PS: His grandmother is in this video a lot more often than you think. Go back an
 
 ## Upload settings
 
-- Thumbnail: thumbnail.jpg (1920×1080)
+- Thumbnail: thumbnail.jpg = "1 JOB." (1920×1080); spares: thumbnail_B.jpg = "100 HACKERS / 1 NAP.", thumbnail_C.jpg = "don't wake him."
 - Captions: subtitles_en.srt (English)
 - Audience: "No, it's not made for kids"
 - Category: Film & Animation

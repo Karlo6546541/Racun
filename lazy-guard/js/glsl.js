@@ -86,6 +86,7 @@ void mouth(inout Sf s,vec3 p,vec3 n){
   if(B.z<.03){float e=abs(q.y-ln)-mix(.050,.018,smoothstep(.5,1.,abs(x)));float m=(1.-aa(0.,e))*step(abs(x),1.);float cx=abs(abs(x)-1.02),dm=length(vec2((abs(x)-1.03)*w,(q.y-ln)*.6))-.075;m=max(m,(1.-aa(0.,dm))*step(.2,abs(B.y))*.9);s.b=mix(s.b,vec3(.10,.035,.045),m);}
   else{float o=sqrt(max(1.-x*x,0.)),up=ln+B.z*(.20-.10*B.y)*o,dn=ln-B.z*(.80+.12*B.y)*o;float in_=min(up-q.y,q.y-dn);
    if(abs(x)<1.&&in_>-.09){vec3 c=vec3(.16,.030,.045);float th=C.x*min(.30,B.z*.42);c=mix(c,vec3(.93,.90,.82),aa(0.,q.y-(up-th))*step(.01,C.x));if(C.x>1.01)c=mix(c,vec3(.93,.90,.82),aa(0.,(dn+th*.8)-q.y));
+    if(C.x>1.9){c=vec3(.97,.95,.90);c=mix(c,vec3(.45,.30,.34),1.-aa(.016,abs(fract(x*3.2)-.5)/3.2*w));c=mix(c,vec3(.30,.14,.18),1.-aa(.020,abs(q.y-(up+dn)*.5)));}   // teeth 2 = clenched: two rows, a line between all teeth
     float tg=length(vec2(x*w*.9,(q.y-dn)*1.1-B.z*.05))-.42*w;c=mix(c,vec3(.80,.22,.25),(1.-aa(0.,tg))*C.y*step(q.y,up-th));
     s.b=mix(vec3(.07,.02,.03),c,aa(0.,in_));s.b=mix(s.b,s.b,1.);s.e+=s.b*.12;s.cr=0.;}}}
  }
