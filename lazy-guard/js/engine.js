@@ -1,7 +1,7 @@
 // engine.js: renderer, G-buffer, ink lines, 2 shadow levels, sky, bloom + grade. y is up, metres, everything in three.js
 import * as THREE from 'three'; import { PRE, NOISE, VS, FSH, FACE, SKINPAT, SETPAT, LIGHT } from './glsl.js';
 export { THREE }; const Q = new URLSearchParams(location.search);
-export const W = +(Q.get('w') || 1920), H = +(Q.get('h') || Math.round(W * 9 / 16)), NS = +(Q.get('s') || 6), SMS = +(Q.get('sm') || 4096), KW = Math.max(W, H) / 1920;   // h: other picture formats (upright Short)
+export const W = +(Q.get('w') || 1920), H = +(Q.get('h') || Math.round(W * 9 / 16)), NS = +(Q.get('s') || 6), SMS = +(Q.get('sm') || 4096), KW = Math.max(W, H) / 1920 * +(Q.get('ink') || 1);   // h: other picture formats (upright Short), ink: thicker lines (thumbnail)
 export const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
 export const R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 R.setPixelRatio(1); R.setSize(W, H, false); R.autoClear = false; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.sortObjects = false; R.info.autoReset = false;

@@ -77,7 +77,8 @@ PS: His grandmother is in this video a lot more often than you think. Go back an
 
 ## Upload settings
 
-- Thumbnail: thumbnail.jpg = "1 JOB." (1920×1080); spares: thumbnail_B.jpg = "100 HACKERS / 1 NAP.", thumbnail_C.jpg = "don't wake him."
+- Thumbnail: thumbnail.jpg = "100 HACKERS / 1 NAP." (1920×1080, made by thumb5.py: Barry asleep between two masked thieves, the crowd and the vault behind); second one for an A/B test: thumbnail_1job.jpg = "1 JOB."; older: thumbnail_B.jpg, thumbnail_C.jpg = "don't wake him."
+- Rules the thumbnail follows: one idea, three big faces with three different feelings (more people only as a background), one of them looks straight at the viewer, 4 words that do not repeat the title, light text with a thick dark outline, nothing important in the bottom right corner (video length), readable at 120 px. Sources: eden.so/blog/what-makes-a-good-youtube-thumbnail, about.netflix.com/en/news/the-power-of-a-picture, support.google.com/youtube/answer/12340300, vidiq.com/blog/post/youtube-thumbnail-design-tips
 - Captions: subtitles_en.srt (English)
 - Audience: "No, it's not made for kids"
 - Category: Film & Animation

@@ -1,0 +1,32 @@
+// thumbnail, fifth generation: the guard asleep in the middle of the hackers, in the real bank hall of the film. frame 0 = whole picture, 10 / 11 = only the three in front, 20 / 21 = everybody (on black / on white). P = settings (env JS='window.P={..}')
+import { THREE, V, W, H, render, hideAll, GU, POST } from './engine.js'; import { light, useSet } from './sets.js'; import * as K from './kit2.js'; import { LIT } from './kit2.js';
+const { F, C, M4, mul, put, act, pos, lamp, hash, thief, hk, bk } = K, PI = Math.PI, LG = [.42, .42, .42, .42];
+const D0 = { cam: [0, 1.60, 1.70], at: [0, 1.47, -1.2], f: 38, by: .10, bz: -.55, crowd: 1, sun: ['#fff2e0', 1.0], sky: ['#7fb0ff', .80], gnd: ['#3f5fb0', .60], rim: ['#ffd98a', 2.2], dir: [-.40, .72, .57], set: 'NIGHT', glow: .35, fog: ['#2f4fb0', 9, .03], lamps: [[0, 1.25, .75, 2.2, '#ffc640', .55], [0, 3.0, -10.6, 6.5, '#ffab1f', 3.2], [-1.4, 1.75, 1.3, 2.4, '#ffe9c8', .85], [1.5, 1.9, 1.3, 2.4, '#ffe9c8', .40]], sleep: { op: .62, w: .52, bot: .32, sm: .25 }, sy: .90, sz: .44, ss: 4.4, sr: .20, lean: .10, hd: [.05, .13, .24], duo: 1, ma: 'tA', mb: 'tC', shh: 1, cy: .06, ae: [.22, -.10], be: [0, .20], la: [-.41, .06, .15], rb: [.40, .20, .14], fa: [.93, -.25, .10], na: [0, -.25, -.97], fb: [-.93, -.25, .10], nb: [0, -.25, -.97], cu: .30, up: .15, lookB: 1, ra: [-.33, .10, .22], ah: [0, 0], bh: [0, 0], A: [-.74, .22, -.32, .30, .20], B: [.76, .20, -.32, -.34, .16] };
+// the three in front get a light of their own: softer, no golden edge on the masks
+const LEAD = { rim: ['#ffd98a', .35], sun: ['#ffeacc', .72], sky: ['#8fb4ff', .74], gnd: ['#6a5fb0', .56], lamps: [[0, 1.25, .75, 2.4, '#ffb83a', .80], [0, 3.0, -10.6, 6.5, '#ffab1f', 3.2], [-1.6, 1.9, 1.2, 2.2, '#ffd9a8', .52], [1.7, 1.9, 1.2, 2.2, '#ffd9a8', .15]] };
+const usb = M => { put('usb', M, 1); K.screen('btc5', .078, .046, 1600, (x, w, h) => { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(0, 0, w, h, 90); x.fill(); const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffb02e'); g.addColorStop(1, '#ff8a00'); x.fillStyle = g; x.beginPath(); x.roundRect(34, 34, w - 68, h - 68, 64); x.fill(); x.fillStyle = '#fff'; x.strokeStyle = '#5a1e00'; x.lineWidth = 96; x.lineJoin = 'round'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800px Impact'; x.strokeText('$1B', w / 2, h * .56); x.fillText('$1B', w / 2, h * .56) }, mul(M, M4(-.0205, .0315, 0, 0, 1, -PI / 2)), .92) };
+const EVIL = [{ top: .50, bot: .22, by: -.13, ba: -.36, w: 1.05, sm: .95, op: .46, te: 1.02 }, { top: .42, bot: .16, by: -.13, ba: -.42, w: .80, sm: -.7, op: 0 }, { top: .55, bot: .25, by: -.10, ba: -.34, w: .98, sm: .95, op: 0 }, { top: .62, bot: .10, by: -.12, ba: -.44, w: .95, sm: -.5, op: .60, te: 1.02 }, { top: .50, bot: .22, by: -.13, ba: -.40, w: 1.05, sm: .9, op: .62, te: 1.02 }];
+const PANIC = { top: 1.60, bot: -.3, tl: 0, by: .02, ba: .55, w: 1.22, op: .92, sm: -.35, te: 2, ps: .68, bl: .9 };
+window.frame = async n => {
+  const T0 = 3.1, P = { ...D0, ...(n > 9 && n < 20 ? LEAD : {}), ...(window.P || {}) }; hideAll(); K.start(T0, T0); GU.T.value = T0; POST.white.value = POST.black.value = 0; POST.ex.value = 1; F.h = { x: {}, s: {}, at: () => 0, u: .5 };
+  F.h.x = useSet('hall', { ...K[P.set], dir: P.dir, sun: P.sun, sky: P.sky, gnd: P.gnd, rim: P.rim, fog: P.fog, vig: .12, glow: P.glow, sat: 1.18, con: .26, ...(P.L || {}) });
+ K.shoot(C(P.cam, P.at, { f: P.f }), 0, 1);
+  const G = V(0, P.by + P.sy, P.bz + P.sz);                                 // the stick
+  P.lamps.forEach((q, i) => lamp(i, ...q));
+  { const { a } = K.barry({ x: 0, y: P.by, z: P.bz, ry: 0, legs: LG, zz: false }); a.face('sleep').mod(P.sleep); a.noblink = 1; a.lean = P.lean; a.head(P.hd[0], P.hd[1], P.hd[2]);
+    usb(M4(G.x, G.y, G.z, .06, P.ss, 1.10, P.sr));
+    a.hand('R', V(-.27, G.y - .02, G.z + .05), { world: 1, f: [1, .30, .10], n: [0, .2, -.97], cu: .50, st: 1.6 }).hand('L', V(.23, G.y + .15, G.z + .12), { world: 1, f: [-1, -.05, .10], n: [0, -.25, -.97], cu: .45, st: 1.7 }) }
+  const eye = V(0, G.y, G.z), head = V(0, P.by + 1.52, P.bz + .1), reachTo = (q, k, T, o = {}) => { const s = q.s, S = V((k === 'L' ? 1 : -1) * s.shX, s.shY - .02, 0).applyMatrix4(K.rootOf(q)), d = T.clone().sub(S).normalize(); return q.hand(k, T, { world: 1, f: o.f || [d.x, d.y + (o.fu ?? .1), d.z], n: o.n || [0, -1, .1], cu: o.cu ?? .30, st: o.st || 2 }) };
+  // the two big ones: greedy on the left, scared to death on the right
+  if (P.duo) {
+    const A = thief(3, P.ma); A.tint = { skin: '#f0b48c', a: '#7a3550', b: '#23202c', c: '#3a2620' }; A.at(P.A[0], P.A[2], P.A[3], P.A[1]); A.face(EVIL[4]).mod({ top: .75, bot: .10, w: 1.15, op: .70 }); A.noblink = 1; A.lean = P.A[4]; A.look(eye, .55); A.head(P.ah[0], P.ah[1], -.10); A.eyes(...P.ae);
+    reachTo(A, 'L', V(...P.la).add(G), { f: P.fa, n: P.na, cu: P.cu }); A.hand('R', [P.ra[0], A.s.shY + P.ra[1], P.ra[2]], { f: [.30, .85, .40], n: [.35, -.45, .8], cu: .58 });
+    const B = thief(8, P.mb); B.tint = { skin: '#f7cfae', a: '#2d5f7e', b: '#23202c', c: '#b8502a' }; B.at(P.B[0], P.B[2], P.B[3], P.B[1]); B.face('fear').mod({ ...PANIC, ps: .8 }); B.noblink = 1; B.lean = P.B[4]; if (P.lookB) { B.look(V(...P.cam), .8); B.eyes(...P.be) } else { B.look(head, .45); B.head(P.bh[0], P.bh[1], .12); B.eyes(...P.be) }
+    reachTo(B, 'R', V(...P.rb).add(G), { f: P.fb, n: P.nb, cu: P.cu }); if (P.shh) K.shh(B, 'L') }
+  if (P.crowd && (n < 10 || n > 19)) {
+    let i = 0; const R = [[-1.35, [-1.35, -.62, .62, 1.35]], [-2.0, [-2.0, -1.3, -.66, .66, 1.3, 2.0]], [-2.7, [-2.6, -1.95, -1.3, -.70, .70, 1.3, 1.95, 2.6]], [-3.5, [-3.3, -2.6, -1.95, -1.3, -.75, .75, 1.3, 1.95, 2.6, 3.3]], [-4.4, [-4.0, -3.3, -2.6, -1.9, -1.25, 1.25, 1.9, 2.6, 3.3, 4.0]]];
+    R.forEach(([z, X], r) => X.forEach((x, c) => { i++; const q = thief(i * 5 + 1, ['tA', 'tB', 'tD', 'tC', 'tA', 'tD'][(i * 5 + r) % 6]); q.at(x + .10 * (hash(i) - .5), z + .16 * (hash(i + 9) - .5), -x * .20 + .3 * (hash(i + 4) - .5), P.cy + r * P.up + .06 * hash(i + 2)); q.face(EVIL[(i * 3 + r) % 5]); q.noblink = 1; q.look(V(0, 1.15, P.bz + .4)); q.lean = .10; q.hand('B', [.15, q.s.shY - .04, .26], { f: [.05, .4, .85], n: [0, -.85, .3], cu: .55 }) }))
+  }
+  if (n >= 10) { for (const m of F.h.x.meshes || []) m.on && m.on(false); const g = n % 10 ? '#ffffff' : '#000000'; K.screen('bg5' + g, 60, 60, 16, (x, w, h) => { x.fillStyle = g; x.fillRect(0, 0, w, h) }, M4(0, 1.1, n > 19 ? -8.4 : P.bz - 1.1), 1) }
+  K.end(); render([[V(0, 1, -1.0), 3.0], [V(0, 1.5, -5), 9]]); K.base2(); return K.OUT
+}; window.ready = 1;
