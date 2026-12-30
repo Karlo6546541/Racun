@@ -1,10 +1,13 @@
-# Can The Laziest Man Alive Guard $1 BILLION?
+# What If 100 Hackers Tried To Rob The World's Laziest Guard?
 
 ## Title
 
-Can The Laziest Man Alive Guard $1 BILLION?
+What If 100 Hackers Tried To Rob The World's Laziest Guard?
+
+(first numbers: 7 of the first 9 views came from "What If You..." videos, so the title starts the same way)
 
 Other options:
+- Can The Laziest Man Alive Guard $1 BILLION?
 - What If The Laziest Man Alive Guarded $1 BILLION?
 - 🔥 This Guard Is SLEEPING On $1 BILLION!
 - 100 Hackers vs. The World's Laziest Guard (the first title)
@@ -77,8 +80,9 @@ PS: His grandmother is in this video a lot more often than you think. Go back an
 
 ## Upload settings
 
-- Thumbnail: thumbnail.jpg = "100 HACKERS / 1 NAP." (1920×1080, made by thumb5.py: Barry asleep between two masked thieves, the crowd and the vault behind); second one for an A/B test: thumbnail_1job.jpg = "1 JOB."; older: thumbnail_B.jpg, thumbnail_C.jpg = "don't wake him."
-- Rules the thumbnail follows: one idea, three big faces with three different feelings (more people only as a background), one of them looks straight at the viewer, 4 words that do not repeat the title, light text with a thick dark outline, nothing important in the bottom right corner (video length), readable at 120 px. Sources: eden.so/blog/what-makes-a-good-youtube-thumbnail, about.netflix.com/en/news/the-power-of-a-picture, support.google.com/youtube/answer/12340300, vidiq.com/blog/post/youtube-thumbnail-design-tips
+- Thumbnail: thumbnail.jpg = "0% EFFORT." (1920×1080, made by thumb6.py: Barry sleeps in the middle of a golden burst, six masked hackers and their money fly out of the picture); second one for an A/B test: thumbnail_1nap.jpg = "100 HACKERS / 1 NAP." (thumb5.py); older: thumbnail_1job.jpg = "1 JOB.", thumbnail_B.jpg, thumbnail_C.jpg = "don't wake him."
+- Rules the thumbnail follows: one idea (one calm hero, everything around him goes crazy, like the "What If" videos the viewers come from), one biggest face, few helpers with clear faces, 2 words that do not repeat the title, light text with a thick dark outline, nothing important in the bottom right corner (video length), readable at 120 px. Sources: eden.so/blog/what-makes-a-good-youtube-thumbnail, about.netflix.com/en/news/the-power-of-a-picture, support.google.com/youtube/answer/12340300, vidiq.com/blog/post/youtube-thumbnail-design-tips
+- Measuring: starting point 30 Dec 16:18 = 924 impressions, 1.8 % click rate (about 17 clicks). Judge a thumbnail only by the new part: new clicks / new impressions, after about 1,000 new impressions (enough to tell 2 % from 4 %).
 - Captions: subtitles_en.srt (English)
 - Audience: "No, it's not made for kids"
 - Category: Film & Animation
